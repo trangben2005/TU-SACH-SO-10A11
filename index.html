@@ -39,22 +39,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 16px 34px;
-      line-height: 1.62;
+      padding: 18px 16px 38px;
+      line-height: 1.64;
       overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
     }
 
     :where(a, code) { overflow-wrap: break-word; }
 
-    /* Đặt Be Vietnam Pro đứng trước Noto Sans SC để chữ Latin/dấu tiếng Việt không bao giờ bị lẫn glyph CJK */
     .lang-zh { font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif; }
     body[data-lang="vi"] .lang-zh { display: none !important; }
     body[data-lang="zh"] .lang-vi { display: none !important; }
     body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
     body[data-lang="both"] .sep-slash::before { content: " / "; opacity: 0.65; }
 
-    /* Focus-visible chuẩn tương phản rõ ràng */
     :where(a, button, video, [tabindex="0"]):focus-visible {
       outline: 2.5px solid var(--gold);
       outline-offset: 2px;
@@ -68,20 +66,27 @@
 
     .wrap {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1160px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    /* Thanh điều hướng đồng bộ 3 trang - tên mục rõ nghĩa */
+    /* Thanh điều hướng đóng khung kính mờ gọn gàng, dễ quét mắt */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px 14px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: rgba(11, 27, 36, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(230, 209, 158, 0.22);
       color: #f1f5f9;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
     }
 
     .site-nav {
@@ -99,32 +104,32 @@
       justify-content: center;
       gap: 5px;
       min-height: 38px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(229, 220, 200, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(229, 220, 200, 0.18);
       color: #f1f5f9;
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       font-weight: 600;
       transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
     .nav-link:hover {
-      background: rgba(14, 114, 124, 0.52);
+      background: rgba(14, 114, 124, 0.55);
       border-color: rgba(230, 209, 158, 0.55);
-      color: #fff6dc;
+      color: #fff8e6;
     }
     .nav-link.active {
-      background: rgba(14, 114, 124, 0.9);
+      background: var(--teal);
       border-color: var(--gold-soft);
       color: #fff8e6;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
     }
 
     .lang-group {
       display: flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
       padding: 3px;
@@ -158,24 +163,31 @@
 
     .panel {
       background: var(--paper);
-      border-radius: 16px;
+      border-radius: 18px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       overflow: hidden;
     }
 
-    /* Khu vực Hero đầu trang chủ: Giới thiệu bên trái + Video HD 16:9 nổi bật bên phải */
+    /* Khu vực Hero có nền tranh sơn dầu Vịnh Hạ Long + lớp phủ chuyển sắc giúp chữ và video nổi bật rõ nét */
     .hero {
-      padding: 30px 30px 28px;
-      background: linear-gradient(145deg, var(--teal-dark) 0%, #132833 100%);
+      position: relative;
+      padding: 36px 34px 34px;
+      background-color: var(--teal-dark);
+      background-image:
+        linear-gradient(105deg, rgba(7, 30, 38, 0.90) 0%, rgba(9, 54, 62, 0.78) 46%, rgba(10, 38, 48, 0.50) 100%),
+        url("./nen-vinh-ha-long.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
       color: #f8fafc;
       border-bottom: 4px solid var(--gold);
     }
 
     .hero-layout {
       display: grid;
-      grid-template-columns: 0.96fr 1.04fr;
-      gap: 26px;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 30px;
       align-items: center;
     }
 
@@ -191,83 +203,90 @@
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: #142029;
       background: var(--gold-soft);
-      padding: 5px 13px;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
 
     .hero h1 {
       font-family: var(--font-vi);
       font-weight: 800;
-      font-size: clamp(1.65rem, 3.1vw, 2.32rem);
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
       letter-spacing: -0.015em;
-      color: #fff8e6;
-      line-height: 1.26;
-      margin-bottom: 12px;
+      color: #fff9eb;
+      line-height: 1.25;
+      margin-bottom: 13px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.42);
       text-wrap: balance;
     }
     .hero-title-zh {
       display: block;
       font-family: var(--font-zh-serif);
-      font-size: clamp(1rem, 1.8vw, 1.22rem);
-      color: #e8c776;
+      font-size: clamp(1.02rem, 1.85vw, 1.24rem);
+      color: #f5d68a;
       font-weight: 600;
       margin-top: 7px;
       letter-spacing: 0.02em;
-      line-height: 1.4;
+      line-height: 1.42;
     }
     body[data-lang="zh"] .hero-title-zh {
-      font-size: clamp(1.5rem, 2.9vw, 2.1rem);
-      color: #fff8e6;
+      font-size: clamp(1.52rem, 2.9vw, 2.15rem);
+      color: #fff9eb;
       margin-top: 0;
     }
 
     .hero-sub {
-      font-size: 0.91rem;
-      color: #e2e8f0;
+      font-size: 0.92rem;
+      color: #f1f5f9;
       max-width: 560px;
-      margin-bottom: 16px;
-      line-height: 1.64;
+      margin-bottom: 18px;
+      line-height: 1.66;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.36);
     }
     body[data-lang="both"] .hero-sub-zh {
       display: block;
-      margin-top: 5px;
-      color: #cbd5e1;
-      font-size: 0.86rem;
+      margin-top: 6px;
+      color: #e2e8f0;
+      font-size: 0.87rem;
     }
 
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.77rem;
-      color: #f1f5f9;
+      gap: 9px;
+      font-size: 0.78rem;
+      color: #ffffff;
     }
 
     .meta-pill {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(230, 209, 158, 0.3);
-      padding: 5px 12px;
+      background: rgba(9, 28, 36, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(230, 209, 158, 0.42);
+      padding: 5px 13px;
       border-radius: 999px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    /* Khung Video giới thiệu 16:9 ở ngay đầu trang chủ */
+    /* Khung Video giới thiệu 16:9 dạng kính mờ viền vàng đồng nổi bật trên nền tranh */
     .hero-video-card {
       min-width: 0;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1.5px solid rgba(230, 209, 158, 0.45);
-      border-radius: 14px;
-      padding: 11px;
+      background: rgba(9, 26, 34, 0.74);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(230, 209, 158, 0.65);
+      border-radius: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+      gap: 9px;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.45);
     }
 
     .video-badge-bar {
@@ -276,16 +295,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 0 2px;
+      padding: 0 3px;
     }
 
     .video-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.76rem;
+      gap: 7px;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #fff6dc;
+      color: #fff8e6;
     }
 
     .video-dot {
@@ -293,16 +312,16 @@
       height: 8px;
       border-radius: 50%;
       background: #ef4444;
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28);
       flex-shrink: 0;
     }
 
     .video-tag {
       font-size: 0.69rem;
-      font-weight: 600;
+      font-weight: 700;
       color: #142029;
       background: var(--gold-soft);
-      padding: 2px 9px;
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
@@ -310,10 +329,10 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 9px;
+      border-radius: 10px;
       overflow: hidden;
       background: #081117;
-      border: 1px solid rgba(230, 209, 158, 0.28);
+      border: 1px solid rgba(230, 209, 158, 0.32);
     }
 
     .video-frame video {
@@ -341,30 +360,35 @@
     }
 
     .video-caption {
-      font-size: 0.75rem;
-      color: #dbeafe;
-      line-height: 1.48;
-      padding: 0 2px;
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+      padding: 0 3px;
     }
 
-    /* Khu vực nội dung chính */
+    /* Khu vực nội dung chính: thoáng rộng, phân tách từng phần rõ ràng */
     .body-pad {
-      padding: 28px 30px 30px;
+      padding: 34px 34px 36px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 34px;
     }
 
     .section-head {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      margin-bottom: 16px;
+      gap: 5px;
+      margin-bottom: 18px;
+      padding-left: 12px;
+      border-left: 4px solid var(--teal);
+    }
+    .section-head.gold-bar {
+      border-left-color: var(--gold);
     }
 
     .section-title {
       font-family: var(--font-vi);
-      font-size: 1.32rem;
+      font-size: 1.34rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       color: var(--teal-dark);
@@ -372,15 +396,16 @@
     }
 
     .section-sub {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--muted);
+      line-height: 1.55;
     }
 
     /* Lưới 3 chuyên mục có ảnh bìa 3:2, cao đều nhau, nút đáy thẳng hàng */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
       align-items: stretch;
     }
 
@@ -389,11 +414,11 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-top: 4px solid var(--teal);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
       transition: transform 0.24s ease, box-shadow 0.24s ease;
     }
     .card.heritage-accent {
@@ -405,7 +430,7 @@
     }
     .card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(9, 78, 86, 0.14);
+      box-shadow: 0 16px 32px rgba(9, 78, 86, 0.14);
     }
 
     .card-media {
@@ -416,7 +441,7 @@
     }
     .card-media img {
       width: 100%;
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
       display: block;
       cursor: zoom-in;
@@ -425,25 +450,38 @@
     .card:hover .card-media img {
       transform: scale(1.02);
     }
-    .card-media-tag {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(9, 78, 86, 0.9);
-      border: 1px solid rgba(230, 209, 158, 0.45);
-      color: #fff8e6;
+
+    .card-format-bar {
+      background: #f6f0e2;
+      border-bottom: 1px solid var(--border);
+      padding: 5px 16px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card.heritage-accent .card-format-bar {
+      color: #8f2922;
+      background: #fdf3f1;
+    }
+    .card.featured .card-format-bar {
+      color: #8c6514;
+      background: #fcf6e6;
+    }
+    .zoom-inline-hint {
       font-size: 0.69rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      pointer-events: none;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .card-body {
-      padding: 16px 17px 17px;
+      padding: 18px 19px 19px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 15px;
       flex: 1;
       min-width: 0;
     }
@@ -461,7 +499,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
     }
 
     .num-badge {
@@ -493,44 +531,45 @@
 
     .card h3 {
       font-family: var(--font-vi);
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 700;
       color: var(--teal-dark);
       line-height: 1.4;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
     .card-title-zh {
       display: block;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--teal);
       margin-top: 4px;
     }
     body[data-lang="zh"] .card-title-zh {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 700;
       color: var(--teal-dark);
       margin-top: 0;
     }
 
     .card-desc {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--ink);
-      line-height: 1.6;
-      margin-bottom: 12px;
+      line-height: 1.62;
+      margin-bottom: 13px;
     }
     body[data-lang="both"] .card-desc-zh {
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
-      color: #334155;
+      color: #475569;
+      font-size: 0.82rem;
     }
 
     .card-note {
       margin-top: auto;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      padding-top: 9px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
       line-height: 1.54;
     }
@@ -554,8 +593,8 @@
       border-radius: 999px;
       border: none;
       font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       text-decoration: none;
       text-align: center;
       cursor: pointer;
@@ -579,41 +618,26 @@
       filter: brightness(1.06);
     }
 
-    /* Dải trưng bày 4 hình ảnh sáng tác & di sản Quảng Ninh */
+    /* Dải trưng bày hình ảnh sáng tác & di sản Quảng Ninh thoáng mắt */
     .gallery-strip {
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 18px 20px 20px;
+      border-radius: 14px;
+      padding: 22px 22px 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      gap: 16px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
     }
 
-    .gallery-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 6px 12px;
-    }
-    .gallery-head h2 {
-      font-family: var(--font-vi);
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-    }
-    .gallery-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .gallery-strip .section-head {
+      margin-bottom: 0;
     }
 
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 15px;
       align-items: stretch;
     }
 
@@ -621,10 +645,15 @@
       min-width: 0;
       background: #faf7ef;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
     }
 
     .gallery-thumb-box {
@@ -645,7 +674,7 @@
     }
 
     .gallery-meta {
-      padding: 9px 11px 11px;
+      padding: 10px 12px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -653,22 +682,22 @@
       flex: 1;
     }
     .gallery-title {
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--teal-dark);
-      line-height: 1.38;
+      line-height: 1.4;
     }
     .gallery-src {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--muted);
-      line-height: 1.42;
+      line-height: 1.45;
     }
 
     /* 2 hộp hướng dẫn & nguồn tư liệu cân chiều cao */
     .info-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
       align-items: stretch;
     }
 
@@ -677,20 +706,20 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
-      border-radius: 10px;
-      padding: 18px 20px;
-      font-size: 0.84rem;
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-size: 0.85rem;
       color: var(--ink);
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      gap: 11px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
     }
     .guide-box.teal { border-left-color: var(--teal); }
     .guide-box h3 {
       font-family: var(--font-vi);
-      font-size: 0.96rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
       color: var(--teal-dark);
       line-height: 1.35;
     }
@@ -699,12 +728,12 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
     .guide-list li {
       position: relative;
-      padding-left: 15px;
-      line-height: 1.56;
+      padding-left: 16px;
+      line-height: 1.58;
       color: #334155;
     }
     .guide-list li::before {
@@ -725,7 +754,7 @@
     }
 
     .foot {
-      padding: 14px 26px;
+      padding: 15px 30px;
       background: #f3ede0;
       border-top: 1px solid var(--border);
       display: flex;
@@ -733,7 +762,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px 16px;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       color: var(--muted);
     }
 
@@ -790,9 +819,14 @@
 
     /* Máy tính bảng */
     @media (max-width: 980px) {
+      .hero {
+        background-image:
+          linear-gradient(180deg, rgba(7, 30, 38, 0.88) 0%, rgba(9, 48, 56, 0.72) 100%),
+          url("./nen-vinh-ha-long.jpg");
+      }
       .hero-layout {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 22px;
       }
       .hero-copy {
         align-items: center;
@@ -801,19 +835,20 @@
       .meta-row {
         justify-content: center;
       }
-      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .grid { grid-template-columns: 1fr; gap: 18px; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .info-row { grid-template-columns: 1fr; gap: 14px; }
-      .body-pad { padding: 22px 20px 24px; gap: 22px; }
+      .info-row { grid-template-columns: 1fr; gap: 16px; }
+      .body-pad { padding: 24px 20px 26px; gap: 26px; }
     }
 
     /* Điện thoại 360px - 390px */
     @media (max-width: 600px) {
-      body { padding: 10px 10px 24px; }
+      body { padding: 10px 10px 26px; }
       .wrap { gap: 10px; }
       .topbar {
         flex-direction: column;
         align-items: stretch;
+        padding: 10px;
         gap: 8px;
       }
       .lang-group {
@@ -839,27 +874,27 @@
         padding: 6px 8px;
         text-align: center;
       }
-      .hero { padding: 20px 14px 18px; }
+      .hero { padding: 22px 14px 20px; }
       .hero-layout { gap: 16px; }
       .eyebrow { font-size: 0.69rem; padding: 4px 11px; margin-bottom: 10px; }
-      .hero-sub { font-size: 0.84rem; margin-bottom: 12px; }
+      .hero-sub { font-size: 0.85rem; margin-bottom: 14px; }
       .meta-pill { font-size: 0.73rem; padding: 4px 10px; }
       .hero-video-card { padding: 9px; gap: 7px; }
-      .body-pad { padding: 18px 14px 20px; gap: 18px; }
-      .section-head { margin-bottom: 12px; }
-      .section-title { font-size: 1.14rem; }
-      .section-sub { font-size: 0.81rem; }
-      .card-body { padding: 14px; gap: 12px; }
-      .card h3 { font-size: 0.96rem; margin-bottom: 8px; }
-      .card-desc { font-size: 0.83rem; }
+      .body-pad { padding: 20px 14px 22px; gap: 22px; }
+      .section-head { margin-bottom: 14px; }
+      .section-title { font-size: 1.15rem; }
+      .section-sub { font-size: 0.82rem; }
+      .card-body { padding: 15px; gap: 13px; }
+      .card h3 { font-size: 0.98rem; margin-bottom: 8px; }
+      .card-desc { font-size: 0.84rem; }
       .card-note { font-size: 0.75rem; }
-      .action-btn { min-height: 44px; font-size: 0.83rem; padding: 10px 14px; }
-      .gallery-strip { padding: 15px 13px; }
+      .action-btn { min-height: 44px; font-size: 0.84rem; padding: 10px 14px; }
+      .gallery-strip { padding: 16px 13px; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .gallery-title { font-size: 0.77rem; }
-      .guide-box { padding: 15px 14px; font-size: 0.82rem; }
+      .guide-box { padding: 16px 14px; font-size: 0.83rem; }
       .foot {
-        padding: 12px 14px;
+        padding: 13px 14px;
         justify-content: center;
         text-align: center;
         font-size: 0.74rem;
@@ -893,7 +928,7 @@
     </header>
 
     <main class="panel">
-      <!-- Đầu trang chủ: Giới thiệu + Video nổi bật -->
+      <!-- Đầu trang chủ: Nền tranh sơn dầu Vịnh Hạ Long + Giới thiệu + Video nổi bật -->
       <section class="hero">
         <div class="hero-layout">
           <div class="hero-copy">
@@ -907,7 +942,7 @@
             </h1>
             <p class="hero-sub">
               <span class="lang-vi">Chủ đề <strong>“Tự hào di sản Quảng Ninh – Tự tin hội nhập toàn cầu”</strong>. Không gian học tập và sáng tạo số giới thiệu vẻ đẹp văn hóa biên cương Móng Cái, học liệu song ngữ Việt – Trung và sách ảnh điện tử của học sinh lớp 10A11.</span>
-              <span class="hero-sub-zh lang-zh" lang="zh-CN">汇集芒街本土遗产海报、越中双语学习资源与学生原创电子画册，方便师生与评委在线查阅。</span>
+              <span class="hero-sub-zh lang-zh" lang="zh-CN">汇集芒街本土遗产视频与海报、越中双语学习资源及学生原创电子画册，方便师生与评委在线查阅。</span>
             </p>
             <div class="meta-row">
               <span class="meta-pill">
@@ -947,7 +982,7 @@
       </section>
 
       <div class="body-pad">
-        <!-- 3 Chuyên mục chính -->
+        <!-- Phần 1: 3 Chuyên mục chính -->
         <section aria-labelledby="catalog-heading">
           <div class="section-head">
             <h2 class="section-title" id="catalog-heading">
@@ -955,8 +990,8 @@
               <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>数字书架三大主题板块</span>
             </h2>
             <p class="section-sub">
-              <span class="lang-vi">Chọn từng chuyên mục bên dưới để xem trang di sản địa phương, thực hành từ vựng song ngữ hoặc đọc sách điện tử của lớp.</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>选择下方任一板块，即可浏览本土遗产海报、双语学习卡或原创电子画册。</span>
+              <span class="lang-vi">Chọn từng chuyên mục bên dưới để xem video &amp; áp phích di sản địa phương, thực hành từ vựng song ngữ hoặc đọc sách điện tử của lớp.</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>选择下方任一板块，即可浏览本土遗产视频与海报、双语学习卡或原创电子画册。</span>
             </p>
           </div>
 
@@ -964,21 +999,23 @@
             <!-- CHUYÊN MỤC 1 (MỤC 2.1) -->
             <article class="card heritage-accent" id="card-21">
               <div class="card-media">
-                <img id="card-img-21" src="" alt="Áp phích giới thiệu di sản văn hóa phường Móng Cái 2" class="card-zoomable" tabindex="0" role="button"
-                  data-cap-vi="Chuyên mục 2.1: Áp phích số giới thiệu di sản văn hóa trên địa bàn phường Móng Cái 2."
-                  data-cap-zh="板块 2.1：芒街2坊本土文化遗产数字信息图海报。" />
-                <span class="card-media-tag" aria-hidden="true">
-                  <span class="lang-vi">Áp phích di sản</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>遗产海报</span>
-                </span>
+                <img id="card-img-21" src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc – Di sản văn hóa Phường Móng Cái 2" class="card-zoomable" tabindex="0" role="button"
+                  data-cap-vi="Chuyên mục 2.1: Đền Xã Tắc — Di tích lịch sử cấp Quốc gia, biểu tượng văn hóa biên cương trong chuyên mục Di sản văn hóa Phường Móng Cái 2."
+                  data-cap-zh="板块 2.1：国家级历史遗迹社稷庙——芒街2坊本土文化遗产专栏代表性遗迹。"
+                  data-src-label-vi="Cổng TTĐT phường Móng Cái 1"
+                  data-src-label-zh="芒街1坊电子门户网站"
+                  data-src-url="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" />
+              </div>
+              <div class="card-format-bar">
+                <span><span class="lang-vi">2 Video + Áp phích</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>双视频与海报</span></span>
+                <span class="zoom-inline-hint" aria-hidden="true">🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span></span>
               </div>
               <div class="card-body">
                 <div class="card-content">
                   <div class="card-top">
-                    <span class="num-badge">
-                      <span class="lang-vi">Chuyên mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>板块 2.1</span>
-                    </span>
+                    <span class="num-badge">2.1</span>
                     <span class="status draft" id="status-21">
-                      <span class="lang-vi">Đang cập nhật tư liệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>资料整理中</span>
+                      <span class="lang-vi">Đã có 2 video</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>已上线双视频</span>
                     </span>
                   </div>
                   <h3>
@@ -986,16 +1023,17 @@
                     <span class="card-title-zh lang-zh" lang="zh-CN">芒街2坊本土文化遗产</span>
                   </h3>
                   <div class="card-desc">
-                    <p class="lang-vi">Áp phích thông tin trực quan (infographic) song ngữ Việt – Trung giới thiệu địa danh, các mốc lịch sử, giá trị văn hóa và thông điệp gìn giữ di sản tại <strong>phường Móng Cái 2</strong> (hỗ trợ in PDF).</p>
-                    <p class="card-desc-zh lang-zh" lang="zh-CN">越中双语电子信息图海报，呈现芒街2坊本土遗产概况、历史脉络、文化价值与保护寄语（支持导出PDF）。</p>
+                    <p class="lang-vi">Gồm <strong>2 video giới thiệu Đền Xã Tắc</strong> (video đồ họa thông tin &amp; video quay thực tế thuyết minh tiếng Trung của <strong>Tổ 4 – 10A11</strong>) cùng khung áp phích infographic di sản <strong>phường Móng Cái 2</strong>.</p>
+                    <p class="card-desc-zh lang-zh" lang="zh-CN">收录<strong>2部社稷庙主题视频</strong>（信息图短片与<strong>第四组</strong>实景中文配音解说视频）及芒街2坊本土遗产双语电子海报（支持导出PDF）。</p>
                   </div>
                   <p class="card-note">
-                    <span class="lang-vi">Ghi chú: Giao diện song ngữ và bản in PDF đã hoàn chỉnh, sẵn sàng cập nhật ảnh chụp thực tế tại địa phương.</span>
-                    <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>说明：双语版式与打印功能已就绪，正补充芒街2坊实地拍摄资料。</span>
+                    <span class="lang-vi">Thực hiện video thuyết minh: Tổ 4 – Lớp 10A11. Ảnh bìa:</span>
+                    <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>视频制作：10A11班第四组。封面图源：</span>
+                    <a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" target="_blank" rel="noopener noreferrer"><span class="lang-vi">Cổng TTĐT Móng Cái 1</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>芒街1坊门户网</span></a>.
                   </p>
                 </div>
                 <a class="action-btn amber" id="btn-21" href="./di-san-mong-cai-2.html">
-                  <span class="lang-vi">Xem trang Di sản</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看遗产专页</span> <span aria-hidden="true">→</span>
+                  <span class="lang-vi">Xem Video &amp; Di sản</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>观看视频与海报</span> <span aria-hidden="true">→</span>
                 </a>
               </div>
             </article>
@@ -1003,22 +1041,18 @@
             <!-- CHUYÊN MỤC 2 (MỤC 2.2) -->
             <article class="card" id="card-22">
               <div class="card-media">
-                <img src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc – Học liệu song ngữ Quảng Ninh trong mắt em" class="card-zoomable" tabindex="0" role="button"
-                  data-cap-vi="Chuyên mục 2.2: Đền Xã Tắc — Di tích lịch sử cấp Quốc gia, một trong 5 Postcard học tập song ngữ của lớp 10A11."
-                  data-cap-zh="板块 2.2：国家级历史遗迹社稷庙——《我眼中的广宁》5张越中双语学习明信片之一。"
-                  data-src-label-vi="Cổng TTĐT phường Móng Cái 1"
-                  data-src-label-zh="芒街1坊电子门户网站"
-                  data-src-url="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" />
-                <span class="card-media-tag" aria-hidden="true">
-                  <span class="lang-vi">5 Postcard + 6 Quiz</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>5张学习卡与测验</span>
-                </span>
+                <img src="./bia-hoc-lieu-22.jpg" alt="Quảng Ninh trong mắt em – Bộ học liệu số song ngữ Lớp 10A11" class="card-zoomable" tabindex="0" role="button"
+                  data-cap-vi="Chuyên mục 2.2: Bộ học liệu số song ngữ “Quảng Ninh trong mắt em” — Lớp 10A11, Trường THPT Trần Phú."
+                  data-cap-zh="板块 2.2：陈富高中 10A11班《我眼中的广宁》越中双语数字学习资源。" />
+              </div>
+              <div class="card-format-bar">
+                <span><span class="lang-vi">5 Postcard + 6 Quiz</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>5张学习卡与测验</span></span>
+                <span class="zoom-inline-hint" aria-hidden="true">🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span></span>
               </div>
               <div class="card-body">
                 <div class="card-content">
                   <div class="card-top">
-                    <span class="num-badge">
-                      <span class="lang-vi">Chuyên mục 2.2</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>板块 2.2</span>
-                    </span>
+                    <span class="num-badge">2.2</span>
                     <span class="status ready" id="status-22">
                       <span class="lang-vi">Đã hoàn thiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>已完成</span>
                     </span>
@@ -1052,16 +1086,15 @@
                 <img src="./tranh-ve.jpg" alt="Tranh vẽ tay Quảng Ninh vươn mình rạng rỡ tương lai – Sách điện tử lớp 10A11" class="card-zoomable" tabindex="0" role="button"
                   data-cap-vi="Chuyên mục 2.3: Tranh màu nước “Quảng Ninh vươn mình rạng rỡ tương lai” — tác phẩm mở đầu Sách ảnh điện tử của Tổ 2 – Lớp 10A11."
                   data-cap-zh="板块 2.3：10A11班学生原创水彩画《广宁：迈向璀璨未来》——第二组9页双语电子画册主题作品。" />
-                <span class="card-media-tag" aria-hidden="true">
-                  <span class="lang-vi">Sách lật 9 trang</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>9页电子书</span>
-                </span>
+              </div>
+              <div class="card-format-bar">
+                <span><span class="lang-vi">Sách lật 9 trang</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>9页电子书</span></span>
+                <span class="zoom-inline-hint" aria-hidden="true">🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span></span>
               </div>
               <div class="card-body">
                 <div class="card-content">
                   <div class="card-top">
-                    <span class="num-badge">
-                      <span class="lang-vi">Chuyên mục 2.3</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>板块 2.3</span>
-                    </span>
+                    <span class="num-badge">2.3</span>
                     <span class="status ready" id="status-23">
                       <span class="lang-vi">Đã xuất bản</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>已发布</span>
                     </span>
@@ -1087,17 +1120,17 @@
           </div>
         </section>
 
-        <!-- Góc trưng bày 4 hình ảnh sáng tác & di sản tiêu biểu -->
+        <!-- Phần 2: Góc trưng bày 4 hình ảnh sáng tác & di sản tiêu biểu -->
         <section class="gallery-strip" aria-labelledby="gallery-heading">
-          <div class="gallery-head">
-            <h2 id="gallery-heading">
+          <div class="section-head gold-bar">
+            <h2 class="section-title" id="gallery-heading">
               <span class="lang-vi">Góc hình ảnh sáng tác &amp; di sản Quảng Ninh</span>
               <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>班级原创与广宁遗产图集</span>
             </h2>
-            <span class="gallery-hint">
-              <span class="lang-vi">Chạm vào từng ảnh để xem kích thước lớn</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>点击图片放大预览</span>
-            </span>
+            <p class="section-sub">
+              <span class="lang-vi">Chạm vào từng bức ảnh bên dưới để xem kích thước lớn kèm chú thích và nguồn tư liệu.</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>点击下方任意照片即可放大查看高清大图与来源说明。</span>
+            </p>
           </div>
 
           <div class="gallery-grid">
@@ -1184,7 +1217,7 @@
           </div>
         </section>
 
-        <!-- 2 Hộp hướng dẫn & thông tin nguồn -->
+        <!-- Phần 3: 2 Hộp hướng dẫn & thông tin nguồn -->
         <div class="info-row">
           <section class="guide-box">
             <h3>
@@ -1255,10 +1288,10 @@
       item22: "./hoc-lieu-so-quang-ninh.html",
       item23: "https://trangben2005.github.io/ebook-quang-ninh-10a11./",
       introVideo: "./video-gioi-thieu.mp4",
-      img21: ""
+      img21: "./den-xa-tac.jpg"
     };
 
-    // Minh họa SVG mặc định cho thẻ Chuyên mục 2.1 (khi chưa thêm ảnh thực địa phường Móng Cái 2)
+    // Minh họa SVG mặc định cho thẻ Chuyên mục 2.1
     const CARD_21_PREVIEW_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
         <defs>
@@ -1281,7 +1314,7 @@
         <circle cx="450" cy="384" r="10" fill="#c6922c" stroke="#fff6dc" stroke-width="3"/>
         <circle cx="590" cy="384" r="10" fill="#0e727c" stroke="#fff6dc" stroke-width="3"/>
         <text x="450" y="440" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="700" fill="#fff6dc">DI SẢN VĂN HÓA PHƯỜNG MÓNG CÁI 2</text>
-        <text x="450" y="478" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="600" fill="#e8c776">芒街2坊本土遗产数字海报</text>
+        <text x="450" y="478" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="600" fill="#e8c776">双视频展播 • 芒街2坊本土遗产海报</text>
       </svg>`
     );
 
@@ -1383,7 +1416,7 @@
       s21.innerHTML = `<span class="lang-vi">Đã xuất bản</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>已发布</span>`;
       btn21.classList.remove("amber");
       btn21.classList.add("primary");
-      btn21.innerHTML = `<span class="lang-vi">Xem trang Di sản</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看遗产专页</span> <span aria-hidden="true">→</span>`;
+      btn21.innerHTML = `<span class="lang-vi">Xem Video &amp; Di sản</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>观看视频与海报</span> <span aria-hidden="true">→</span>`;
     }
 
     // Lightbox xem phóng to cho toàn bộ ảnh trên trang chủ
