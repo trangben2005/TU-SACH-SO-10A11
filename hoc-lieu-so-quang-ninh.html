@@ -6,7 +6,7 @@
   <title>Mục 2.2: Bộ Học Liệu Số “Quảng Ninh Trong Mắt Em” | Lớp 10A11</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-top: #183440;
@@ -33,6 +33,7 @@
 
     body {
       font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: lining-nums;
       background: radial-gradient(circle at 18% 8%, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
       color: var(--ink);
       min-height: 100vh;
@@ -40,11 +41,12 @@
       padding: 18px 16px 36px;
       line-height: 1.6;
       overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
     }
 
     :where(a, code) { overflow-wrap: break-word; }
 
-    .lang-zh { font-family: 'Noto Sans SC', 'Be Vietnam Pro', system-ui, sans-serif; }
+    .lang-zh { font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif; }
     body[data-lang="vi"] .lang-zh { display: none !important; }
     body[data-lang="zh"] .lang-vi { display: none !important; }
     body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
@@ -181,16 +183,18 @@
     }
 
     .hero h1 {
-      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
-      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
-      color: #fff6dc;
-      line-height: 1.25;
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      font-size: clamp(1.5rem, 3.2vw, 2.18rem);
+      color: #fff8e6;
+      line-height: 1.28;
       margin-bottom: 8px;
       text-wrap: balance;
     }
     .hero-zh {
       display: block;
-      font-family: 'Noto Serif SC', serif;
+      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
       font-size: clamp(1.02rem, 2vw, 1.28rem);
       color: #e8c776;
       font-weight: 600;
@@ -315,6 +319,34 @@
     .postcard.crimson { border-top-color: var(--crimson); }
     .postcard.hidden { display: none; }
 
+    /* Khi số thẻ hiển thị là số lẻ (5 thẻ ở Tất cả hoặc 3 thẻ ở Di tích & Lễ hội), thẻ cuối trải ngang cân đối 2 cột trên máy tính */
+    @media (min-width: 921px) {
+      .postcard.span-wide {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 0.96fr 1.04fr;
+        align-items: stretch;
+      }
+      .postcard.span-wide .pc-img-box {
+        min-height: 100%;
+      }
+      .postcard.span-wide .pc-img-box img {
+        height: 100%;
+        aspect-ratio: auto;
+      }
+      .postcard.span-wide .vocab-grid-inner {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+    }
+
+    .vocab-grid-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
     .pc-img-box {
       position: relative;
       background: #f2ece0;
@@ -358,14 +390,15 @@
     }
 
     .pc-heading h3 {
-      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
-      font-size: 1.16rem;
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
       color: var(--teal-dark);
-      line-height: 1.3;
+      line-height: 1.35;
     }
     .pc-title-zh {
       display: block;
-      font-family: 'Noto Serif SC', serif;
+      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
       font-size: 0.94rem;
       font-weight: 600;
       color: #9c6e14;
@@ -513,8 +546,9 @@
       gap: 8px;
     }
     .section-bar h2 {
-      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
-      font-size: 1.24rem;
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+      font-weight: 800;
+      font-size: 1.18rem;
       color: var(--teal-dark);
     }
     .sub-pill {
@@ -637,8 +671,9 @@
       gap: 8px;
     }
     .quiz-head h2 {
-      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
-      font-size: 1.24rem;
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+      font-weight: 800;
+      font-size: 1.18rem;
       color: var(--teal-dark);
     }
     .score-pill {
@@ -985,28 +1020,51 @@
       .postcard.hidden { display: flex !important; }
       .sentence-section.hidden, .quiz-section.hidden { display: flex !important; }
       .postcard-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+      .postcard.span-wide {
+        grid-column: 1 / -1 !important;
+        display: grid !important;
+        grid-template-columns: 0.9fr 1.1fr !important;
+      }
+      .postcard.span-wide .pc-img-box img { height: 100% !important; aspect-ratio: auto !important; }
       .postcard, .sentence-card, .quiz-item, .foot {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
     }
   </style>
+  <script>
+    // Định nghĩa sớm fallback onerror cho thẻ <img> để không bao giờ lỗi ReferenceError khi tải trang
+    window.FALLBACK_POSTCARD_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+        <rect width="1200" height="800" fill="#f7f2e4"/>
+        <rect x="32" y="32" width="1136" height="736" rx="16" fill="none" stroke="#0e727c" stroke-width="4" stroke-dasharray="12 10"/>
+        <text x="600" y="385" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="700" fill="#094e56">HỌC LIỆU SỐ QUẢNG NINH • LỚP 10A11</text>
+        <text x="600" y="440" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="600" fill="#c6922c">《我眼中的广宁》双语学习明信片</text>
+      </svg>`
+    );
+    window.handleImgErr = function (img) {
+      if (img && img.src !== window.FALLBACK_POSTCARD_SVG) {
+        img.onerror = null;
+        img.src = window.FALLBACK_POSTCARD_SVG;
+      }
+    };
+  </script>
 </head>
 <body data-lang="both">
   <div class="wrap">
     <header class="topbar">
       <nav class="site-nav" aria-label="Điều hướng Tủ sách số 10A11">
         <a class="nav-link" href="./index.html">
-          <span class="lang-vi">Trang chủ</span><span class="lang-zh"><span class="sep-both"></span>首页</span>
+          <span class="lang-vi">Trang chủ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>首页</span>
         </a>
         <a class="nav-link" href="./di-san-mong-cai-2.html">
-          <span class="lang-vi">2.1 Di sản</span><span class="lang-zh"><span class="sep-both"></span>2.1 遗产</span>
+          <span class="lang-vi">Di sản địa phương</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>本土遗产</span>
         </a>
         <a class="nav-link active" href="./hoc-lieu-so-quang-ninh.html" aria-current="page">
-          <span class="lang-vi">2.2 Học liệu</span><span class="lang-zh"><span class="sep-both"></span>2.2 资源</span>
+          <span class="lang-vi">Học liệu song ngữ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>双语学习卡</span>
         </a>
         <a class="nav-link" href="https://trangben2005.github.io/ebook-quang-ninh-10a11./" target="_blank" rel="noopener noreferrer">
-          <span class="lang-vi">2.3 E-book</span><span class="lang-zh"><span class="sep-both"></span>2.3 画册</span> <span aria-hidden="true">↗</span>
+          <span class="lang-vi">Sách điện tử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>电子画册</span> <span aria-hidden="true">↗</span>
         </a>
       </nav>
 
@@ -1020,46 +1078,46 @@
     <main class="panel">
       <header class="hero">
         <div class="pill">
-          <span class="lang-vi">Mục 2.2 • Bộ học liệu số</span>
-          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>板块 2.2 • 数字学习资源</span>
+          <span class="lang-vi">Chuyên mục 2.2 • Học liệu song ngữ Việt – Trung</span>
+          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>板块 2.2 • 越中双语学习资源</span>
         </div>
         <h1>
           <span class="lang-vi">“Quảng Ninh Trong Mắt Em”</span>
           <span class="hero-zh lang-zh" lang="zh-CN">《我眼中的广宁》越中双语数字学习卡</span>
         </h1>
         <p class="hero-sub">
-          <span class="lang-vi">4 Postcard song ngữ Việt – Trung, 16 từ vựng Pinyin, 3 mẫu câu giới thiệu có nút nghe phát âm và 5 câu trắc nghiệm ôn tập.</span>
-          <span class="hero-sub-zh lang-zh" lang="zh-CN">4张越中双语学习明信片、16个拼音核心词汇、3组介绍句型（支持语音朗读）及5道互动测验题。</span>
+          <span class="lang-vi">5 Postcard học tập song ngữ Việt – Trung kèm 20 từ vựng Pinyin, 4 mẫu câu giới thiệu có phát âm và 6 câu trắc nghiệm ôn tập.</span>
+          <span class="hero-sub-zh lang-zh" lang="zh-CN">5张越中双语学习明信片，附20个汉语拼音词汇、4组语音朗读介绍句型及6道互动复习测验题。</span>
         </p>
       </header>
 
       <div class="body-pad">
         <div class="filter-panel">
-          <div class="filter-bar" role="group" aria-label="Lọc học liệu / 分类筛选">
+          <div class="filter-bar" role="group" aria-label="Lọc học liệu theo chủ đề / 分类筛选">
             <button type="button" class="filter-btn active" data-filter="all">
               <span class="lang-vi">Tất cả</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>全部</span>
             </button>
             <button type="button" class="filter-btn" data-filter="heritage">
-              <span class="lang-vi">Di sản &amp; Lễ hội</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产节庆</span>
+              <span class="lang-vi">Di tích &amp; Lễ hội</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗迹节庆</span>
             </button>
             <button type="button" class="filter-btn" data-filter="art">
-              <span class="lang-vi">Địa danh &amp; Nghệ thuật</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>地标艺术</span>
+              <span class="lang-vi">Địa danh &amp; Tranh vẽ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>地标手绘</span>
             </button>
             <button type="button" class="filter-btn" data-filter="sentences">
-              <span class="lang-vi">Mẫu câu</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>介绍句型</span>
+              <span class="lang-vi">Mẫu câu giao tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>常用句型</span>
             </button>
             <button type="button" class="filter-btn" data-filter="quiz">
-              <span class="lang-vi">Trắc nghiệm</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>互动测验</span>
+              <span class="lang-vi">Trắc nghiệm</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>知识测验</span>
             </button>
           </div>
           <div class="helper-row">
             <span class="audio-note">
-              <span class="lang-vi">Mẹo: Bấm <strong>🔊 Nghe</strong> để luyện phát âm tiếng Trung bằng giọng đọc trình duyệt (19 mục đọc).</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>提示：点击 <strong>🔊 朗读</strong> 即可使用浏览器语音跟读中文发音（共19处）。</span>
+              <span class="lang-vi">Mẹo học tập: Bấm <strong>🔊 Nghe</strong> để luyện phát âm tiếng Trung trực tiếp trên trình duyệt (24 mục đọc).</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>学习提示：点击 <strong>🔊 朗读</strong> 即可跟读标准中文发音（共24处）。</span>
             </span>
             <span class="stats-badge">
-              <span class="lang-vi">4 Postcard • 16 Từ vựng • 3 Mẫu câu • 5 Quiz</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>4卡 • 16词 • 3句 • 5题</span>
+              <span class="lang-vi">5 Postcard • 20 từ vựng • 4 mẫu câu • 6 câu hỏi</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>5卡 • 20词 • 4句 • 6题</span>
             </span>
           </div>
         </div>
@@ -1068,11 +1126,11 @@
           <!-- Postcard 1: Tranh gốc Quảng Ninh -->
           <article class="postcard" data-cat="art">
             <div class="pc-img-box">
-              <img src="tranh-ve.jpg" alt="Tranh vẽ tay Quảng Ninh vươn mình rạng rỡ tương lai" class="zoomable" tabindex="0" role="button"
-                data-cap-vi="Postcard 01: Tranh vẽ tay gốc — Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang (Tổ 2) & Phương Nhi, 10A11."
-                data-cap-zh="明信片 01：10A11班学生原创手绘作品（Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang & Phương Nhi）。" />
+              <img src="tranh-ve.jpg" onerror="handleImgErr(this)" alt="Tranh vẽ tay Quảng Ninh vươn mình rạng rỡ tương lai" class="zoomable" tabindex="0" role="button"
+                data-cap-vi="Thẻ học 01: Tranh vẽ tay gốc — Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang (Tổ 2) & Phương Nhi, Lớp 10A11."
+                data-cap-zh="学习卡 01：10A11班学生原创手绘作品（Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang & Phương Nhi）。" />
               <span class="pc-tag">
-                <span class="lang-vi">Postcard 01 • Nghệ thuật</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>01 • 艺术</span>
+                <span class="lang-vi">Thẻ 01 • Tranh sáng tác</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>01 • 原创手绘</span>
               </span>
             </div>
             <div class="pc-body">
@@ -1125,11 +1183,11 @@
           <!-- Postcard 2: Cầu Ka Long -->
           <article class="postcard gold" data-cat="art">
             <div class="pc-img-box">
-              <img src="cau-ka-long.jpg" alt="Cầu Ka Long bắc qua dòng sông Ka Long, Móng Cái" class="zoomable" tabindex="0" role="button"
-                data-cap-vi="Postcard 02: Cầu Ka Long bắc qua sông Ka Long, Móng Cái, Quảng Ninh. (Nguồn: Kim Liên Travel)"
-                data-cap-zh="明信片 02：横跨广宁芒街卡龙河的卡龙石拱桥。（来源：Kim Liên Travel）" />
+              <img src="cau-ka-long.jpg" onerror="handleImgErr(this)" alt="Cầu Ka Long bắc qua dòng sông Ka Long, Móng Cái" class="zoomable" tabindex="0" role="button"
+                data-cap-vi="Thẻ học 02: Cầu Ka Long bắc qua sông Ka Long, Móng Cái, Quảng Ninh. (Nguồn: Kim Liên Travel)"
+                data-cap-zh="学习卡 02：横跨广宁芒街卡龙河的卡龙石拱桥。（来源：Kim Liên Travel）" />
               <span class="pc-tag">
-                <span class="lang-vi">Postcard 02 • Địa danh</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>02 • 地标</span>
+                <span class="lang-vi">Thẻ 02 • Địa danh</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>02 • 历史地标</span>
               </span>
             </div>
             <div class="pc-body">
@@ -1139,7 +1197,7 @@
                   <span class="pc-title-zh lang-zh" lang="zh-CN">卡龙桥与友谊之河</span>
                 </h3>
               </div>
-              <p class="pc-desc lang-vi">Gắn với hệ thống sông Bắc Luân – Ka Long (~109 km, ~60 km hạ lưu là biên giới Việt – Trung), cầu Ka Long với dáng vòm đá ghép cổ kính là điểm check-in quen thuộc nối liền đôi bờ Móng Cái và gợi nhắc tình hữu nghị Việt – Trung.</p>
+              <p class="pc-desc lang-vi">Gắn với hệ thống sông Bắc Luân – Ka Long (~109 km, ~60 km hạ lưu là biên giới Việt – Trung), cầu Ka Long với dáng vòm đá ghép cổ kính là điểm tham quan quen thuộc nối liền đôi bờ Móng Cái và gợi nhắc tình hữu nghị Việt – Trung.</p>
               <p class="pc-desc-zh lang-zh" lang="zh-CN">依托北仑河—卡龙河水系（总长约109公里，下游约60公里构成越中界河），石拱古桥卡龙桥成为芒街两岸往来与越中友好的象征。</p>
               <div class="vocab-list">
                 <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>核心词汇</span></div>
@@ -1182,11 +1240,11 @@
           <!-- Postcard 3: Đền Xã Tắc -->
           <article class="postcard crimson" data-cat="heritage">
             <div class="pc-img-box">
-              <img src="den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc, Móng Cái, Quảng Ninh" class="zoomable" tabindex="0" role="button"
-                data-cap-vi="Postcard 03: Đền Xã Tắc — Di tích lịch sử cấp Quốc gia (QĐ 3238/QĐ-BVHTTDL, 04/11/2020). (Nguồn: Cổng TTĐT phường Móng Cái 1)"
-                data-cap-zh="明信片 03：社稷庙——国家级历史遗迹（2020年11月4日第3238/QĐ-BVHTTDL号决定）。（来源：芒街1坊电子门户网站）" />
+              <img src="den-xa-tac.jpg" onerror="handleImgErr(this)" alt="Cổng tam quan Đền Xã Tắc, Móng Cái, Quảng Ninh" class="zoomable" tabindex="0" role="button"
+                data-cap-vi="Thẻ học 03: Đền Xã Tắc — Di tích lịch sử cấp Quốc gia (QĐ 3238/QĐ-BVHTTDL, 04/11/2020). (Nguồn: Cổng TTĐT phường Móng Cái 1)"
+                data-cap-zh="学习卡 03：社稷庙——国家级历史遗迹（2020年11月4日第3238/QĐ-BVHTTDL号决定）。（来源：芒街1坊电子门户网站）" />
               <span class="pc-tag">
-                <span class="lang-vi">Postcard 03 • Di tích</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>03 • 遗迹</span>
+                <span class="lang-vi">Thẻ 03 • Di tích quốc gia</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>03 • 国家级遗迹</span>
               </span>
             </div>
             <div class="pc-body">
@@ -1239,11 +1297,11 @@
           <!-- Postcard 4: Lễ hội Đình Trà Cổ -->
           <article class="postcard" data-cat="heritage">
             <div class="pc-img-box">
-              <img src="dinh-tra-co.jpg" alt="Múa rồng và đội trống trong Lễ hội Đình Trà Cổ 2024" class="zoomable" tabindex="0" role="button"
-                data-cap-vi="Postcard 04: Lễ hội Đình Trà Cổ năm 2024 — Di sản văn hóa phi vật thể Quốc gia (2019). (Nguồn: Vũ Miền / VOV)"
-                data-cap-zh="明信片 04：2024年茶古亭庙会——国家级非物质文化遗产（2019年）。（来源：Vũ Miền / VOV 越南之声）" />
+              <img src="dinh-tra-co.jpg" onerror="handleImgErr(this)" alt="Múa rồng và đội trống trong Lễ hội Đình Trà Cổ 2024" class="zoomable" tabindex="0" role="button"
+                data-cap-vi="Thẻ học 04: Lễ hội Đình Trà Cổ năm 2024 — Di sản văn hóa phi vật thể Quốc gia (2019). (Nguồn: Vũ Miền / VOV)"
+                data-cap-zh="学习卡 04：2024年茶古亭庙会——国家级非物质文化遗产（2019年）。（来源：Vũ Miền / VOV 越南之声）" />
               <span class="pc-tag">
-                <span class="lang-vi">Postcard 04 • Lễ hội</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>04 • 节庆</span>
+                <span class="lang-vi">Thẻ 04 • Lễ hội truyền thống</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>04 • 传统庙会</span>
               </span>
             </div>
             <div class="pc-body">
@@ -1292,14 +1350,77 @@
               </div>
             </div>
           </article>
+
+          <!-- Postcard 5: Vịnh Hạ Long -->
+          <article class="postcard gold span-wide" data-cat="heritage">
+            <div class="pc-img-box">
+              <img src="vinh-ha-long.jpg" onerror="handleImgErr(this)" alt="Toàn cảnh đảo đá vôi Vịnh Hạ Long – Di sản Thiên nhiên Thế giới" class="zoomable" tabindex="0" role="button"
+                data-cap-vi="Postcard 05: Vịnh Hạ Long — Di sản Thiên nhiên Thế giới được UNESCO hai lần vinh danh (1994, 2000) và mở rộng liên tỉnh cùng Quần đảo Cát Bà (2023). (Ảnh: Báo VnExpress • Tư liệu: UNESCO & Ban Quản lý Vịnh Hạ Long)"
+                data-cap-zh="学习卡 05：下龙湾——两度入选联合国教科文组织世界自然遗产（1994年、2000年），2023年扩展为“下龙湾—吉婆群岛”跨省世界自然遗产。（图源：VnExpress 报 • 资料：UNESCO 与下龙湾管委会）" />
+              <span class="pc-tag">
+                <span class="lang-vi">Postcard 05 • World Heritage</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>05 • 世界自然遗产</span>
+              </span>
+            </div>
+            <div class="pc-body">
+              <div class="pc-heading">
+                <h3>
+                  <span class="lang-vi">Vịnh Hạ Long: Di Sản Thiên Nhiên Thế Giới</span>
+                  <span class="pc-title-zh lang-zh" lang="zh-CN">下龙湾：世界自然遗产</span>
+                </h3>
+              </div>
+              <p class="pc-desc lang-vi">Nằm ở Đông Bắc Quảng Ninh, Vịnh Hạ Long rộng khoảng 1.553 km² với 1.969 hòn đảo đá vôi kỳ vĩ. Vịnh hai lần được UNESCO vinh danh Di sản Thiên nhiên Thế giới về giá trị thẩm mỹ (1994) và địa chất – địa mạo (2000), được xếp hạng Di tích Quốc gia đặc biệt (2009) và mở rộng thành Di sản liên tỉnh Vịnh Hạ Long – Quần đảo Cát Bà năm 2023.</p>
+              <p class="pc-desc-zh lang-zh" lang="zh-CN">位于广宁省东北部，下龙湾总面积约1553平方公里，拥有1969座形态各异的石灰岩岛屿。该景区于1994年（美学价值）和2000年（地质地貌价值）两度入选联合国教科文组织世界自然遗产，2009年获评国家特殊遗迹，并于2023年扩展为“下龙湾—吉婆群岛”跨省世界自然遗产。</p>
+              <div class="vocab-list">
+                <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>核心词汇</span></div>
+                <div class="vocab-grid-inner">
+                  <div class="vocab-row">
+                    <div class="vocab-info">
+                      <div class="vocab-term"><span class="vocab-zh" lang="zh-CN">下龙湾</span> <span class="vocab-py">Xiàlóng Wān</span></div>
+                      <div class="vocab-vi lang-vi">Vịnh Hạ Long</div>
+                    </div>
+                    <button type="button" class="speak-btn" data-speak="下龙湾"><span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span></button>
+                  </div>
+                  <div class="vocab-row">
+                    <div class="vocab-info">
+                      <div class="vocab-term"><span class="vocab-zh" lang="zh-CN">世界自然遗产</span> <span class="vocab-py">Shìjiè Zìrán Yíchǎn</span></div>
+                      <div class="vocab-vi lang-vi">Di sản Thiên nhiên Thế giới</div>
+                    </div>
+                    <button type="button" class="speak-btn" data-speak="世界自然遗产"><span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span></button>
+                  </div>
+                  <div class="vocab-row">
+                    <div class="vocab-info">
+                      <div class="vocab-term"><span class="vocab-zh" lang="zh-CN">石灰岩岛屿</span> <span class="vocab-py">shíhuīyán dǎoyǔ</span></div>
+                      <div class="vocab-vi lang-vi">Đảo đá vôi</div>
+                    </div>
+                    <button type="button" class="speak-btn" data-speak="石灰岩岛屿"><span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span></button>
+                  </div>
+                  <div class="vocab-row">
+                    <div class="vocab-info">
+                      <div class="vocab-term"><span class="vocab-zh" lang="zh-CN">自然奇观</span> <span class="vocab-py">zìrán qíguān</span></div>
+                      <div class="vocab-vi lang-vi">Kỳ quan thiên nhiên</div>
+                    </div>
+                    <button type="button" class="speak-btn" data-speak="自然奇观"><span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="pc-src">
+                <span class="lang-vi">Ảnh: Báo VnExpress</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>图源：VnExpress 报</span>
+                •
+                <span class="lang-vi">Tư liệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>资料</span>:
+                <a class="src-link" href="https://whc.unesco.org/en/list/672/" target="_blank" rel="noopener noreferrer">UNESCO</a>
+                &amp;
+                <a class="src-link" href="https://halongbay.com.vn/p/89-cac-danh-hieu-cua-vinh-ha-long" target="_blank" rel="noopener noreferrer"><span class="lang-vi">Ban Quản lý Vịnh Hạ Long</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>下龙湾管委会</span></a>.
+              </div>
+            </div>
+          </article>
         </section>
 
-        <!-- Phần 3 Mẫu câu giới thiệu quê hương Quảng Ninh (Nút nghe #17, #18, #19) -->
+        <!-- Phần 4 Mẫu câu giới thiệu quê hương Quảng Ninh -->
         <section class="sentence-section" id="sentence-section" aria-labelledby="sentence-heading">
           <div class="section-bar">
             <h2 id="sentence-heading">
-              <span class="lang-vi">Mẫu câu giới thiệu quê hương Quảng Ninh (3 câu)</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>广宁家乡双语介绍句型（3句）</span>
+              <span class="lang-vi">Mẫu câu giới thiệu Quảng Ninh (4 câu)</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>广宁双语介绍句型（4句）</span>
             </h2>
             <span class="sub-pill">
               <span class="lang-vi">Thực hành giao tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>口语表达</span>
@@ -1313,7 +1434,7 @@
                   <span class="lang-vi">Mẫu câu 01 • Chào mừng &amp; Du lịch xanh</span>
                   <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>句型 01 • 欢迎与绿色旅游</span>
                 </div>
-                <div class="sentence-zh" lang="zh-CN">欢迎来到广宁——一座充满活力的绿色旅游海滨城市！</div>
+                <div class="sentence-zh" lang="zh-CN">1. 欢迎来到广宁——一座充满活力的绿色旅游海滨城市！</div>
                 <div class="sentence-py">Huānyíng lái dào Guǎngníng — yí zuò chōngmǎn huólì de lǜsè lǚyóu hǎibīn chéngshì!</div>
                 <div class="sentence-vi lang-vi">Chào mừng bạn đến với Quảng Ninh — thành phố biển du lịch xanh đầy sức sống!</div>
               </div>
@@ -1328,7 +1449,7 @@
                   <span class="lang-vi">Mẫu câu 02 • Trường lớp &amp; Cầu Ka Long</span>
                   <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>句型 02 • 学校与芒街地标</span>
                 </div>
-                <div class="sentence-zh" lang="zh-CN">我是陈富高中10A11班的学生，我的家乡芒街有著名的卡龙桥。</div>
+                <div class="sentence-zh" lang="zh-CN">2. 我是陈富高中10A11班的学生，我的家乡芒街有著名的卡龙桥。</div>
                 <div class="sentence-py">Wǒ shì Chén Fù Gāozhōng shí A shíyī bān de xuésheng, wǒ de jiāxiāng Mángjiē yǒu zhùmíng de Kǎlóng Qiáo.</div>
                 <div class="sentence-vi lang-vi">Em là học sinh lớp 10A11 Trường THPT Trần Phú, quê hương Móng Cái của em có cầu Ka Long nổi tiếng.</div>
               </div>
@@ -1343,12 +1464,27 @@
                   <span class="lang-vi">Mẫu câu 03 • Tự hào Di sản Quốc gia</span>
                   <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>句型 03 • 家乡文化遗产</span>
                 </div>
-                <div class="sentence-zh" lang="zh-CN">社稷庙和茶古亭庙会是我们十分自豪的国家级文化遗产。</div>
+                <div class="sentence-zh" lang="zh-CN">3. 社稷庙和茶古亭庙会是我们十分自豪的国家级文化遗产。</div>
                 <div class="sentence-py">Shèjì Miào hé Chágǔ Tíng miàohuì shì wǒmen shífēn zìháo de guójiājí wénhuà yíchǎn.</div>
                 <div class="sentence-vi lang-vi">Đền Xã Tắc và Lễ hội Đình Trà Cổ là những di sản văn hóa cấp Quốc gia mà chúng em vô cùng tự hào.</div>
               </div>
               <button type="button" class="speak-btn" data-speak="社稷庙和茶古亭庙会是我们十分自豪的国家级文化遗产。">
                 <span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe câu 3</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span>
+              </button>
+            </article>
+
+            <article class="sentence-card">
+              <div class="sentence-body">
+                <div class="sentence-tag">
+                  <span class="lang-vi">Mẫu câu 04 • Di sản Thiên nhiên Thế giới Vịnh Hạ Long</span>
+                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>句型 04 • 世界自然遗产下龙湾</span>
+                </div>
+                <div class="sentence-zh" lang="zh-CN">4. 广宁不仅有边城风光，还有闻名世界的自然遗产——下龙湾！</div>
+                <div class="sentence-py">Guǎngníng bùjǐn yǒu biānchéng fēngguāng, hái yǒu wénmíng shìjiè de zìrán yíchǎn — Xiàlóng Wān!</div>
+                <div class="sentence-vi lang-vi">Quảng Ninh không chỉ có cảnh sắc vùng biên mà còn có Di sản Thiên nhiên Thế giới nổi tiếng — Vịnh Hạ Long!</div>
+              </div>
+              <button type="button" class="speak-btn" data-speak="广宁不仅有边城风光，还有闻名世界的自然遗产，下龙湾！">
+                <span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe câu 4</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span>
               </button>
             </article>
           </div>
@@ -1369,8 +1505,8 @@
         <section class="quiz-section" id="quiz-section" aria-labelledby="quiz-heading">
           <div class="quiz-head">
             <h2 id="quiz-heading">
-              <span class="lang-vi">Thử tài kiến thức Quảng Ninh (5 câu)</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>广宁知识小测验（5题）</span>
+              <span class="lang-vi">Thử tài kiến thức Quảng Ninh (6 câu)</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>广宁知识小测验（6题）</span>
             </h2>
             <span class="score-pill" id="score-pill"></span>
           </div>
@@ -1416,22 +1552,10 @@
     // Ví dụ: { titleVi: "Video thuyết minh song ngữ", titleZh: "双语讲解视频", url: "https://..." }
     const MEDIA_LINKS = [];
 
-    // Fallback SVG an toàn nếu ảnh cục bộ chưa kịp tải hoặc sai tên file
-    const FALLBACK_POSTCARD_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
-        <rect width="1200" height="800" fill="#f7f2e4"/>
-        <rect x="32" y="32" width="1136" height="736" rx="16" fill="none" stroke="#0e727c" stroke-width="4" stroke-dasharray="12 10"/>
-        <text x="600" y="385" text-anchor="middle" font-family="sans-serif" font-size="36" font-weight="700" fill="#094e56">HỌC LIỆU SỐ QUẢNG NINH • LỚP 10A11</text>
-        <text x="600" y="440" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="600" fill="#c6922c">《我眼中的广宁》双语学习明信片</text>
-      </svg>`
-    );
+    const FALLBACK_POSTCARD_SVG = window.FALLBACK_POSTCARD_SVG;
 
     document.querySelectorAll(".pc-img-box img").forEach((img) => {
-      img.addEventListener("error", () => {
-        if (img.src !== FALLBACK_POSTCARD_SVG) {
-          img.src = FALLBACK_POSTCARD_SVG;
-        }
-      });
+      img.addEventListener("error", () => window.handleImgErr(img));
     });
 
     function escapeHtml(str) {
@@ -1527,6 +1651,19 @@
         ans: 0,
         expVi: "Đúng! Nhà văn Võ Huy Tâm đã khắc họa chân thực đời sống và tinh thần “Kỷ luật và Đồng tâm” của thợ mỏ Quảng Ninh.",
         expZh: "正确！武辉心生动记录了广宁矿工的生活与“纪律与同心”精神。"
+      },
+      {
+        vi: "6. Vịnh Hạ Long được UNESCO công nhận là Di sản Thiên nhiên Thế giới vào hai năm nào (trước khi mở rộng sang Cát Bà năm 2023)?",
+        zh: "6. 在2023年扩展至吉婆群岛之前，下龙湾曾于哪两年两度入选联合国教科文组织世界自然遗产？",
+        opts: [
+          { vi: "1992 và 1998", zh: "1992年与1998年" },
+          { vi: "1994 và 2000", zh: "1994年与2000年" },
+          { vi: "1996 và 2002", zh: "1996年与2002年" },
+          { vi: "2000 và 2009", zh: "2000年与2009年" }
+        ],
+        ans: 1,
+        expVi: "UNESCO công nhận Vịnh Hạ Long là Di sản Thiên nhiên Thế giới năm 1994 (tiêu chí thẩm mỹ) và năm 2000 (tiêu chí địa chất – địa mạo).",
+        expZh: "联合国教科文组织分别于1994年（美学价值）和2000年（地质地貌价值）将下龙湾列入世界自然遗产。"
       }
     ];
 
@@ -1608,6 +1745,16 @@
     renderQuiz();
     document.getElementById("reset-quiz").addEventListener("click", renderQuiz);
 
+    // Tự động căn thẻ cuối trải ngang 2 cột khi số thẻ đang hiển thị là số lẻ (5 hoặc 3 thẻ)
+    function syncOddPostcardLayout() {
+      const allCards = Array.from(document.querySelectorAll(".postcard"));
+      allCards.forEach((c) => c.classList.remove("span-wide"));
+      const visibleCards = allCards.filter((c) => !c.classList.contains("hidden"));
+      if (visibleCards.length % 2 === 1) {
+        visibleCards[visibleCards.length - 1].classList.add("span-wide");
+      }
+    }
+
     // Lọc danh mục học liệu
     document.querySelectorAll(".filter-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1643,8 +1790,10 @@
           quiz.classList.add("hidden");
           mediaSection.classList.add("hidden");
         }
+        syncOddPostcardLayout();
       });
     });
+    syncOddPostcardLayout();
 
     // Phát âm tiếng Trung bằng Web Speech API (toast đồng bộ theo ngôn ngữ đang chọn)
     const toast = document.getElementById("toast");

@@ -6,7 +6,7 @@
   <title>Mục 2.1: Sáng Tạo Số Cùng Di Sản – Phường Móng Cái 2 | Lớp 10A11</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-top: #183440;
@@ -29,6 +29,7 @@
 
     body {
       font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: lining-nums;
       background: radial-gradient(circle at 18% 8%, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
       color: var(--ink);
       min-height: 100vh;
@@ -36,11 +37,12 @@
       padding: 18px 16px 34px;
       line-height: 1.62;
       overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
     }
 
     :where(a, code) { overflow-wrap: break-word; }
 
-    .lang-zh { font-family: 'Noto Sans SC', 'Be Vietnam Pro', system-ui, sans-serif; }
+    .lang-zh { font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif; }
     body[data-lang="vi"] .lang-zh { display: none !important; }
     body[data-lang="zh"] .lang-vi { display: none !important; }
     body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
@@ -189,16 +191,18 @@
     }
 
     .poster-hero h1 {
-      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
-      font-size: clamp(1.52rem, 3.3vw, 2.25rem);
-      color: #fff6dc;
-      line-height: 1.25;
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      color: #fff8e6;
+      line-height: 1.28;
       margin-bottom: 8px;
       text-wrap: balance;
     }
     .hero-zh {
       display: block;
-      font-family: 'Noto Serif SC', serif;
+      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
       font-size: clamp(1.04rem, 2.1vw, 1.32rem);
       font-weight: 600;
       color: #e8c776;
@@ -469,9 +473,9 @@
       flex-shrink: 0;
     }
     .tl-year {
-      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
-      font-size: 1.02rem;
-      font-weight: 700;
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
       color: var(--crimson);
     }
 
@@ -502,15 +506,16 @@
       border-radius: 999px;
     }
     .message-banner blockquote {
-      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
-      font-size: clamp(1.08rem, 2.1vw, 1.35rem);
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.04rem, 2vw, 1.26rem);
       color: #fff4d2;
-      line-height: 1.5;
+      line-height: 1.56;
       max-width: 860px;
       text-wrap: balance;
     }
     .message-banner .msg-zh {
-      font-family: 'Noto Serif SC', serif;
+      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
       font-size: 0.96rem;
       color: #e2e8f0;
       line-height: 1.65;
@@ -714,16 +719,16 @@
     <header class="topbar">
       <nav class="site-nav" aria-label="Điều hướng Tủ sách số 10A11">
         <a class="nav-link" href="./index.html">
-          <span class="lang-vi">Trang chủ</span><span class="lang-zh"><span class="sep-both"></span>首页</span>
+          <span class="lang-vi">Trang chủ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>首页</span>
         </a>
         <a class="nav-link active" href="./di-san-mong-cai-2.html" aria-current="page">
-          <span class="lang-vi">2.1 Di sản</span><span class="lang-zh"><span class="sep-both"></span>2.1 遗产</span>
+          <span class="lang-vi">Di sản địa phương</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>本土遗产</span>
         </a>
         <a class="nav-link" href="./hoc-lieu-so-quang-ninh.html">
-          <span class="lang-vi">2.2 Học liệu</span><span class="lang-zh"><span class="sep-both"></span>2.2 资源</span>
+          <span class="lang-vi">Học liệu song ngữ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>双语学习卡</span>
         </a>
         <a class="nav-link" href="https://trangben2005.github.io/ebook-quang-ninh-10a11./" target="_blank" rel="noopener noreferrer">
-          <span class="lang-vi">2.3 E-book</span><span class="lang-zh"><span class="sep-both"></span>2.3 画册</span> <span aria-hidden="true">↗</span>
+          <span class="lang-vi">Sách điện tử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>电子画册</span> <span aria-hidden="true">↗</span>
         </a>
       </nav>
 
@@ -739,8 +744,8 @@
         <header class="poster-hero">
           <div class="badge-row">
             <span class="pill">
-              <span class="lang-vi">Mục 2.1 • Sáng tạo số cùng Di sản</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>板块 2.1 • 数字创意赋能遗产</span>
+              <span class="lang-vi">Chuyên mục 2.1 • Áp phích di sản địa phương</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>板块 2.1 • 本土遗产数字海报</span>
             </span>
             <span class="pill outline">
               <span class="lang-vi">Phường Móng Cái 2</span>
@@ -783,8 +788,8 @@
             <section class="fact-box" aria-labelledby="fact-heading">
               <div class="fact-head">
                 <h2 id="fact-heading">
-                  <span class="lang-vi">Hồ sơ nhanh di sản</span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产档案卡</span>
+                  <span class="lang-vi">Thông tin khái quát</span>
+                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产基本信息</span>
                 </h2>
                 <span class="fact-badge">10A11</span>
               </div>
@@ -908,7 +913,7 @@
 
     const HERITAGE_DATA = {
       isFinalized: false,
-      titleVi: "Khung Áp Phích Di Sản Phường Móng Cái 2",
+      titleVi: "Tìm Hiểu Di Sản Văn Hóa Phường Móng Cái 2",
       titleZh: "芒街2坊本土遗产数字海报",
       subtitleVi: "Thay bằng tên địa danh, di tích, lễ hội hoặc nét văn hóa đặc sắc trên địa bàn phường Móng Cái 2",
       subtitleZh: "请填入芒街2坊境内的代表性遗迹、地标、节庆或历史文化主题",
