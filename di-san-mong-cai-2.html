@@ -1466,11 +1466,177 @@
     }
     .lightbox-close:hover { background: rgba(184, 59, 51, 0.85); }
 
+
+    /* ==================== TRÍCH DẪN BÀI VIẾT CHÍNH THỐNG ==================== */
+    .quote-feature {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #fffaf0 0%, #fff4f2 100%);
+      border: 1.5px solid #ecc6b8;
+      border-left: 5px solid var(--crimson);
+      border-radius: 13px;
+      padding: 15px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quote-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+    .quote-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #8f2922;
+      background: #fbeae8;
+      border: 1px solid #ecc2be;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .quote-text-vi {
+      font-size: 0.87rem;
+      color: #1e2f3c;
+      line-height: 1.66;
+      font-style: italic;
+    }
+    .quote-text-zh {
+      font-size: 0.82rem;
+      color: #465b69;
+      line-height: 1.65;
+      padding-top: 8px;
+      border-top: 1px dashed #e2cac0;
+    }
+    body[data-lang="zh"] .quote-text-zh {
+      font-size: 0.88rem;
+      color: #1e2f3c;
+      padding-top: 0;
+      border-top: none;
+    }
+    .quote-src-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ==================== THƯ VIỆN ẢNH LỄ HỘI ĐỀN XÃ TẮC ==================== */
+    .festival-gallery-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--crimson);
+      border-radius: 14px;
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(7, 89, 100, 0.04);
+    }
+    .gallery-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .gallery-head .sec-title-row { margin-bottom: 0; }
+    .gallery-head .sec-title-row h3 { color: #9c2b25; }
+    .gallery-count-pill {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: #e4f4f6;
+      border: 1px solid #bce0e4;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .xt-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .xt-gal-item {
+      min-width: 0;
+      background: #fffdf8;
+      border: 1px solid #e4dac5;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .xt-gal-item:hover {
+      transform: translateY(-3px);
+      border-color: #eab3ae;
+      box-shadow: 0 12px 24px rgba(143, 41, 34, 0.12);
+    }
+    .xt-gal-frame {
+      position: relative;
+      background: #eaf1f2;
+      border-bottom: 1px solid #e4dac5;
+      overflow: hidden;
+    }
+    .xt-gal-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+    .xt-gal-item:hover .xt-gal-frame img { transform: scale(1.03); }
+    .xt-gal-cap {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .xt-gal-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.34;
+    }
+    .xt-gal-title-zh {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8f5c08;
+      margin-top: 1px;
+    }
+    body[data-lang="zh"] .xt-gal-title-zh {
+      font-size: 0.85rem;
+      color: var(--teal-dark);
+      margin-top: 0;
+    }
+    .xt-gal-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+    .src-list-compact {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
     @media (max-width: 940px) {
       .deities-grid, .timeline.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .deities-grid.cols-3 { grid-template-columns: 1fr; }
       .altars-row, .fest-grid { grid-template-columns: 1fr; }
-      .main-grid, .section-grid, .timeline { grid-template-columns: 1fr; }
+      .main-grid, .section-grid, .timeline, .xt-gallery-grid { grid-template-columns: 1fr; }
       .timeline::before { display: none; }
       .poster-body { padding: 20px 16px 22px; }
       .detail-body { padding: 16px 15px 18px; gap: 15px; }
@@ -1521,7 +1687,7 @@
       .detail-body { padding: 13px 12px 15px; gap: 13px; }
       .mini-stats { gap: 6px; }
       .mini-stat strong { font-size: 0.9rem; }
-      .fact-box, .info-card, .timeline-box, .deities-box, .festival-box { padding: 14px 13px; }
+      .fact-box, .info-card, .timeline-box, .deities-box, .festival-box, .festival-gallery-box { padding: 14px 13px; }
       .deities-grid, .timeline.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .deities-grid.cols-3 { grid-template-columns: 1fr; }
       .deity-card { padding: 10px 10px; }
@@ -1560,9 +1726,9 @@
       .timeline { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
       .timeline.cols-4 { grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; }
       .deities-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 7px !important; }
-      .deities-grid.cols-3 { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+      .deities-grid.cols-3, .xt-gallery-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
       .altars-row { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
-      .detail-head-band, .main-grid, .photo-card, .fact-box, .info-card, .deities-box, .deity-card, .altars-row, .festival-box, .fest-panel, .timeline-box, .tl-item, .message-banner, .poster-foot, .hub-card {
+      .detail-head-band, .main-grid, .photo-card, .fact-box, .info-card, .deities-box, .deity-card, .altars-row, .festival-box, .fest-panel, .quote-feature, .festival-gallery-box, .xt-gal-item, .timeline-box, .tl-item, .message-banner, .poster-foot, .hub-card {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -1632,7 +1798,7 @@
                 <div class="hub-media">
                   <img src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc" />
                   <span class="hub-media-badge">
-                    ▶ <span class="lang-vi">Video 1:25 + Thông tin</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>视频与图文</span>
+                    ▶ <span class="lang-vi">Video 1:25 + 4 ảnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>视频与4张实景图</span>
                   </span>
                 </div>
                 <div class="hub-card-body">
@@ -1903,12 +2069,41 @@
                       <p class="zh-sub lang-zh" id="xt-fest-zh" lang="zh-CN"></p>
                     </div>
                   </div>
+
+                  <!-- Trích dẫn bài viết chính thống Cổng TTĐT TP Móng Cái (20/02/2023) -->
+                  <div class="quote-feature">
+                    <div class="quote-head">
+                      <span class="quote-badge">
+                        <span class="lang-vi">Trích dẫn tư liệu (20/02/2023)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>官方报道摘录</span>
+                      </span>
+                    </div>
+                    <blockquote class="quote-text-vi lang-vi" id="xt-quote-vi"></blockquote>
+                    <p class="quote-text-zh lang-zh" id="xt-quote-zh" lang="zh-CN"></p>
+                    <div class="quote-src-row" id="xt-quote-src"></div>
+                  </div>
                 </section>
 
-                <!-- 05: Dòng thời gian -->
+                <!-- 05: Thư viện ảnh thực tế Lễ hội Đền Xã Tắc -->
+                <section class="festival-gallery-box" aria-labelledby="xt-gallery-heading">
+                  <div class="gallery-head">
+                    <div class="sec-title-row">
+                      <span class="sec-num crimson">05</span>
+                      <h3 id="xt-gallery-heading">
+                        <span class="lang-vi">Hình ảnh Lễ hội Đền Xã Tắc</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙庙会实景图集</span>
+                      </h3>
+                    </div>
+                    <span class="gallery-count-pill">
+                      <span class="lang-vi">3 ảnh • Chạm để phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>3张 • 点击放大</span>
+                    </span>
+                  </div>
+                  <div class="xt-gallery-grid" id="xt-gallery"></div>
+                </section>
+
+                <!-- 06: Dòng thời gian -->
                 <section class="timeline-box" aria-labelledby="xt-timeline-heading">
                   <div class="sec-title-row">
-                    <span class="sec-num">05</span>
+                    <span class="sec-num">06</span>
                     <h3 id="xt-timeline-heading">
                       <span class="lang-vi">Dòng thời gian dấu mốc lịch sử</span>
                       <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史发展脉络</span>
@@ -2172,9 +2367,53 @@
       typeZh: "省级历史遗迹（2005年）• 国家级历史遗迹（2020年11月4日）",
       festivalDateVi: "Ngày 29/01 – 01/02 Âm lịch hằng năm (phục dựng từ năm 2018)",
       festivalDateZh: "每年农历正月廿九至二月初一（2018年起恢复并持续举办）",
-      sourceLabel: "Cổng TTĐT phường Móng Cái 1 & bài viết Lễ hội Đền Xã Tắc (20/02/2023)",
-      sourceLabelZh: "芒街1坊电子门户网站及2023年2月20日社稷庙庙会报道",
-      sourceUrl: "https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322",
+      sources: [
+        {
+          labelVi: "Cổng TTĐT Móng Cái — Lễ hội Đền Xã Tắc (20/02/2023)",
+          labelZh: "芒街电子门户网——社稷庙庙会报道（2023年2月20日）",
+          url: "https://mongcai.gov.vn/vi-vn/tin/le%CC%83-ho%CC%A3i-de%CC%80n-xa%CC%83-ta%CC%81c-%E2%80%93-ton-vinh-gia%CC%81-tri%CC%A3-di-ti%CC%81ch-quo%CC%81c-gia-noi-di%CC%A3a-da%CC%80u-to%CC%89-quo%CC%81c-p0-c0-n401068"
+        },
+        {
+          labelVi: "Cổng TTĐT Móng Cái — Xếp hạng Di tích Quốc gia (2020)",
+          labelZh: "芒街电子门户网——国家级遗迹认定报道（2020年）",
+          url: "https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322"
+        }
+      ],
+      quoteVi: "“Nằm ở vị trí địa đầu của Tổ quốc, đền Xã Tắc từng là nơi ghi dấu bao thăng trầm của lịch sử, và nay xứng tầm di tích Quốc gia. Đền Xã Tắc và lễ hội Đền Xã Tắc đã trở thành một “cột mốc” vững bền khẳng định chủ quyền lãnh thổ Quốc gia, khẳng định nét đặc trưng trong sinh hoạt văn hóa, tín ngưỡng của nhân dân Việt Nam nơi địa đầu biên cương Tổ quốc. Lễ hội Đền Xã Tắc 2023 đã thu hút đông đảo nhân dân và du khách mọi miền, trở thành điểm nhấn ý nghĩa trong mùa Lễ hội Xuân 2023 tại TP Móng Cái.”",
+      quoteZh: "“坐落于祖国前沿地带，社稷庙曾见证历史的风雨沧桑，如今更无愧为国家级遗迹。社稷庙及其传统庙会已成为坚定捍卫国家领土主权的坚实‘界碑’，彰显越南人民在祖国边疆独特的文化与信仰生活。2023年社稷庙庙会吸引了众多民众与八方游客参与，成为原芒街市2023年春季庙会季意义深远的文化亮点。”",
+      quoteUrl: "https://mongcai.gov.vn/vi-vn/tin/le%CC%83-ho%CC%A3i-de%CC%80n-xa%CC%83-ta%CC%81c-%E2%80%93-ton-vinh-gia%CC%81-tri%CC%A3-di-ti%CC%81ch-quo%CC%81c-gia-noi-di%CC%A3a-da%CC%80u-to%CC%89-quo%CC%81c-p0-c0-n401068",
+      gallery: [
+        {
+          src: "./xa-tac-le-cap-thuy.jpg",
+          pos: "center 22%",
+          titleVi: "Nghi lễ cấp thủy bên bờ sông",
+          titleZh: "河畔取水仪式",
+          descVi: "Chum nước thiêng đặt trên kiệu son thếp vàng dưới lọng vàng trong Lễ hội Đền Xã Tắc.",
+          descZh: "庙会取水礼上，置于金漆朱红神轿及黄伞盖下的圣水陶瓮。",
+          capVi: "Nghi lễ cấp thủy bên bờ sông trong Lễ hội Đền Xã Tắc (ảnh tư liệu lớp 10A11 sưu tầm).",
+          capZh: "社稷庙庙会河畔取水仪式（10A11班收集资料图）。"
+        },
+        {
+          src: "./xa-tac-khai-hoi-2026.jpg",
+          pos: "center 28%",
+          titleVi: "Gióng trống khai hội năm 2026",
+          titleZh: "2026年击鼓开会仪式",
+          descVi: "Đánh trống khai mạc Lễ hội Đền Xã Tắc năm 2026 tại sân khấu phường Móng Cái 2.",
+          descZh: "2026年社稷庙庙会击鼓开会现场，舞台背景标注“芒街2坊”。",
+          capVi: "Nghi thức đánh trống khai hội tại Lễ hội Đền Xã Tắc năm 2026 — phường Móng Cái 2 (ảnh tư liệu lớp 10A11 sưu tầm).",
+          capZh: "2026年芒街2坊社稷庙庙会击鼓开会仪式（10A11班收集资料图）。"
+        },
+        {
+          src: "./xa-tac-ruoc-co-hoi.jpg",
+          pos: "center 28%",
+          titleVi: "Đoàn rước cờ hội du Xuân",
+          titleZh: "迎神彩旗巡游队伍",
+          descVi: "Thanh niên mặc lễ phục đỏ viền vàng rước cờ ngũ sắc cùng kiệu vàng trong lễ hội.",
+          descZh: "身着红底黄边礼服的青年护卫五色仪仗旗与金轿巡游。",
+          capVi: "Đoàn rước cờ ngũ sắc trong Lễ hội Đền Xã Tắc (ảnh tư liệu lớp 10A11 sưu tầm).",
+          capZh: "社稷庙庙会五色仪仗旗巡游队伍（10A11班收集资料图）。"
+        }
+      ],
       historyVi: "Đền tọa lạc cạnh bờ sông Ka Long — ranh giới biên giới Việt – Trung. Theo tư liệu di tích, đền khởi dựng từ cuối thế kỷ XIII – đầu thế kỷ XIV (thời Trần); bài viết Lễ hội năm 2023 ghi đền xây dựng từ trước năm Kỷ Mão 1879. Từ năm 2018, lễ hội được phục dựng và duy trì hằng năm theo đạo lý “Uống nước, nhớ nguồn”.",
       historyZh: "社稷庙坐落于越中界河卡龙河畔。遗迹资料记载其始建于13世纪末至14世纪初（陈朝时期）；2023年庙会报道记述建于己卯年（1879年）之前。自2018年起恢复年度庙会，弘扬“饮水思源”传统。",
       meaningVi: "Đền Xã Tắc vượt ra khỏi phạm vi thờ thần của một làng, trở thành ngôi đền thờ thần non sông, đất nước (“Sơn hà Xã Tắc”) và là “cột mốc” vững bền khẳng định chủ quyền lãnh thổ Quốc gia, nét đặc trưng văn hóa – tín ngưỡng nơi địa đầu biên cương Tổ quốc.",
@@ -2389,7 +2628,9 @@
       `<span class="lang-vi">${escapeHtml(XATAC_DATA.typeVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(XATAC_DATA.typeZh)}</span>`;
     document.getElementById("xt-festival-date").innerHTML =
       `<span class="lang-vi">${escapeHtml(XATAC_DATA.festivalDateVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(XATAC_DATA.festivalDateZh)}</span>`;
-    setSourceHtml(document.getElementById("xt-source"), XATAC_DATA.sourceLabel, XATAC_DATA.sourceLabelZh, XATAC_DATA.sourceUrl);
+    document.getElementById("xt-source").innerHTML = `<div class="src-list-compact">` + XATAC_DATA.sources.map((s) =>
+      `<a class="src-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer"><span class="lang-vi">${escapeHtml(s.labelVi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${escapeHtml(s.labelZh)}</span></a>`
+    ).join("") + `</div>`;
 
     document.getElementById("xt-history-vi").textContent = XATAC_DATA.historyVi;
     document.getElementById("xt-history-zh").textContent = XATAC_DATA.historyZh;
@@ -2418,6 +2659,38 @@
         <span class="lang-vi">${escapeHtml(r.vi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(r.zh)}</span>
       </span>
     `).join("");
+
+    document.getElementById("xt-quote-vi").textContent = XATAC_DATA.quoteVi;
+    document.getElementById("xt-quote-zh").textContent = XATAC_DATA.quoteZh;
+    document.getElementById("xt-quote-src").innerHTML =
+      `<span class="lang-vi">Nguồn trích:</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>来源：</span>` +
+      `<a class="src-link" href="${escapeHtml(XATAC_DATA.quoteUrl)}" target="_blank" rel="noopener noreferrer">` +
+      `<span class="lang-vi">Cổng TTĐT TP Móng Cái (mongcai.gov.vn)</span>` +
+      `<span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>芒街市电子门户网</span> ↗</a>`;
+
+    document.getElementById("xt-gallery").innerHTML = XATAC_DATA.gallery.map((g) => `
+      <figure class="xt-gal-item">
+        <div class="xt-gal-frame">
+          <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.titleVi)}" class="zoomable-img" tabindex="0" role="button" style="object-position: ${escapeHtml(g.pos || "center center")};"
+            data-cap-vi="${escapeHtml(g.capVi)}" data-cap-zh="${escapeHtml(g.capZh)}" />
+          <span class="zoom-hint" aria-hidden="true">
+            🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span>
+          </span>
+        </div>
+        <figcaption class="xt-gal-cap">
+          <div class="xt-gal-title">
+            <span class="lang-vi">${escapeHtml(g.titleVi)}</span>
+            <span class="xt-gal-title-zh lang-zh" lang="zh-CN">${escapeHtml(g.titleZh)}</span>
+          </div>
+          <p class="xt-gal-desc lang-vi">${escapeHtml(g.descVi)}</p>
+          <p class="xt-gal-desc lang-zh" lang="zh-CN">${escapeHtml(g.descZh)}</p>
+        </figcaption>
+      </figure>
+    `).join("");
+
+    document.querySelectorAll("#xt-gallery img").forEach((img) => {
+      img.addEventListener("error", () => { img.src = PLACEHOLDER_SVG; });
+    });
 
     document.getElementById("xt-timeline").innerHTML = XATAC_DATA.timeline.map((item, idx) => `
       <div class="tl-item">
