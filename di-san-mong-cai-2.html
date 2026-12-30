@@ -62,9 +62,6 @@
     .poster :where(a, button, video, [tabindex="0"]):focus-visible {
       outline-color: var(--teal);
     }
-    .poster-hero :where(a, button):focus-visible {
-      outline-color: #fff3c4;
-    }
 
     .wrap {
       width: 100%;
@@ -199,7 +196,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .pill {
@@ -217,7 +214,7 @@
       font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif;
       font-weight: 800;
       letter-spacing: -0.015em;
-      font-size: clamp(1.55rem, 3.2vw, 2.24rem);
+      font-size: clamp(1.52rem, 3.2vw, 2.24rem);
       color: #ffffff;
       line-height: 1.24;
       margin-bottom: 7px;
@@ -241,7 +238,7 @@
     }
 
     .hero-sub {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-weight: 500;
       color: #f8feff;
       max-width: 720px;
@@ -253,177 +250,424 @@
       display: block;
       margin-top: 3px;
       color: #ffefc2;
-      font-size: 0.85rem;
-    }
-
-    /* Thanh nhảy nhanh giữa 2 phần bên trong Mục 2.1 */
-    .hero-jump-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .jump-pill {
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 40px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-    .jump-pill.gold {
-      background: linear-gradient(135deg, #ffd147 0%, #efa014 100%);
-      color: #16222c;
-      box-shadow: 0 8px 20px rgba(6, 52, 60, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    }
-    .jump-pill.light {
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--teal-dark);
-      box-shadow: 0 8px 20px rgba(6, 52, 60, 0.20);
-    }
-    .jump-pill:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(6, 52, 60, 0.30);
+      font-size: 0.84rem;
     }
 
     .poster-body {
       padding: 26px 28px 30px;
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 20px;
     }
 
-    /* ==================== PHẦN A: 2 VIDEO ĐỀN XÃ TẮC ==================== */
-    .video-showcase-section {
-      scroll-margin-top: 18px;
-      background: var(--card);
-      border: 1px solid #e4dcc8;
-      border-radius: 18px;
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 12px 30px rgba(7, 89, 100, 0.09);
-    }
-    .video-showcase-section::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, #e04f47 0%, #c6312a 50%, #0b8f9c 100%);
-    }
+    /* Chuyển đổi 3 màn hình gọn gàng bên trong Mục 2.1 */
+    .sub-view { display: none; flex-direction: column; gap: 20px; }
+    .sub-view.is-active { display: flex; }
 
-    .block-head {
+    /* ==================== MÀN HÌNH 1: DANH SÁCH THẺ MỤC 2.1 ==================== */
+    .hub-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px 14px;
       padding-left: 12px;
-      border-left: 4px solid var(--gold);
-      margin-top: 4px;
+      border-left: 4px solid var(--teal);
     }
-    .block-head h2 {
-      font-size: 1.18rem;
+    .hub-head h2 {
+      font-size: 1.22rem;
       font-weight: 800;
       color: var(--teal-dark);
       line-height: 1.3;
     }
-    .block-sub {
-      font-size: 0.81rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .block-badge {
+    .hub-count-pill {
       font-size: 0.74rem;
       font-weight: 800;
-      background: #fbeae8;
-      color: #8f2922;
-      border: 1px solid #f0c2be;
+      color: var(--teal-dark);
+      background: #e4f4f6;
+      border: 1px solid #bce0e4;
       padding: 4px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .video-grid {
+    .hub-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 22px;
       align-items: stretch;
-    }
-    .video-grid.is-single {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .video-grid.is-single .video-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.92fr);
-      align-items: stretch;
-      border-top: 1px solid #dce6e7;
-      border-left: 5px solid var(--crimson);
-    }
-    .video-grid.is-single .video-player-box {
-      height: 100%;
-      border-bottom: none;
-      border-right: 1px solid #d5e2e4;
-    }
-    .video-grid.is-single .video-info {
-      padding: 20px 22px;
-      gap: 10px;
-    }
-    .video-grid.is-single .video-info h3 {
-      font-size: 1.12rem;
-      line-height: 1.38;
-    }
-    .video-grid.is-single .video-title-zh {
-      font-size: 0.94rem;
-    }
-    body[data-lang="zh"] .video-grid.is-single .video-title-zh {
-      font-size: 1.12rem;
-    }
-    .video-grid.is-single .video-desc {
-      font-size: 0.86rem;
-      line-height: 1.62;
     }
 
-    .video-card {
+    .hub-card {
       position: relative;
+      display: flex;
+      flex-direction: column;
       min-width: 0;
-      background: #fbfdfc;
-      border: 1px solid #dce6e7;
+      background: var(--card);
+      border: 1.5px solid #e2d8c5;
+      border-radius: 18px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 12px 30px rgba(7, 89, 100, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .hub-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #f05a52 0%, #c6312a 100%);
+      z-index: 2;
+    }
+    .hub-card.gold-theme::before {
+      background: linear-gradient(90deg, #fbbf24 0%, #d98810 100%);
+    }
+    .hub-card:hover {
+      transform: translateY(-5px);
+      border-color: #efaba6;
+      box-shadow: 0 20px 42px rgba(217, 70, 62, 0.18);
+    }
+    .hub-card.gold-theme:hover {
+      border-color: #f0cc75;
+      box-shadow: 0 20px 42px rgba(224, 150, 18, 0.20);
+    }
+
+    .hub-media {
+      position: relative;
+      margin-top: 6px;
+      background: #eaf3f4;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hub-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .hub-card:hover .hub-media img {
+      transform: scale(1.04);
+    }
+    .hub-media-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      background: rgba(7, 48, 56, 0.86);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #fff8e6;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 237, 194, 0.4);
+    }
+
+    .hub-card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .hub-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hub-num {
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      color: #9e2a23;
+      background: #fbeae8;
+    }
+    .hub-card.gold-theme .hub-num {
+      color: #8c5c08;
+      background: #fff3cf;
+    }
+    .hub-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eef8f9;
+      color: var(--teal-dark);
+      border: 1px solid #c6e4e7;
+    }
+
+    .hub-card h3 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.3;
+    }
+    .hub-title-zh {
+      display: block;
+      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-top: 3px;
+    }
+    body[data-lang="zh"] .hub-title-zh {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-top: 0;
+    }
+
+    .hub-desc {
+      font-size: 0.87rem;
+      color: #334a58;
+      line-height: 1.56;
+    }
+    body[data-lang="both"] .hub-desc-zh {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.81rem;
+    }
+
+    .hub-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hub-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #16222c;
+      background: linear-gradient(135deg, #ffd147 0%, #efa014 100%);
+      box-shadow: 0 8px 20px rgba(224, 150, 18, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .hub-card.gold-theme .hub-cta {
+      color: #ffffff;
+      background: linear-gradient(135deg, #0c8996 0%, #07636e 100%);
+      box-shadow: 0 8px 20px rgba(11, 143, 156, 0.28);
+    }
+    .hub-card:hover .hub-cta { filter: brightness(1.06); }
+
+    /* ==================== THANH QUAY LẠI & CHUYỂN MỤC TRONG TRANG CHI TIẾT ==================== */
+    .view-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1px solid #d5e4e6;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(7, 89, 100, 0.06);
+    }
+    .view-nav-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid #a9d5da;
+      background: #eff9fa;
+      color: var(--teal-dark);
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+    .view-nav-btn:hover {
+      background: #d9f1f4;
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+    .view-nav-btn.alt {
+      background: #fff8e2;
+      border-color: #ecc96e;
+      color: #7c4a03;
+    }
+    .view-nav-btn.alt:hover {
+      background: #ffefc2;
+      border-color: var(--gold);
+    }
+
+    /* ==================== KHUNG CHI TIẾT CHUNG (ĐỀN XÃ TẮC & ĐÌNH VẠN NINH) ==================== */
+    .detail-frame {
+      background: #fffdf9;
+      border: 1.5px solid #e4d4ad;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(7, 89, 100, 0.11);
+    }
+    .detail-frame.crimson-edge {
+      border-color: #ebc2bf;
+    }
+
+    .detail-head-band {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(255, 226, 142, 0.45) 0%, transparent 45%),
+        linear-gradient(125deg, #fff6df 0%, #f1fafb 60%, #e7f6f7 100%);
+      border-bottom: 3px solid var(--gold);
+      padding: 18px 22px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .detail-frame.crimson-edge .detail-head-band {
+      background:
+        radial-gradient(circle at 90% 18%, rgba(255, 224, 150, 0.42) 0%, transparent 45%),
+        linear-gradient(125deg, #fff3f2 0%, #fff9eb 58%, #eef9fa 100%);
+      border-bottom-color: var(--crimson);
+    }
+    .detail-head-band h2 {
+      font-size: clamp(1.25rem, 2.4vw, 1.58rem);
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.28;
+    }
+    .sub-zh-head {
+      display: inline;
+      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
+      color: #8f5c08;
+      font-weight: 700;
+      font-size: 1.12rem;
+    }
+    body[data-lang="zh"] .sub-zh-head {
+      font-size: clamp(1.24rem, 2.4vw, 1.52rem);
+      color: var(--teal-dark);
+    }
+    .rank-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #fff3c7;
+      color: #7c4a03;
+      border: 1.5px solid #ecc664;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .rank-pill.crimson {
+      background: #fbeae8;
+      color: #96251f;
+      border-color: #ebb7b3;
+    }
+    .poster-section-sub {
+      width: 100%;
+      font-size: 0.85rem;
+      color: #36505e;
+      line-height: 1.52;
+    }
+
+    .detail-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ==================== TRÌNH PHÁT VIDEO NỔI BẬT TRONG CHI TIẾT ĐỀN XÃ TẮC ==================== */
+    .video-feature-box {
+      background: var(--card);
+      border: 1px solid #e6d7d5;
       border-top: 4px solid var(--crimson);
       border-radius: 14px;
       overflow: hidden;
+      box-shadow: 0 10px 24px rgba(7, 89, 100, 0.08);
+    }
+    .video-feature-head {
+      padding: 12px 16px;
       display: flex;
-      flex-direction: column;
-      box-shadow: 0 8px 20px rgba(7, 89, 100, 0.06);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      border-bottom: 1px solid #ebe4e3;
+      background: #fffaf9;
     }
-    .video-card.teal-theme {
-      border-top-color: var(--teal);
+    .video-feature-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #8f2922;
     }
-    .video-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px rgba(7, 89, 100, 0.14);
+    .video-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+      flex-shrink: 0;
+    }
+    .video-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .video-lang-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #7c4f04;
+      background: #fff4d4;
+      border: 1px solid #f2d588;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .video-dur-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: #e5f5f6;
+      border: 1px solid #bce0e4;
+      padding: 2px 9px;
+      border-radius: 999px;
     }
 
+    .video-stage {
+      background: #0d2229;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+    }
     .video-player-box {
       position: relative;
       width: 100%;
+      max-width: 980px;
       aspect-ratio: 16 / 9;
       background: #0d2229;
-      border-bottom: 1px solid #d5e2e4;
       overflow: hidden;
     }
     .video-player-box video {
@@ -439,201 +683,67 @@
       position: absolute;
       inset: 0;
       padding: 16px;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       text-align: center;
-      font-size: 0.81rem;
-      color: #f1f5f9;
-      background: #0f2f38;
-    }
-    .video-err-msg.show { display: flex; }
-
-    .video-info {
-      padding: 14px 16px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      flex: 1;
-    }
-
-    .video-meta-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .video-num {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #9e2a23;
-      background: #fbeae8;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .video-card.teal-theme .video-num {
-      color: var(--teal-dark);
-      background: #e2f3f5;
-    }
-
-    .video-lang-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #7c4f04;
-      background: #fff4d4;
-      border: 1px solid #f2d588;
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .video-info h3 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-      line-height: 1.36;
-    }
-    .video-title-zh {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--teal);
-      margin-top: 2px;
-    }
-    body[data-lang="zh"] .video-title-zh {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-      margin-top: 0;
-    }
-
-    .video-desc {
       font-size: 0.82rem;
-      color: #334155;
-      line-height: 1.54;
-    }
-    body[data-lang="both"] .video-desc-zh {
-      margin-top: 5px;
-      padding-top: 5px;
-      border-top: 1px dashed #d9e2e4;
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .video-meta-bot {
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px solid #e6ecee;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px 10px;
-      font-size: 0.73rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .vid-dur {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      color: var(--teal-dark);
-      background: #e9f6f7;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-    }
-
-    /* Thanh ghi chú nháp (ẩn khi isFinalized = true) */
-    .notice-bar {
-      background: #fff9eb;
-      border: 1px solid #ead5a1;
-      border-left: 4px solid var(--gold);
-      border-radius: 10px;
-      color: #7c4a03;
-      font-size: 0.8rem;
-      padding: 12px 16px;
-      line-height: 1.55;
-    }
-    .notice-bar code {
-      background: rgba(198, 146, 44, 0.16);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 0.76rem;
-    }
-    body[data-lang="both"] .notice-zh {
-      display: block;
-      margin-top: 4px;
-      font-size: 0.77rem;
-      color: #925808;
-    }
-
-    /* ==================== PHẦN B: KHUNG ÁP PHÍCH ĐÌNH VẠN NINH ==================== */
-    .dvn-poster-frame {
-      scroll-margin-top: 18px;
-      background: #fffdf9;
-      border: 1.5px solid #e4d4ad;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 14px 34px rgba(7, 89, 100, 0.11);
-    }
-
-    .dvn-head-band {
-      background:
-        radial-gradient(circle at 90% 20%, rgba(255, 226, 142, 0.45) 0%, transparent 45%),
-        linear-gradient(125deg, #fff6df 0%, #f1fafb 60%, #e7f6f7 100%);
-      border-bottom: 3px solid var(--gold);
-      padding: 18px 22px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-    }
-    .dvn-head-band h2 {
-      font-size: clamp(1.22rem, 2.2vw, 1.52rem);
-      font-weight: 800;
-      color: var(--teal-dark);
-      line-height: 1.28;
-    }
-    .sub-zh-head {
-      display: inline;
-      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
-      color: #8f5c08;
-      font-weight: 700;
-      font-size: 1.12rem;
-    }
-    body[data-lang="zh"] .sub-zh-head {
-      font-size: clamp(1.22rem, 2.2vw, 1.48rem);
-      color: var(--teal-dark);
-    }
-    .rank-pill {
-      font-size: 0.74rem;
-      font-weight: 800;
-      background: #fff3c7;
-      color: #7c4a03;
-      border: 1.5px solid #ecc664;
-      padding: 4px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .poster-section-sub {
-      width: 100%;
-      font-size: 0.84rem;
-      color: #36505e;
+      color: #f1f5f9;
+      background: rgba(15, 47, 56, 0.95);
       line-height: 1.5;
     }
-
-    .dvn-body {
-      padding: 20px 22px 22px;
+    .video-err-msg.show { display: flex; }
+    .video-err-actions {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .vid-action-btn {
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .vid-action-btn.primary {
+      background: linear-gradient(135deg, #ffd147 0%, #efa014 100%);
+      border-color: transparent;
+      color: #16222c;
     }
 
-    /* Hàng 1: Ảnh 16:10 + 3 chỉ số nhanh (khớp chiều cao hộp Thông tin khái quát, không khoảng trắng trống) */
+    .video-feature-foot {
+      padding: 11px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+      background: #fbfdfc;
+      border-top: 1px solid #e6ecee;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .video-direct-link {
+      color: var(--teal-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Hàng 1: Ảnh 16:10 + 3 thông số nhanh | Hộp Thông tin khái quát */
     .main-grid {
       display: grid;
       grid-template-columns: 1.06fr 0.94fr;
@@ -664,6 +774,7 @@
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
+      object-position: center 40%;
       display: block;
       cursor: zoom-in;
       background: #eaf2f3;
@@ -710,6 +821,10 @@
       background: linear-gradient(180deg, #fff8e4 0%, #ffffff 100%);
       border-color: #edd082;
     }
+    .mini-stat.crimson {
+      background: linear-gradient(180deg, #fff2f1 0%, #ffffff 100%);
+      border-color: #edc2be;
+    }
     .mini-stat strong {
       display: block;
       font-size: 1rem;
@@ -718,6 +833,7 @@
       line-height: 1.25;
     }
     .mini-stat.gold strong { color: #8c5c08; }
+    .mini-stat.crimson strong { color: #9c2b25; }
     .mini-stat span {
       display: block;
       font-size: 0.69rem;
@@ -739,6 +855,7 @@
       gap: 12px;
       box-shadow: 0 6px 18px rgba(7, 89, 100, 0.05);
     }
+    .fact-box.crimson { border-left-color: var(--crimson); }
 
     .fact-head {
       display: flex;
@@ -799,7 +916,7 @@
       margin-top: 0;
     }
 
-    /* Nhãn số thứ tự mục 01..05 đồng nhất */
+    /* Nhãn số thứ tự mục */
     .sec-title-row {
       display: flex;
       align-items: center;
@@ -830,14 +947,13 @@
       margin-bottom: 0;
     }
 
-    /* Hàng 2: Lịch sử & Kiến trúc chữ Đinh */
+    /* Lưới 2 cột thông tin */
     .section-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
       align-items: stretch;
     }
-
     .info-card {
       min-width: 0;
       background: var(--card);
@@ -853,6 +969,8 @@
     }
     .info-card.gold { border-top-color: var(--gold); }
     .info-card.gold .sec-title-row h3 { color: #8c5c08; }
+    .info-card.crimson { border-top-color: var(--crimson); }
+    .info-card.crimson .sec-title-row h3 { color: #9c2b25; }
 
     .zh-sub {
       color: #3a5261;
@@ -890,7 +1008,7 @@
       border-color: #f0cf7b;
     }
 
-    /* Hàng 3: Hệ thống 8 vị thần thờ tự & 2 ban thờ họ */
+    /* Thẻ vị thần (Tam vị Đền Xã Tắc 3 cột & 8 vị Đình Vạn Ninh 4 cột) */
     .deities-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -943,12 +1061,16 @@
       gap: 10px;
       align-items: stretch;
     }
+    .deities-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
     .deity-card {
       min-width: 0;
       background: #fffdf8;
       border: 1px solid #e7decb;
       border-radius: 11px;
-      padding: 11px 12px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -959,34 +1081,37 @@
       background: linear-gradient(180deg, #fff6d9 0%, #fffdf8 100%);
       border: 1.5px solid #e9be57;
     }
-    .deity-card:hover {
-      transform: translateY(-2px);
-      border-color: #8ccbd2;
-    }
+    .deity-card:hover { transform: translateY(-2px); border-color: #8ccbd2; }
     .deity-name-vi {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--teal-dark);
       line-height: 1.32;
     }
     .deity-name-zh {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #4b6170;
       margin-top: 2px;
     }
     body[data-lang="zh"] .deity-name-zh {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--teal-dark);
       margin-top: 0;
     }
     .deity-role {
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       color: #8f2922;
       font-weight: 700;
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+    .deity-note {
+      font-size: 0.77rem;
+      color: #435966;
+      line-height: 1.48;
+      margin-top: 4px;
     }
     .deity-foot { margin-top: auto; padding-top: 3px; }
 
@@ -1025,7 +1150,7 @@
     }
     body[data-lang="zh"] .altar-zh { color: var(--ink); margin-top: 0; }
 
-    /* Hàng 4: Lễ hội gộp chung 1 khối (Phần lễ + Phần hội) */
+    /* Hộp Lễ hội (Phần lễ & Phần hội) */
     .festival-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1104,8 +1229,19 @@
       padding: 4px 11px;
       border-radius: 999px;
     }
+    .ritual-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #8f2922;
+      background: #fbeae8;
+      border: 1px solid #efc2be;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
 
-    /* Hàng 5: Dòng thời gian có đường nối ngang */
+    /* Dòng thời gian (3 cột hoặc 4 cột) */
     .timeline-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1122,12 +1258,16 @@
       align-items: stretch;
       margin-top: 4px;
     }
+    .timeline.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
     .timeline::before {
       content: "";
       position: absolute;
       top: 27px;
-      left: 14%;
-      right: 14%;
+      left: 11%;
+      right: 11%;
       height: 3px;
       background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 50%, var(--teal) 100%);
       opacity: 0.35;
@@ -1141,9 +1281,9 @@
       border: 1px solid var(--border);
       border-top: 3px solid var(--gold);
       border-radius: 12px;
-      padding: 14px 15px;
-      font-size: 0.83rem;
-      line-height: 1.56;
+      padding: 14px 14px;
+      font-size: 0.82rem;
+      line-height: 1.54;
       display: flex;
       flex-direction: column;
     }
@@ -1168,13 +1308,13 @@
       box-shadow: 0 0 0 3px #fdf9ef;
     }
     .tl-year {
-      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--crimson-dark);
+      line-height: 1.25;
     }
 
-    /* Hàng 6: Thông điệp bảo tồn */
+    /* Banner thông điệp */
     .message-banner {
       background:
         radial-gradient(circle at 88% 20%, rgba(255, 224, 130, 0.28) 0%, transparent 45%),
@@ -1203,7 +1343,6 @@
       border-radius: 999px;
     }
     .message-banner blockquote {
-      font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
       font-weight: 600;
       font-size: clamp(1rem, 1.9vw, 1.2rem);
       color: #fff4d2;
@@ -1328,23 +1467,17 @@
     .lightbox-close:hover { background: rgba(184, 59, 51, 0.85); }
 
     @media (max-width: 940px) {
-      .deities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .deities-grid, .timeline.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .deities-grid.cols-3 { grid-template-columns: 1fr; }
       .altars-row, .fest-grid { grid-template-columns: 1fr; }
-      .video-grid, .main-grid, .section-grid, .timeline { grid-template-columns: 1fr; }
-      .video-grid.is-single .video-card {
-        grid-template-columns: 1fr;
-        border-left: 1px solid #dce6e7;
-        border-top: 4px solid var(--crimson);
-      }
-      .video-grid.is-single .video-player-box {
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid #d5e2e4;
-      }
-      .video-grid.is-single .video-info { padding: 14px 16px 15px; gap: 7px; }
+      .main-grid, .section-grid, .timeline { grid-template-columns: 1fr; }
       .timeline::before { display: none; }
-      .poster-body { padding: 20px 16px 22px; gap: 20px; }
-      .dvn-body { padding: 16px 16px 18px; gap: 15px; }
+      .poster-body { padding: 20px 16px 22px; }
+      .detail-body { padding: 16px 15px 18px; gap: 15px; }
+    }
+
+    @media (max-width: 740px) {
+      .hub-grid { grid-template-columns: 1fr; gap: 16px; }
     }
 
     @media (max-width: 600px) {
@@ -1376,21 +1509,22 @@
         padding: 6px 8px;
         text-align: center;
       }
-      .poster-hero { padding: 20px 14px 20px; }
+      .poster-hero { padding: 20px 14px 19px; }
       .pill { font-size: 0.68rem; padding: 4px 10px; }
       .hero-sub { font-size: 0.84rem; }
-      .hero-jump-bar { flex-direction: column; align-items: stretch; gap: 8px; }
-      .jump-pill { width: 100%; }
-      .poster-body { padding: 15px 11px 18px; gap: 16px; }
-      .video-showcase-section { padding: 15px 12px 16px; gap: 13px; }
-      .video-info { padding: 12px 13px 13px; }
-      .dvn-head-band { padding: 14px 14px 13px; }
-      .dvn-body { padding: 13px 12px 15px; gap: 13px; }
+      .poster-body { padding: 15px 11px 18px; gap: 15px; }
+      .hub-card-body { padding: 15px 15px 16px; }
+      .hub-card h3 { font-size: 1.12rem; }
+      .view-nav-bar { padding: 9px 10px; gap: 7px; }
+      .view-nav-btn { flex: 1 1 100%; min-height: 40px; font-size: 0.78rem; }
+      .detail-head-band { padding: 14px 14px 13px; }
+      .detail-body { padding: 13px 12px 15px; gap: 13px; }
       .mini-stats { gap: 6px; }
-      .mini-stat strong { font-size: 0.92rem; }
+      .mini-stat strong { font-size: 0.9rem; }
       .fact-box, .info-card, .timeline-box, .deities-box, .festival-box { padding: 14px 13px; }
-      .deities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .deity-card { padding: 9px 10px; }
+      .deities-grid, .timeline.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .deities-grid.cols-3 { grid-template-columns: 1fr; }
+      .deity-card { padding: 10px 10px; }
       .decree-tag { white-space: normal; font-size: 0.64rem; }
       .message-banner { padding: 18px 14px; }
       .poster-foot {
@@ -1403,46 +1537,39 @@
       .actions-row .btn { width: 100%; }
     }
 
-    /* Tối ưu In / Xuất PDF áp phích Đình Vạn Ninh */
+    /* Tối ưu In / Lưu PDF đúng mục đang mở */
     @media print {
       @page { size: A4; margin: 10mm; }
       * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      body {
-        background: #ffffff !important;
-        padding: 0 !important;
-        min-height: auto;
-      }
+      body { background: #ffffff !important; padding: 0 !important; min-height: auto; }
       .wrap { max-width: 100%; gap: 0; }
-      .topbar, .hero-jump-bar, .video-showcase-section, .notice-bar, .actions-row, .lightbox, .zoom-hint {
+      .topbar, .view-nav-bar, .video-feature-box, .actions-row, .lightbox, .zoom-hint, .sub-view:not(.is-active) {
         display: none !important;
       }
-      .poster {
-        box-shadow: none !important;
-        border: 1px solid #cbbda0 !important;
-        border-radius: 8px !important;
-      }
+      .poster { box-shadow: none !important; border: 1px solid #cbbda0 !important; border-radius: 8px !important; }
       .poster-hero { padding: 14px 18px 12px !important; }
       .poster-body { padding: 12px 14px !important; gap: 10px !important; }
-      .dvn-poster-frame { box-shadow: none !important; border-radius: 8px !important; }
-      .dvn-head-band { padding: 10px 14px !important; }
-      .dvn-body { padding: 12px 14px !important; gap: 11px !important; }
+      .detail-frame { box-shadow: none !important; border-radius: 8px !important; }
+      .detail-head-band { padding: 10px 14px !important; }
+      .detail-body { padding: 12px 14px !important; gap: 11px !important; }
       .main-grid { grid-template-columns: 1.05fr 0.95fr !important; gap: 10px !important; }
-      .section-grid, .fest-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      .section-grid, .fest-grid, .hub-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
       .timeline { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+      .timeline.cols-4 { grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; }
       .deities-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 7px !important; }
+      .deities-grid.cols-3 { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
       .altars-row { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
-      .sec-title-row, .dvn-head-band { break-after: avoid !important; }
-      .dvn-head-band, .main-grid, .photo-card, .fact-box, .section-grid, .info-card, .deities-box, .deity-card, .altars-row, .festival-box, .fest-panel, .timeline-box, .tl-item, .message-banner, .poster-foot {
+      .detail-head-band, .main-grid, .photo-card, .fact-box, .info-card, .deities-box, .deity-card, .altars-row, .festival-box, .fest-panel, .timeline-box, .tl-item, .message-banner, .poster-foot, .hub-card {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
     }
   </style>
 </head>
-<body data-lang="both">
+<body data-lang="both" data-view="hub">
   <div class="wrap">
     <header class="topbar">
       <nav class="site-nav" aria-label="Điều hướng Tủ sách số 10A11">
@@ -1468,7 +1595,7 @@
     </header>
 
     <main>
-      <article class="poster">
+      <article class="poster" id="page-top">
         <header class="poster-hero">
           <div class="badge-row">
             <span class="pill">
@@ -1481,243 +1608,519 @@
             <span class="hero-zh lang-zh" lang="zh-CN">芒街2坊本土文化遗产</span>
           </h1>
           <p class="hero-sub">
-            <span class="lang-vi">Video thuyết minh và áp phích thông tin di sản địa phương</span>
-            <span class="hero-sub-zh lang-zh" lang="zh-CN">本土历史文化双语视频与数字海报</span>
+            <span class="lang-vi">Chọn từng mục bên dưới để xem video, hình ảnh và thông tin chi tiết</span>
+            <span class="hero-sub-zh lang-zh" lang="zh-CN">点击下方卡片，查看对应视频、图片与详细介绍</span>
           </p>
-          <div class="hero-jump-bar" role="navigation" aria-label="Chuyển nhanh trong Mục 2.1 / 板块内快速跳转">
-            <a class="jump-pill gold" href="#heritage-videos-section">
-              <span aria-hidden="true">▶</span>
-              <span class="lang-vi">Video Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>社稷庙视频</span>
-            </a>
-            <a class="jump-pill light" href="#dinh-van-ninh-section">
-              <span aria-hidden="true">📜</span>
-              <span class="lang-vi">Áp phích Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>万宁亭海报</span>
-            </a>
-          </div>
         </header>
 
         <div class="poster-body">
-          <!-- PHẦN A: VIDEO ĐỀN XÃ TẮC -->
-          <section class="video-showcase-section" id="heritage-videos-section" aria-labelledby="videos-heading">
-            <div class="block-head">
-              <div>
-                <h2 id="videos-heading">
-                  <span class="lang-vi">Video giới thiệu di sản: Đền Xã Tắc</span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产主题视频：社稷庙</span>
-                </h2>
-                <p class="block-sub">
-                  <span class="lang-vi">Video đồ họa song ngữ Việt – Trung giới thiệu Lễ hội Đền Xã Tắc.</span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>越中双语动态图文短片，介绍社稷庙庙会与历史文化价值。</span>
-                </p>
-              </div>
-              <span class="block-badge">1 Video HD</span>
+          <!-- ==================== MÀN HÌNH 1: DANH SÁCH MỤC CON 2.1 ==================== -->
+          <section class="sub-view is-active" id="view-hub" aria-labelledby="hub-heading">
+            <div class="hub-head">
+              <h2 id="hub-heading">
+                <span class="lang-vi">Chọn di sản để khám phá</span>
+                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>选择要浏览的遗产主题</span>
+              </h2>
+              <span class="hub-count-pill">
+                <span class="lang-vi">2 mục</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>2 个主题</span>
+              </span>
             </div>
 
-            <div class="video-grid" id="heritage-video-grid"></div>
-          </section>
-
-          <div class="notice-bar" id="draft-notice">
-            <span class="lang-vi"><strong>Ghi chú:</strong> Khung áp phích in PDF bên dưới có thể chỉnh sửa thêm trong <code>HERITAGE_DATA</code>.</span>
-            <span class="notice-zh lang-zh" lang="zh-CN"><strong>提示：</strong>下方海报内容可在 <code>HERITAGE_DATA</code> 中继续编辑。</span>
-          </div>
-
-          <!-- PHẦN B: KHUNG ÁP PHÍCH ĐÌNH VẠN NINH ĐÓNG KHUNG THỐNG NHẤT -->
-          <section class="dvn-poster-frame" id="dinh-van-ninh-section" aria-labelledby="poster-heading">
-            <header class="dvn-head-band">
-              <h2 id="poster-heading">
-                <span class="lang-vi">Áp phích di sản: <span id="poster-title-vi"></span></span>
-                <span class="sub-zh-head lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产海报：<span id="poster-title-zh"></span></span>
-              </h2>
-              <span class="rank-pill">
-                <span class="lang-vi">Di tích cấp tỉnh (2011)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>省级遗迹（2011年）</span>
-              </span>
-              <p class="poster-section-sub">
-                <span class="lang-vi" id="poster-sub-vi"></span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="poster-sub-zh"></span></span>
-              </p>
-            </header>
-
-            <div class="dvn-body">
-              <!-- Hàng 1: Ảnh lễ hội + 3 thông số nhanh | Thông tin khái quát -->
-              <div class="main-grid">
-                <figure class="photo-card">
-                  <div class="photo-frame">
-                    <img id="h-img" src="./dinh-van-ninh.jpg" alt="Đoàn rước thần trong Lễ hội Đình Vạn Ninh" tabindex="0" role="button" aria-label="Phóng to hình ảnh Đình Vạn Ninh / 放大查看万宁亭图片" />
-                    <span class="zoom-hint" aria-hidden="true">
-                      🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span>
-                    </span>
-                  </div>
-                  <figcaption class="photo-cap">
-                    <span class="lang-vi" id="h-cap-vi"></span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="h-cap-zh"></span></span>
-                  </figcaption>
-                  <div class="mini-stats" aria-label="Thông số nổi bật Đình Vạn Ninh">
-                    <div class="mini-stat">
-                      <strong>~200 m²</strong>
-                      <span><span class="lang-vi">Diện tích</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>占地</span></span>
-                    </div>
-                    <div class="mini-stat gold">
-                      <strong>32</strong>
-                      <span><span class="lang-vi">Cột gỗ</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>木柱</span></span>
-                    </div>
-                    <div class="mini-stat">
-                      <strong>8</strong>
-                      <span><span class="lang-vi">Vị thần</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>圣神</span></span>
-                    </div>
-                  </div>
-                </figure>
-
-                <section class="fact-box" aria-labelledby="fact-heading">
-                  <div class="fact-head">
-                    <h3 id="fact-heading">
-                      <span class="lang-vi">Thông tin khái quát</span>
-                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产基本信息</span>
-                    </h3>
-                    <span class="fact-badge">10A11</span>
-                  </div>
-                  <div class="fact-list">
-                    <div class="fact-item">
-                      <span class="fact-label">
-                        <span class="lang-vi">Địa bàn</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>所在地</span>
-                      </span>
-                      <span id="h-location"></span>
-                    </div>
-                    <div class="fact-item">
-                      <span class="fact-label">
-                        <span class="lang-vi">Danh hiệu / Mốc lịch sử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>级别与年代</span>
-                      </span>
-                      <span id="h-type"></span>
-                    </div>
-                    <div class="fact-item">
-                      <span class="fact-label">
-                        <span class="lang-vi">Lễ hội thường niên</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>年度庙会</span>
-                      </span>
-                      <span id="h-festival-date"></span>
-                    </div>
-                    <div class="fact-item">
-                      <span class="fact-label">
-                        <span class="lang-vi">Đơn vị thực hiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>创作单位</span>
-                      </span>
-                      <span class="lang-vi">Chi đoàn Lớp 10A11 – Trường THPT Trần Phú</span>
-                      <span class="lang-zh sub-zh" lang="zh-CN">陈富高中 10A11班团支部</span>
-                    </div>
-                    <div class="fact-item">
-                      <span class="fact-label">
-                        <span class="lang-vi">Nguồn tư liệu &amp; ảnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>参考来源</span>
-                      </span>
-                      <span id="h-source"></span>
-                    </div>
-                  </div>
-                </section>
-              </div>
-
-              <!-- Hàng 2: 01 Lịch sử & 02 Kiến trúc -->
-              <div class="section-grid">
-                <section class="info-card">
-                  <div class="sec-title-row">
-                    <span class="sec-num">01</span>
-                    <h3>
-                      <span class="lang-vi">Giá trị lịch sử &amp; nguồn gốc thờ tự</span>
-                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史渊源与建亭背景</span>
-                    </h3>
-                  </div>
-                  <p class="lang-vi" id="h-history-vi"></p>
-                  <p class="zh-sub lang-zh" id="h-history-zh" lang="zh-CN"></p>
-                </section>
-
-                <section class="info-card gold">
-                  <div class="sec-title-row">
-                    <span class="sec-num gold">02</span>
-                    <h3>
-                      <span class="lang-vi">Kiến trúc truyền thống chữ Đinh (丁)</span>
-                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>传统“丁”字形建筑特色</span>
-                    </h3>
-                  </div>
-                  <p class="lang-vi" id="h-arch-vi"></p>
-                  <p class="zh-sub lang-zh" id="h-arch-zh" lang="zh-CN"></p>
-                  <div class="specs-row" id="h-arch-specs"></div>
-                </section>
-              </div>
-
-              <!-- Hàng 3: 03 Hệ thống 8 vị thần & 2 ban thờ họ -->
-              <section class="deities-box" aria-labelledby="deities-heading">
-                <div class="deities-head">
-                  <div class="sec-title-row">
-                    <span class="sec-num crimson">03</span>
-                    <h3 id="deities-heading">
-                      <span class="lang-vi">Hệ thống thờ tự (8 vị thần) &amp; sắc phong</span>
-                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>供奉神系（八位圣神）与敕封文物</span>
-                    </h3>
-                  </div>
-                  <div class="deities-legend">
-                    <span class="decree-tag temple">
-                      <span class="lang-vi">Sắc vua Tự Đức tại đình (4 vị)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>嗣德帝敕封藏于亭内（4位）</span>
-                    </span>
-                    <span class="decree-tag hannom">
-                      <span class="lang-vi">Lưu giữ tại Viện Hán Nôm (4 vị)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>藏于汉喃研究院（4位）</span>
-                    </span>
-                  </div>
-                </div>
-                <div class="deities-grid" id="h-deities"></div>
-                <div class="altars-row" id="h-altars"></div>
-              </section>
-
-              <!-- Hàng 4: 04 Lễ hội Đình Vạn Ninh (gộp gọn Phần lễ & Phần hội) -->
-              <section class="festival-box" aria-labelledby="festival-heading">
-                <div class="festival-head">
-                  <div class="sec-title-row">
-                    <span class="sec-num gold">04</span>
-                    <h3 id="festival-heading">
-                      <span class="lang-vi">Lễ hội Đình Vạn Ninh</span>
-                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>万宁亭传统庙会</span>
-                    </h3>
-                  </div>
-                  <span class="fest-date-pill">
-                    <span class="lang-vi">10 – 11 tháng Giêng ÂL</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>农历正月初十至十一</span>
+            <div class="hub-grid">
+              <!-- THẺ 1: LỄ HỘI ĐỀN XÃ TẮC -->
+              <a class="hub-card" href="#den-xa-tac" data-open-view="den-xa-tac">
+                <div class="hub-media">
+                  <img src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc" />
+                  <span class="hub-media-badge">
+                    ▶ <span class="lang-vi">Video 1:25 + Thông tin</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>视频与图文</span>
                   </span>
                 </div>
-                <div class="fest-grid">
-                  <div class="fest-panel">
-                    <h4>
-                      <span class="lang-vi">Phần lễ truyền thống</span>
-                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>祭礼部分</span>
-                    </h4>
-                    <p class="lang-vi" id="h-ritual-vi"></p>
-                    <p class="zh-sub lang-zh" id="h-ritual-zh" lang="zh-CN"></p>
+                <div class="hub-card-body">
+                  <div class="hub-card-top">
+                    <span class="hub-num">01</span>
+                    <span class="hub-tag">
+                      <span class="lang-vi">Di tích cấp Quốc gia (2020)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>国家级遗迹</span>
+                    </span>
                   </div>
-                  <div class="fest-panel play">
-                    <h4>
-                      <span class="lang-vi">Phần hội &amp; trò chơi dân gian</span>
-                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>节庆与民俗游戏</span>
-                    </h4>
-                    <p class="lang-vi" id="h-fest-vi"></p>
-                    <p class="zh-sub lang-zh" id="h-fest-zh" lang="zh-CN"></p>
-                    <div class="festival-games" id="h-games"></div>
-                  </div>
-                </div>
-              </section>
-
-              <!-- Hàng 5: 05 Dòng thời gian có đường nối -->
-              <section class="timeline-box" aria-labelledby="timeline-heading">
-                <div class="sec-title-row">
-                  <span class="sec-num">05</span>
-                  <h3 id="timeline-heading">
-                    <span class="lang-vi">Dòng thời gian dấu mốc lịch sử</span>
-                    <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史发展脉络</span>
+                  <h3>
+                    <span class="lang-vi">Lễ hội Đền Xã Tắc</span>
+                    <span class="hub-title-zh lang-zh" lang="zh-CN">社稷庙庙会</span>
                   </h3>
+                  <div class="hub-desc">
+                    <p class="lang-vi">Video song ngữ Việt – Trung kèm lịch sử, Tam vị thánh, nghi lễ và ý nghĩa cột mốc văn hóa biên cương.</p>
+                    <p class="hub-desc-zh lang-zh" lang="zh-CN">含越中双语短片、历史渊源、三位圣神、祭礼流程及边疆文化“界碑”意义。</p>
+                  </div>
+                  <div class="hub-meta">
+                    <span>📅 <span class="lang-vi">29/01 – 01/02 ÂL</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>农历正月廿九至二月初一</span></span>
+                    <span>🎬 1:25</span>
+                  </div>
+                  <span class="hub-cta">
+                    <span class="lang-vi">Xem video &amp; thông tin</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看视频与详情</span> <span aria-hidden="true">→</span>
+                  </span>
                 </div>
-                <div class="timeline" id="h-timeline"></div>
-              </section>
+              </a>
 
-              <!-- Hàng 6: Thông điệp bảo tồn -->
-              <section class="message-banner">
-                <div class="msg-label">
-                  <span class="lang-vi">Thông điệp gìn giữ &amp; phát huy di sản</span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>传承与保护寄语</span>
+              <!-- THẺ 2: ĐÌNH VẠN NINH -->
+              <a class="hub-card gold-theme" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
+                <div class="hub-media">
+                  <img src="./dinh-van-ninh.jpg" alt="Đoàn rước thần trong Lễ hội Đình Vạn Ninh" />
+                  <span class="hub-media-badge">
+                    📜 <span class="lang-vi">Áp phích chi tiết</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>双语图文海报</span>
+                  </span>
                 </div>
-                <blockquote class="lang-vi" id="h-msg-vi"></blockquote>
-                <div class="msg-zh lang-zh" id="h-msg-zh" lang="zh-CN"></div>
-              </section>
+                <div class="hub-card-body">
+                  <div class="hub-card-top">
+                    <span class="hub-num">02</span>
+                    <span class="hub-tag">
+                      <span class="lang-vi">Di tích cấp tỉnh (2011)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>省级遗迹</span>
+                    </span>
+                  </div>
+                  <h3>
+                    <span class="lang-vi">Đình Vạn Ninh</span>
+                    <span class="hub-title-zh lang-zh" lang="zh-CN">万宁亭</span>
+                  </h3>
+                  <div class="hub-desc">
+                    <p class="lang-vi">Kiến trúc chữ Đinh (丁), 32 cột gỗ, hệ thống 8 vị thần thờ tự, sắc phong và lễ hội dân gian đầu xuân.</p>
+                    <p class="hub-desc-zh lang-zh" lang="zh-CN">传统“丁”字形建筑、32根木柱、八位圣神敕封文物及春季传统庙会。</p>
+                  </div>
+                  <div class="hub-meta">
+                    <span>📅 <span class="lang-vi">10 – 11 tháng Giêng ÂL</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>农历正月初十至十一</span></span>
+                    <span>🏛 ~200 m²</span>
+                  </div>
+                  <span class="hub-cta">
+                    <span class="lang-vi">Xem áp phích chi tiết</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看海报详情</span> <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </a>
             </div>
+            <!-- Muốn thêm di sản thứ 3: sao chép 1 thẻ hub-card vào .hub-grid và thêm 1 khối sub-view tương ứng bên dưới -->
+          </section>
+
+          <!-- ==================== MÀN HÌNH 2: CHI TIẾT LỄ HỘI ĐỀN XÃ TẮC ==================== -->
+          <section class="sub-view" id="view-xa-tac" aria-labelledby="xt-heading">
+            <div class="view-nav-bar">
+              <a class="view-nav-btn" href="#hub" data-open-view="hub">
+                ← <span class="lang-vi">Quay lại danh sách mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回 2.1 列表</span>
+              </a>
+              <a class="view-nav-btn alt" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
+                <span class="lang-vi">Xem Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看万宁亭</span> →
+              </a>
+            </div>
+
+            <section class="detail-frame crimson-edge">
+              <header class="detail-head-band">
+                <h2 id="xt-heading">
+                  <span class="lang-vi" id="xt-title-vi"></span>
+                  <span class="sub-zh-head lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="xt-title-zh"></span></span>
+                </h2>
+                <span class="rank-pill crimson">
+                  <span class="lang-vi">Di tích Quốc gia (2020)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>国家级遗迹（2020年）</span>
+                </span>
+                <p class="poster-section-sub">
+                  <span class="lang-vi" id="xt-sub-vi"></span>
+                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="xt-sub-zh"></span></span>
+                </p>
+              </header>
+
+              <div class="detail-body">
+                <!-- VIDEO LỄ HỘI ĐỀN XÃ TẮC -->
+                <div class="video-feature-box">
+                  <div class="video-feature-head">
+                    <span class="video-feature-title">
+                      <span class="video-dot" aria-hidden="true"></span>
+                      <span class="lang-vi">Video Lễ hội Đền Xã Tắc</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙庙会视频</span>
+                    </span>
+                    <div class="video-tags-row">
+                      <span class="video-lang-tag">
+                        <span class="lang-vi">Song ngữ Việt – Trung</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>越中双语字幕</span>
+                      </span>
+                      <span class="video-dur-tag">⏱ 1:25 HD</span>
+                    </div>
+                  </div>
+                  <div class="video-stage">
+                    <div class="video-player-box">
+                      <video id="xt-video" controls preload="metadata" playsinline src="./le-hoi-den-xa-tac.mp4" poster="./den-xa-tac.jpg" aria-label="Video Lễ hội Đền Xã Tắc song ngữ Việt – Trung"></video>
+                      <div class="video-err-msg" id="xt-vid-err">
+                        <div>
+                          <span class="lang-vi">Không tải được video (<code>./le-hoi-den-xa-tac.mp4</code>). Có thể do trình duyệt lưu bản cũ hoặc mạng chậm.</span>
+                          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载视频（<code>./le-hoi-den-xa-tac.mp4</code>），可能是缓存或网络波动。</span>
+                        </div>
+                        <div class="video-err-actions">
+                          <button type="button" class="vid-action-btn primary" id="xt-vid-retry">
+                            ↻ <span class="lang-vi">Thử tải lại</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>重试</span>
+                          </button>
+                          <a class="vid-action-btn" href="./le-hoi-den-xa-tac.mp4" target="_blank" rel="noopener noreferrer">
+                            ↗ <span class="lang-vi">Mở video trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直接打开</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="video-feature-foot">
+                    <span>
+                      <span class="lang-vi">Nguồn ảnh trong video: Cổng TTĐT phường Móng Cái 1</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>视频图源：芒街1坊电子门户网站</span>
+                    </span>
+                    <a class="video-direct-link" href="./le-hoi-den-xa-tac.mp4" target="_blank" rel="noopener noreferrer">
+                      ↗ <span class="lang-vi">Mở trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直链观看</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Hàng 1: Ảnh cổng tam quan + 3 mốc nhanh | Thông tin khái quát -->
+                <div class="main-grid">
+                  <figure class="photo-card">
+                    <div class="photo-frame">
+                      <img id="xt-img" src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc, Móng Cái, Quảng Ninh" class="zoomable-img" tabindex="0" role="button" aria-label="Phóng to hình ảnh Đền Xã Tắc / 放大查看社稷庙图片" />
+                      <span class="zoom-hint" aria-hidden="true">
+                        🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span>
+                      </span>
+                    </div>
+                    <figcaption class="photo-cap">
+                      <span class="lang-vi" id="xt-cap-vi"></span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="xt-cap-zh"></span></span>
+                    </figcaption>
+                    <div class="mini-stats" aria-label="Mốc nổi bật Đền Xã Tắc">
+                      <div class="mini-stat">
+                        <strong>2005</strong>
+                        <span><span class="lang-vi">Cấp tỉnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>省级遗迹</span></span>
+                      </div>
+                      <div class="mini-stat gold">
+                        <strong>2018</strong>
+                        <span><span class="lang-vi">Phục dựng lễ</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>恢复庙会</span></span>
+                      </div>
+                      <div class="mini-stat crimson">
+                        <strong>2020</strong>
+                        <span><span class="lang-vi">Cấp Quốc gia</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>国家级</span></span>
+                      </div>
+                    </div>
+                  </figure>
+
+                  <section class="fact-box crimson" aria-labelledby="xt-fact-heading">
+                    <div class="fact-head">
+                      <h3 id="xt-fact-heading">
+                        <span class="lang-vi">Thông tin khái quát</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产基本信息</span>
+                      </h3>
+                      <span class="fact-badge">10A11</span>
+                    </div>
+                    <div class="fact-list">
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Vị trí / Địa bàn</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>所在地</span></span>
+                        <span id="xt-location"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Danh hiệu / Xếp hạng</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗迹级别</span></span>
+                        <span id="xt-type"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Lễ hội thường niên</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>年度庙会</span></span>
+                        <span id="xt-festival-date"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Đơn vị thực hiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>创作单位</span></span>
+                        <span class="lang-vi">Chi đoàn Lớp 10A11 – Trường THPT Trần Phú</span>
+                        <span class="lang-zh sub-zh" lang="zh-CN">陈富高中 10A11班团支部</span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Nguồn tư liệu &amp; ảnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>参考来源</span></span>
+                        <span id="xt-source"></span>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <!-- 01 & 02: Lịch sử & Ý nghĩa -->
+                <div class="section-grid">
+                  <section class="info-card">
+                    <div class="sec-title-row">
+                      <span class="sec-num">01</span>
+                      <h3>
+                        <span class="lang-vi">Lịch sử hình thành &amp; vị trí địa đầu</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史渊源与边疆位置</span>
+                      </h3>
+                    </div>
+                    <p class="lang-vi" id="xt-history-vi"></p>
+                    <p class="zh-sub lang-zh" id="xt-history-zh" lang="zh-CN"></p>
+                  </section>
+
+                  <section class="info-card gold">
+                    <div class="sec-title-row">
+                      <span class="sec-num gold">02</span>
+                      <h3>
+                        <span class="lang-vi">Ý nghĩa “Sơn hà Xã Tắc”</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>“山河社稷”与文化意义</span>
+                      </h3>
+                    </div>
+                    <p class="lang-vi" id="xt-meaning-vi"></p>
+                    <p class="zh-sub lang-zh" id="xt-meaning-zh" lang="zh-CN"></p>
+                  </section>
+                </div>
+
+                <!-- 03: Tam vị thánh phụng thờ -->
+                <section class="deities-box" aria-labelledby="xt-deities-heading">
+                  <div class="deities-head">
+                    <div class="sec-title-row">
+                      <span class="sec-num crimson">03</span>
+                      <h3 id="xt-deities-heading">
+                        <span class="lang-vi">Tam vị thánh được phụng thờ</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>庙内供奉的三位圣神</span>
+                      </h3>
+                    </div>
+                  </div>
+                  <div class="deities-grid cols-3" id="xt-deities"></div>
+                </section>
+
+                <!-- 04: Lễ hội Đền Xã Tắc -->
+                <section class="festival-box" aria-labelledby="xt-festival-heading">
+                  <div class="festival-head">
+                    <div class="sec-title-row">
+                      <span class="sec-num gold">04</span>
+                      <h3 id="xt-festival-heading">
+                        <span class="lang-vi">Lễ hội Đền Xã Tắc hằng năm</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙年度传统庙会</span>
+                      </h3>
+                    </div>
+                    <span class="fest-date-pill">
+                      <span class="lang-vi">29/01 – 01/02 ÂL</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>农历正月廿九至二月初一</span>
+                    </span>
+                  </div>
+                  <div class="fest-grid">
+                    <div class="fest-panel">
+                      <h4>
+                        <span class="lang-vi">Phần lễ trang nghiêm</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>庄重祭礼</span>
+                      </h4>
+                      <p class="lang-vi" id="xt-ritual-vi"></p>
+                      <p class="zh-sub lang-zh" id="xt-ritual-zh" lang="zh-CN"></p>
+                      <div class="festival-games" id="xt-ritual-chips"></div>
+                    </div>
+                    <div class="fest-panel play">
+                      <h4>
+                        <span class="lang-vi">Phần hội &amp; cộng đồng</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>节庆与民俗活动</span>
+                      </h4>
+                      <p class="lang-vi" id="xt-fest-vi"></p>
+                      <p class="zh-sub lang-zh" id="xt-fest-zh" lang="zh-CN"></p>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 05: Dòng thời gian -->
+                <section class="timeline-box" aria-labelledby="xt-timeline-heading">
+                  <div class="sec-title-row">
+                    <span class="sec-num">05</span>
+                    <h3 id="xt-timeline-heading">
+                      <span class="lang-vi">Dòng thời gian dấu mốc lịch sử</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史发展脉络</span>
+                    </h3>
+                  </div>
+                  <div class="timeline cols-4" id="xt-timeline"></div>
+                </section>
+
+                <section class="message-banner">
+                  <div class="msg-label">
+                    <span class="lang-vi">Thông điệp gìn giữ &amp; phát huy di sản</span>
+                    <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>传承与保护寄语</span>
+                  </div>
+                  <blockquote class="lang-vi" id="xt-msg-vi"></blockquote>
+                  <div class="msg-zh lang-zh" id="xt-msg-zh" lang="zh-CN"></div>
+                </section>
+              </div>
+            </section>
+          </section>
+
+          <!-- ==================== MÀN HÌNH 3: CHI TIẾT ĐÌNH VẠN NINH ==================== -->
+          <section class="sub-view" id="view-van-ninh" aria-labelledby="poster-heading">
+            <div class="view-nav-bar">
+              <a class="view-nav-btn" href="#hub" data-open-view="hub">
+                ← <span class="lang-vi">Quay lại danh sách mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回 2.1 列表</span>
+              </a>
+              <a class="view-nav-btn alt" href="#den-xa-tac" data-open-view="den-xa-tac">
+                ← <span class="lang-vi">Xem Lễ hội Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看社稷庙庙会</span>
+              </a>
+            </div>
+
+            <section class="detail-frame" id="dinh-van-ninh-section">
+              <header class="detail-head-band">
+                <h2 id="poster-heading">
+                  <span class="lang-vi">Áp phích di sản: <span id="poster-title-vi"></span></span>
+                  <span class="sub-zh-head lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产海报：<span id="poster-title-zh"></span></span>
+                </h2>
+                <span class="rank-pill">
+                  <span class="lang-vi">Di tích cấp tỉnh (2011)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>省级遗迹（2011年）</span>
+                </span>
+                <p class="poster-section-sub">
+                  <span class="lang-vi" id="poster-sub-vi"></span>
+                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="poster-sub-zh"></span></span>
+                </p>
+              </header>
+
+              <div class="detail-body">
+                <div class="main-grid">
+                  <figure class="photo-card">
+                    <div class="photo-frame">
+                      <img id="h-img" src="./dinh-van-ninh.jpg" alt="Đoàn rước thần trong Lễ hội Đình Vạn Ninh" class="zoomable-img" tabindex="0" role="button" aria-label="Phóng to hình ảnh Đình Vạn Ninh / 放大查看万宁亭图片" />
+                      <span class="zoom-hint" aria-hidden="true">
+                        🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span>
+                      </span>
+                    </div>
+                    <figcaption class="photo-cap">
+                      <span class="lang-vi" id="h-cap-vi"></span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="h-cap-zh"></span></span>
+                    </figcaption>
+                    <div class="mini-stats" aria-label="Thông số nổi bật Đình Vạn Ninh">
+                      <div class="mini-stat">
+                        <strong>~200 m²</strong>
+                        <span><span class="lang-vi">Diện tích</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>占地</span></span>
+                      </div>
+                      <div class="mini-stat gold">
+                        <strong>32</strong>
+                        <span><span class="lang-vi">Cột gỗ</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>木柱</span></span>
+                      </div>
+                      <div class="mini-stat">
+                        <strong>8</strong>
+                        <span><span class="lang-vi">Vị thần</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>圣神</span></span>
+                      </div>
+                    </div>
+                  </figure>
+
+                  <section class="fact-box" aria-labelledby="fact-heading">
+                    <div class="fact-head">
+                      <h3 id="fact-heading">
+                        <span class="lang-vi">Thông tin khái quát</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产基本信息</span>
+                      </h3>
+                      <span class="fact-badge">10A11</span>
+                    </div>
+                    <div class="fact-list">
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Địa bàn</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>所在地</span></span>
+                        <span id="h-location"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Danh hiệu / Mốc lịch sử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>级别与年代</span></span>
+                        <span id="h-type"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Lễ hội thường niên</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>年度庙会</span></span>
+                        <span id="h-festival-date"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Đơn vị thực hiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>创作单位</span></span>
+                        <span class="lang-vi">Chi đoàn Lớp 10A11 – Trường THPT Trần Phú</span>
+                        <span class="lang-zh sub-zh" lang="zh-CN">陈富高中 10A11班团支部</span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Nguồn tư liệu &amp; ảnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>参考来源</span></span>
+                        <span id="h-source"></span>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="section-grid">
+                  <section class="info-card">
+                    <div class="sec-title-row">
+                      <span class="sec-num">01</span>
+                      <h3>
+                        <span class="lang-vi">Giá trị lịch sử &amp; nguồn gốc thờ tự</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史渊源与建亭背景</span>
+                      </h3>
+                    </div>
+                    <p class="lang-vi" id="h-history-vi"></p>
+                    <p class="zh-sub lang-zh" id="h-history-zh" lang="zh-CN"></p>
+                  </section>
+
+                  <section class="info-card gold">
+                    <div class="sec-title-row">
+                      <span class="sec-num gold">02</span>
+                      <h3>
+                        <span class="lang-vi">Kiến trúc truyền thống chữ Đinh (丁)</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>传统“丁”字形建筑特色</span>
+                      </h3>
+                    </div>
+                    <p class="lang-vi" id="h-arch-vi"></p>
+                    <p class="zh-sub lang-zh" id="h-arch-zh" lang="zh-CN"></p>
+                    <div class="specs-row" id="h-arch-specs"></div>
+                  </section>
+                </div>
+
+                <section class="deities-box" aria-labelledby="deities-heading">
+                  <div class="deities-head">
+                    <div class="sec-title-row">
+                      <span class="sec-num crimson">03</span>
+                      <h3 id="deities-heading">
+                        <span class="lang-vi">Hệ thống thờ tự (8 vị thần) &amp; sắc phong</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>供奉神系（八位圣神）与敕封文物</span>
+                      </h3>
+                    </div>
+                    <div class="deities-legend">
+                      <span class="decree-tag temple">
+                        <span class="lang-vi">Sắc vua Tự Đức tại đình (4 vị)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>嗣德帝敕封藏于亭内（4位）</span>
+                      </span>
+                      <span class="decree-tag hannom">
+                        <span class="lang-vi">Lưu giữ tại Viện Hán Nôm (4 vị)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>藏于汉喃研究院（4位）</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="deities-grid" id="h-deities"></div>
+                  <div class="altars-row" id="h-altars"></div>
+                </section>
+
+                <section class="festival-box" aria-labelledby="festival-heading">
+                  <div class="festival-head">
+                    <div class="sec-title-row">
+                      <span class="sec-num gold">04</span>
+                      <h3 id="festival-heading">
+                        <span class="lang-vi">Lễ hội Đình Vạn Ninh</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>万宁亭传统庙会</span>
+                      </h3>
+                    </div>
+                    <span class="fest-date-pill">
+                      <span class="lang-vi">10 – 11 tháng Giêng ÂL</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>农历正月初十至十一</span>
+                    </span>
+                  </div>
+                  <div class="fest-grid">
+                    <div class="fest-panel">
+                      <h4>
+                        <span class="lang-vi">Phần lễ truyền thống</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>祭礼部分</span>
+                      </h4>
+                      <p class="lang-vi" id="h-ritual-vi"></p>
+                      <p class="zh-sub lang-zh" id="h-ritual-zh" lang="zh-CN"></p>
+                    </div>
+                    <div class="fest-panel play">
+                      <h4>
+                        <span class="lang-vi">Phần hội &amp; trò chơi dân gian</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>节庆与民俗游戏</span>
+                      </h4>
+                      <p class="lang-vi" id="h-fest-vi"></p>
+                      <p class="zh-sub lang-zh" id="h-fest-zh" lang="zh-CN"></p>
+                      <div class="festival-games" id="h-games"></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="timeline-box" aria-labelledby="timeline-heading">
+                  <div class="sec-title-row">
+                    <span class="sec-num">05</span>
+                    <h3 id="timeline-heading">
+                      <span class="lang-vi">Dòng thời gian dấu mốc lịch sử</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史发展脉络</span>
+                    </h3>
+                  </div>
+                  <div class="timeline" id="h-timeline"></div>
+                </section>
+
+                <section class="message-banner">
+                  <div class="msg-label">
+                    <span class="lang-vi">Thông điệp gìn giữ &amp; phát huy di sản</span>
+                    <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>传承与保护寄语</span>
+                  </div>
+                  <blockquote class="lang-vi" id="h-msg-vi"></blockquote>
+                  <div class="msg-zh lang-zh" id="h-msg-zh" lang="zh-CN"></div>
+                </section>
+              </div>
+            </section>
           </section>
         </div>
 
@@ -1734,9 +2137,9 @@
     </main>
 
     <div class="actions-row">
-      <button type="button" class="btn primary" onclick="window.print()">
-        🖨️ <span class="lang-vi">In / Lưu PDF áp phích</span>
-        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>打印 / 导出 PDF</span>
+      <button type="button" class="btn primary" id="print-btn">
+        🖨️ <span class="lang-vi" id="print-label-vi">In / Lưu PDF trang này</span>
+        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="print-label-zh">打印 / 导出 PDF</span></span>
       </button>
       <a class="btn secondary" href="./index.html">
         ← <span class="lang-vi">Quay lại Tủ sách số</span>
@@ -1753,38 +2156,103 @@
 
   <script>
     // =========================================================================
-    // VIDEO CHUYÊN MỤC DI SẢN VĂN HÓA PHƯỜNG MÓNG CÁI 2
+    // DỮ LIỆU MỤC 01: LỄ HỘI ĐỀN XÃ TẮC
     // =========================================================================
-    const HERITAGE_VIDEOS = [
-      {
-        src: "./le-hoi-den-xa-tac.mp4#t=2.0",
-        theme: "",
-        badgeVi: "Video Đền Xã Tắc",
-        badgeZh: "社稷庙视频",
-        langTagVi: "Song ngữ Việt – Trung",
-        langTagZh: "越中双语字幕",
-        duration: "1:25",
-        creditVi: "Nguồn ảnh: Cổng TTĐT phường Móng Cái 1",
-        creditZh: "图源：芒街1坊电子门户网站",
-        titleVi: "Lễ hội Đền Xã Tắc – Nét đẹp văn hóa địa đầu Tổ quốc",
-        titleZh: "社稷庙会——祖国前沿的文化之美",
-        descVi: "Trình bày song ngữ về vị trí, nguồn gốc thờ tự, phần lễ (cấp thủy, mộc dục, nghênh thần, tế lễ), phần hội và ý nghĩa cột mốc văn hóa biên cương.",
-        descZh: "双语介绍地理位置、供奉渊源、祭祀仪式（取水、沐浴、迎神、祭典）、庙会活动及边疆文化“界碑”意义。"
-      }
-    ];
+    const XATAC_DATA = {
+      titleVi: "Lễ hội Đền Xã Tắc",
+      titleZh: "社稷庙庙会",
+      subtitleVi: "Tôn vinh giá trị Di tích lịch sử cấp Quốc gia nơi địa đầu Tổ quốc",
+      subtitleZh: "弘扬祖国边疆国家级历史遗迹与传统庙会价值",
+      photoSrc: "./den-xa-tac.jpg",
+      photoCapVi: "Cổng tam quan Đền Xã Tắc — Di tích lịch sử cấp Quốc gia (QĐ 3238/QĐ-BVHTTDL, 04/11/2020).",
+      photoCapZh: "社稷庙三门——国家级历史遗迹（2020年11月4日第3238/QĐ-BVHTTDL号决定）。",
+      locationVi: "Cạnh bờ sông Ka Long (biên giới Việt – Trung), khu 3, phường Ka Long, TP Móng Cái (cũ), Quảng Ninh",
+      locationZh: "广宁省原芒街市卡龙坊第3区，越中界河卡龙河畔",
+      typeVi: "Di tích lịch sử cấp tỉnh (2005) • Di tích lịch sử cấp Quốc gia (04/11/2020)",
+      typeZh: "省级历史遗迹（2005年）• 国家级历史遗迹（2020年11月4日）",
+      festivalDateVi: "Ngày 29/01 – 01/02 Âm lịch hằng năm (phục dựng từ năm 2018)",
+      festivalDateZh: "每年农历正月廿九至二月初一（2018年起恢复并持续举办）",
+      sourceLabel: "Cổng TTĐT phường Móng Cái 1 & bài viết Lễ hội Đền Xã Tắc (20/02/2023)",
+      sourceLabelZh: "芒街1坊电子门户网站及2023年2月20日社稷庙庙会报道",
+      sourceUrl: "https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322",
+      historyVi: "Đền tọa lạc cạnh bờ sông Ka Long — ranh giới biên giới Việt – Trung. Theo tư liệu di tích, đền khởi dựng từ cuối thế kỷ XIII – đầu thế kỷ XIV (thời Trần); bài viết Lễ hội năm 2023 ghi đền xây dựng từ trước năm Kỷ Mão 1879. Từ năm 2018, lễ hội được phục dựng và duy trì hằng năm theo đạo lý “Uống nước, nhớ nguồn”.",
+      historyZh: "社稷庙坐落于越中界河卡龙河畔。遗迹资料记载其始建于13世纪末至14世纪初（陈朝时期）；2023年庙会报道记述建于己卯年（1879年）之前。自2018年起恢复年度庙会，弘扬“饮水思源”传统。",
+      meaningVi: "Đền Xã Tắc vượt ra khỏi phạm vi thờ thần của một làng, trở thành ngôi đền thờ thần non sông, đất nước (“Sơn hà Xã Tắc”) và là “cột mốc” vững bền khẳng định chủ quyền lãnh thổ Quốc gia, nét đặc trưng văn hóa – tín ngưỡng nơi địa đầu biên cương Tổ quốc.",
+      meaningZh: "社稷庙超越一般村庙范畴，象征“山河社稷”与国家根脉，已成为坚定捍卫祖国边疆领土主权与民族文化信仰的坚实“界碑”。",
+      deities: [
+        {
+          vi: "Xã Tắc Đại Vương",
+          zh: "社稷大王",
+          roleVi: "Thần chủ non sông, đất nước",
+          roleZh: "山河社稷之神",
+          noteVi: "Gắn với ý nghĩa “Sơn hà Xã Tắc”, cầu quốc thái dân an.",
+          noteZh: "寄托“山河社稷”与国泰民安的祈愿。",
+          main: true
+        },
+        {
+          vi: "Cao Sơn Đại Vương",
+          zh: "高山大王",
+          roleVi: "Vị thần phối thờ",
+          roleZh: "合祀圣神",
+          noteVi: "Được nhân dân vùng biên tôn kính phụng thờ qua nhiều thế hệ.",
+          noteZh: "深受边疆民众世代敬奉之神明。",
+          main: false
+        },
+        {
+          vi: "Trần Quốc Tảng",
+          zh: "兴让大王陈国颡",
+          roleVi: "Hưng Nhượng Đại Vương",
+          roleZh: "陈朝历史名将",
+          noteVi: "Tướng lĩnh thời Trần có công bảo vệ vùng Đông Bắc Tổ quốc.",
+          noteZh: "陈朝时期保卫东北边疆的历史名将。",
+          main: false
+        }
+      ],
+      ritualVi: "Tổ chức vào hai ngày 29/01 và 01/02 Âm lịch (năm 2023 diễn ra 19–20/02/2023). Nổi bật với lễ cấp thủy lấy nước tại ngã ba Soáy Nguồn rước về đền ngày 29/01 ÂL và đoàn rước nghênh thần du Xuân kéo dài hàng cây số ngày chính hội 01/02 ÂL.",
+      ritualZh: "每年农历正月廿九至二月初一举行（2023年为2月19日至20日）。正月廿九在 Soáy Nguồn 三岔河口取水迎回庙中，二月初一正会迎神游春队伍绵延数公里。",
+      rituals: [
+        { vi: "Lễ cấp thủy", zh: "取水礼" },
+        { vi: "Lễ mộc dục", zh: "沐浴礼" },
+        { vi: "Lễ nghênh thần", zh: "迎神游春礼" },
+        { vi: "Lễ an vị", zh: "安位礼" },
+        { vi: "Lễ tế Xã Tắc", zh: "社稷祭礼" },
+        { vi: "Dâng lễ vật", zh: "各地方献礼" }
+      ],
+      festVi: "Phần hội gồm chương trình nghệ thuật dân gian và các trò chơi truyền thống, thu hút đông đảo nhân dân và du khách mọi miền tham dự, trở thành điểm nhấn ý nghĩa trong mùa Lễ hội Xuân tại Móng Cái.",
+      festZh: "节庆部分包含民间文艺演出与传统游戏，吸引众多当地居民与八方游客参与，成为芒街春季庙会季的文化亮点。",
+      timeline: [
+        {
+          year: "TK XIII–XIV / trước 1879",
+          yearZh: "13–14世纪 / 1879前",
+          vi: "Tư liệu di tích ghi khởi dựng cuối TK XIII – đầu TK XIV; bài Lễ hội 2023 ghi xây từ trước năm Kỷ Mão 1879.",
+          zh: "遗迹资料记始建于13世纪末至14世纪初；2023年报道记建于1879年前。"
+        },
+        {
+          year: "Năm 2005",
+          yearZh: "2005年",
+          vi: "Được công nhận là Di tích lịch sử cấp tỉnh.",
+          zh: "获评省级历史遗迹。"
+        },
+        {
+          year: "Năm 2018",
+          yearZh: "2018年",
+          vi: "Phục dựng và duy trì tổ chức lễ hội Đền Xã Tắc hằng năm.",
+          zh: "恢复并持续年度举办社稷庙庙会。"
+        },
+        {
+          year: "Năm 2020",
+          yearZh: "2020年",
+          vi: "Xếp hạng Di tích lịch sử cấp Quốc gia (QĐ 3238/QĐ-BVHTTDL, ngày 04/11/2020).",
+          zh: "晋升国家级历史遗迹（第3238/QĐ-BVHTTDL号决定）。"
+        }
+      ],
+      messageVi: "“Giữ hồn di sản — Vững bền biên cương.” Đền Xã Tắc và lễ hội truyền thống là niềm tự hào lịch sử, văn hóa của tuổi trẻ 10A11 nơi địa đầu Tổ quốc.",
+      messageZh: "“传承文化遗产，守护边疆家园。”社稷庙与传统庙会是10A11班青年引以为豪的家乡历史文化印记。"
+    };
 
     // =========================================================================
-    // DỮ LIỆU ÁP PHÍCH ĐÌNH VẠN NINH (HERITAGE_DATA)
+    // DỮ LIỆU MỤC 02: ÁP PHÍCH ĐÌNH VẠN NINH (HERITAGE_DATA)
     // =========================================================================
-    const PLACEHOLDER_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
-        <rect width="1200" height="750" fill="#f7f2e4"/>
-        <rect x="28" y="28" width="1144" height="694" rx="18" fill="none" stroke="#c6922c" stroke-width="5" stroke-dasharray="14 10"/>
-        <text x="600" y="365" text-anchor="middle" font-family="sans-serif" font-size="38" font-weight="700" fill="#075964">ĐÌNH VẠN NINH • MÓNG CÁI</text>
-        <text x="600" y="420" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="600" fill="#c6922c">万宁亭实景图片（请确认 dinh-van-ninh.jpg 与网页同目录）</text>
-      </svg>`
-    );
-
     const HERITAGE_DATA = {
       isFinalized: true,
       titleVi: "Đình Vạn Ninh",
@@ -1875,6 +2343,15 @@
       messageZh: "“从李朝水军集结之地到今日守护乡情的古亭——10A11班青年珍视、传承并向世界弘扬万宁亭及芒街家乡文化遗产。”"
     };
 
+    const PLACEHOLDER_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+        <rect width="1200" height="750" fill="#f7f2e4"/>
+        <rect x="28" y="28" width="1144" height="694" rx="18" fill="none" stroke="#c6922c" stroke-width="5" stroke-dasharray="14 10"/>
+        <text x="600" y="365" text-anchor="middle" font-family="sans-serif" font-size="38" font-weight="700" fill="#075964">DI SẢN PHƯỜNG MÓNG CÁI 2</text>
+        <text x="600" y="420" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="600" fill="#c6922c">芒街2坊本土文化遗产图片</text>
+      </svg>`
+    );
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -1883,43 +2360,125 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Đổ dữ liệu áp phích Đình Vạn Ninh
-    document.getElementById("draft-notice").style.display = HERITAGE_DATA.isFinalized ? "none" : "block";
+    function setSourceHtml(el, labelVi, labelZh, url) {
+      const content = `<span class="lang-vi">${escapeHtml(labelVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(labelZh || labelVi)}</span>`;
+      if (url && /^https?:\/\//i.test(url)) {
+        el.innerHTML = `<a class="src-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${content}</a>`;
+      } else {
+        el.innerHTML = content;
+      }
+    }
+
+    // ---- Đổ dữ liệu Đền Xã Tắc ----
+    document.getElementById("xt-title-vi").textContent = XATAC_DATA.titleVi;
+    document.getElementById("xt-title-zh").textContent = XATAC_DATA.titleZh;
+    document.getElementById("xt-sub-vi").textContent = XATAC_DATA.subtitleVi;
+    document.getElementById("xt-sub-zh").textContent = XATAC_DATA.subtitleZh;
+
+    const xtImg = document.getElementById("xt-img");
+    xtImg.src = XATAC_DATA.photoSrc;
+    xtImg.dataset.capVi = XATAC_DATA.photoCapVi;
+    xtImg.dataset.capZh = XATAC_DATA.photoCapZh;
+    xtImg.addEventListener("error", () => { xtImg.src = PLACEHOLDER_SVG; });
+
+    document.getElementById("xt-cap-vi").textContent = XATAC_DATA.photoCapVi;
+    document.getElementById("xt-cap-zh").textContent = XATAC_DATA.photoCapZh;
+    document.getElementById("xt-location").innerHTML =
+      `<span class="lang-vi">${escapeHtml(XATAC_DATA.locationVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(XATAC_DATA.locationZh)}</span>`;
+    document.getElementById("xt-type").innerHTML =
+      `<span class="lang-vi">${escapeHtml(XATAC_DATA.typeVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(XATAC_DATA.typeZh)}</span>`;
+    document.getElementById("xt-festival-date").innerHTML =
+      `<span class="lang-vi">${escapeHtml(XATAC_DATA.festivalDateVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(XATAC_DATA.festivalDateZh)}</span>`;
+    setSourceHtml(document.getElementById("xt-source"), XATAC_DATA.sourceLabel, XATAC_DATA.sourceLabelZh, XATAC_DATA.sourceUrl);
+
+    document.getElementById("xt-history-vi").textContent = XATAC_DATA.historyVi;
+    document.getElementById("xt-history-zh").textContent = XATAC_DATA.historyZh;
+    document.getElementById("xt-meaning-vi").textContent = XATAC_DATA.meaningVi;
+    document.getElementById("xt-meaning-zh").textContent = XATAC_DATA.meaningZh;
+
+    document.getElementById("xt-deities").innerHTML = XATAC_DATA.deities.map((d) => `
+      <div class="deity-card${d.main ? " main-deity" : ""}">
+        <div>
+          <div class="deity-name-vi"><span class="lang-vi">${escapeHtml(d.vi)}</span><span class="deity-name-zh lang-zh" lang="zh-CN">${escapeHtml(d.zh)}</span></div>
+          <div class="deity-role"><span class="lang-vi">${escapeHtml(d.roleVi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(d.roleZh)}</span></div>
+          <div class="deity-note">
+            <span class="lang-vi">${escapeHtml(d.noteVi)}</span>
+            <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${escapeHtml(d.noteZh)}</span>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("xt-ritual-vi").textContent = XATAC_DATA.ritualVi;
+    document.getElementById("xt-ritual-zh").textContent = XATAC_DATA.ritualZh;
+    document.getElementById("xt-fest-vi").textContent = XATAC_DATA.festVi;
+    document.getElementById("xt-fest-zh").textContent = XATAC_DATA.festZh;
+    document.getElementById("xt-ritual-chips").innerHTML = XATAC_DATA.rituals.map((r) => `
+      <span class="ritual-chip">
+        <span class="lang-vi">${escapeHtml(r.vi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(r.zh)}</span>
+      </span>
+    `).join("");
+
+    document.getElementById("xt-timeline").innerHTML = XATAC_DATA.timeline.map((item, idx) => `
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-step">0${idx + 1}</span>
+          <div class="tl-year"><span class="lang-vi">${escapeHtml(item.year)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${escapeHtml(item.yearZh)}</span></div>
+        </div>
+        <p class="lang-vi">${escapeHtml(item.vi)}</p>
+        <p class="zh-sub lang-zh" lang="zh-CN">${escapeHtml(item.zh)}</p>
+      </div>
+    `).join("");
+
+    document.getElementById("xt-msg-vi").textContent = XATAC_DATA.messageVi;
+    document.getElementById("xt-msg-zh").textContent = XATAC_DATA.messageZh;
+
+    // Xử lý trình phát video Đền Xã Tắc (nút thử lại bỏ cache, ẩn lỗi khi video tải xong)
+    const xtVideo = document.getElementById("xt-video");
+    const xtVidErr = document.getElementById("xt-vid-err");
+    const xtVidRetry = document.getElementById("xt-vid-retry");
+    if (xtVideo && xtVidErr) {
+      const showVidErr = () => xtVidErr.classList.add("show");
+      const hideVidErr = () => xtVidErr.classList.remove("show");
+      xtVideo.addEventListener("error", showVidErr);
+      xtVideo.addEventListener("loadedmetadata", hideVidErr);
+      xtVideo.addEventListener("canplay", hideVidErr);
+      if (xtVidRetry) {
+        xtVidRetry.addEventListener("click", () => {
+          hideVidErr();
+          xtVideo.src = "./le-hoi-den-xa-tac.mp4?v=" + Date.now();
+          xtVideo.load();
+        });
+      }
+    }
+
+    // ---- Đổ dữ liệu Đình Vạn Ninh ----
     document.getElementById("poster-title-vi").textContent = HERITAGE_DATA.titleVi;
     document.getElementById("poster-title-zh").textContent = HERITAGE_DATA.titleZh;
     document.getElementById("poster-sub-vi").textContent = HERITAGE_DATA.subtitleVi;
     document.getElementById("poster-sub-zh").textContent = HERITAGE_DATA.subtitleZh;
 
-    const imgEl = document.getElementById("h-img");
-    imgEl.src = HERITAGE_DATA.photoSrc;
-    imgEl.alt = HERITAGE_DATA.photoCapVi;
-    imgEl.addEventListener("error", () => { imgEl.src = PLACEHOLDER_SVG; });
+    const dvnImg = document.getElementById("h-img");
+    dvnImg.src = HERITAGE_DATA.photoSrc;
+    dvnImg.alt = HERITAGE_DATA.photoCapVi;
+    dvnImg.dataset.capVi = HERITAGE_DATA.photoCapVi;
+    dvnImg.dataset.capZh = HERITAGE_DATA.photoCapZh;
+    dvnImg.addEventListener("error", () => { dvnImg.src = PLACEHOLDER_SVG; });
 
     document.getElementById("h-cap-vi").textContent = HERITAGE_DATA.photoCapVi;
     document.getElementById("h-cap-zh").textContent = HERITAGE_DATA.photoCapZh;
-
     document.getElementById("h-location").innerHTML =
       `<span class="lang-vi">${escapeHtml(HERITAGE_DATA.locationVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(HERITAGE_DATA.locationZh)}</span>`;
     document.getElementById("h-type").innerHTML =
       `<span class="lang-vi">${escapeHtml(HERITAGE_DATA.typeVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(HERITAGE_DATA.typeZh)}</span>`;
     document.getElementById("h-festival-date").innerHTML =
       `<span class="lang-vi">${escapeHtml(HERITAGE_DATA.festivalDateVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(HERITAGE_DATA.festivalDateZh)}</span>`;
-
-    const srcEl = document.getElementById("h-source");
-    const srcVi = escapeHtml(HERITAGE_DATA.sourceLabel);
-    const srcZh = escapeHtml(HERITAGE_DATA.sourceLabelZh || HERITAGE_DATA.sourceLabel);
-    const srcContentHtml = `<span class="lang-vi">${srcVi}</span><span class="lang-zh sub-zh" lang="zh-CN">${srcZh}</span>`;
-    if (HERITAGE_DATA.sourceUrl && /^https?:\/\//i.test(HERITAGE_DATA.sourceUrl)) {
-      srcEl.innerHTML = `<a class="src-link" href="${escapeHtml(HERITAGE_DATA.sourceUrl)}" target="_blank" rel="noopener noreferrer">${srcContentHtml}</a>`;
-    } else {
-      srcEl.innerHTML = srcContentHtml;
-    }
+    setSourceHtml(document.getElementById("h-source"), HERITAGE_DATA.sourceLabel, HERITAGE_DATA.sourceLabelZh, HERITAGE_DATA.sourceUrl);
 
     document.getElementById("h-history-vi").textContent = HERITAGE_DATA.historyVi;
     document.getElementById("h-history-zh").textContent = HERITAGE_DATA.historyZh;
     document.getElementById("h-arch-vi").textContent = HERITAGE_DATA.archVi;
     document.getElementById("h-arch-zh").textContent = HERITAGE_DATA.archZh;
-
     document.getElementById("h-arch-specs").innerHTML = HERITAGE_DATA.archSpecs.map((s) => `
       <span class="spec-pill${s.gold ? " gold" : ""}">
         <span class="lang-vi">${escapeHtml(s.vi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(s.zh)}</span>
@@ -1957,15 +2516,13 @@
     document.getElementById("h-ritual-zh").textContent = HERITAGE_DATA.ritualZh;
     document.getElementById("h-fest-vi").textContent = HERITAGE_DATA.festVi;
     document.getElementById("h-fest-zh").textContent = HERITAGE_DATA.festZh;
-
     document.getElementById("h-games").innerHTML = HERITAGE_DATA.games.map((g) => `
       <span class="game-chip">
         <span class="lang-vi">${escapeHtml(g.vi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(g.zh)}</span>
       </span>
     `).join("");
 
-    const tlWrap = document.getElementById("h-timeline");
-    tlWrap.innerHTML = HERITAGE_DATA.timeline.map((item, idx) => `
+    document.getElementById("h-timeline").innerHTML = HERITAGE_DATA.timeline.map((item, idx) => `
       <div class="tl-item">
         <div class="tl-head">
           <span class="tl-step">0${idx + 1}</span>
@@ -1979,86 +2536,80 @@
     document.getElementById("h-msg-vi").textContent = HERITAGE_DATA.messageVi;
     document.getElementById("h-msg-zh").textContent = HERITAGE_DATA.messageZh;
 
-    // Đổ video Đền Xã Tắc lên giao diện (tự chuyển bố cục rộng ngang khi chỉ có 1 video)
-    const videoGridEl = document.getElementById("heritage-video-grid");
-    const videoSectionEl = document.getElementById("heritage-videos-section");
-    if (Array.isArray(HERITAGE_VIDEOS) && HERITAGE_VIDEOS.length > 0) {
-      videoGridEl.classList.toggle("is-single", HERITAGE_VIDEOS.length === 1);
-      videoGridEl.innerHTML = HERITAGE_VIDEOS.map((v, idx) => {
-        const mediaUrl = v.src.includes("#") ? v.src : v.src + "#t=0.5";
-        return `
-          <article class="video-card ${escapeHtml(v.theme || "")}">
-            <div class="video-player-box">
-              <video class="heritage-video-el" controls preload="metadata" playsinline aria-label="${escapeHtml(v.titleVi)}">
-                <source src="${escapeHtml(mediaUrl)}" type="video/mp4" />
-              </video>
-              <div class="video-err-msg" id="vid-err-${idx}">
-                <span class="lang-vi">Không tải được tệp video (<code>${escapeHtml(v.src)}</code>).</span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载视频文件（<code>${escapeHtml(v.src)}</code>）。</span>
-              </div>
-            </div>
-            <div class="video-info">
-              <div class="video-meta-top">
-                <span class="video-num">
-                  <span class="lang-vi">${escapeHtml(v.badgeVi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(v.badgeZh)}</span>
-                </span>
-                <span class="video-lang-tag">
-                  <span class="lang-vi">${escapeHtml(v.langTagVi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(v.langTagZh)}</span>
-                </span>
-              </div>
-              <h3>
-                <span class="lang-vi">${escapeHtml(v.titleVi)}</span>
-                <span class="video-title-zh lang-zh" lang="zh-CN">${escapeHtml(v.titleZh)}</span>
-              </h3>
-              <div class="video-desc">
-                <p class="lang-vi">${escapeHtml(v.descVi)}</p>
-                <p class="video-desc-zh lang-zh" lang="zh-CN">${escapeHtml(v.descZh)}</p>
-              </div>
-              <div class="video-meta-bot">
-                <span class="vid-dur">⏱ ${escapeHtml(v.duration || "")}</span>
-                <span>
-                  <span class="lang-vi">${escapeHtml(v.creditVi || "")}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(v.creditZh || "")}</span>
-                </span>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+    // ---- Điều hướng 3 màn hình trong Mục 2.1 (hỗ trợ nút Back trên điện thoại & URL hash) ----
+    const VIEW_MAP = {
+      "hub": document.getElementById("view-hub"),
+      "den-xa-tac": document.getElementById("view-xa-tac"),
+      "dinh-van-ninh": document.getElementById("view-van-ninh")
+    };
+    const printLabelVi = document.getElementById("print-label-vi");
+    const printLabelZh = document.getElementById("print-label-zh");
 
-      const allVideos = Array.from(videoGridEl.querySelectorAll(".heritage-video-el"));
-      allVideos.forEach((vid, idx) => {
-        const errBox = document.getElementById(`vid-err-${idx}`);
-        const srcTag = vid.querySelector("source");
-        const onErr = () => { if (errBox) errBox.classList.add("show"); };
-        vid.addEventListener("error", onErr);
-        if (srcTag) srcTag.addEventListener("error", onErr);
-
-        let hasStartedOnce = false;
-        vid.addEventListener("play", () => {
-          if (!hasStartedOnce) {
-            hasStartedOnce = true;
-            if (vid.currentTime > 0 && vid.currentTime <= 3) {
-              vid.currentTime = 0;
-            }
-          }
-          allVideos.forEach((other) => {
-            if (other !== vid && !other.paused) other.pause();
-          });
-        });
+    function showView(viewKey, shouldScroll) {
+      const target = VIEW_MAP[viewKey] ? viewKey : "hub";
+      // Tạm dừng video khi rời màn hình Đền Xã Tắc để không phát tiếng nền
+      if (target !== "den-xa-tac" && xtVideo && !xtVideo.paused) {
+        xtVideo.pause();
+      }
+      Object.keys(VIEW_MAP).forEach((k) => {
+        VIEW_MAP[k].classList.toggle("is-active", k === target);
       });
-    } else {
-      videoSectionEl.style.display = "none";
+      document.body.dataset.view = target;
+
+      if (target === "den-xa-tac") {
+        printLabelVi.textContent = "In / Lưu PDF Đền Xã Tắc";
+        printLabelZh.textContent = "打印 / 导出社稷庙 PDF";
+      } else if (target === "dinh-van-ninh") {
+        printLabelVi.textContent = "In / Lưu PDF Đình Vạn Ninh";
+        printLabelZh.textContent = "打印 / 导出万宁亭 PDF";
+      } else {
+        printLabelVi.textContent = "In / Lưu PDF trang này";
+        printLabelZh.textContent = "打印 / 导出 PDF";
+      }
+
+      if (shouldScroll) {
+        const topEl = document.getElementById("page-top");
+        if (topEl) topEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
-    // Lightbox ảnh
+    function viewFromHash() {
+      const h = (location.hash || "").replace(/^#/, "").trim();
+      if (h === "den-xa-tac" || h === "dinh-van-ninh") return h;
+      return "hub";
+    }
+
+    document.querySelectorAll("[data-open-view]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const nextView = link.dataset.openView || "hub";
+        const nextHash = nextView === "hub" ? "#hub" : "#" + nextView;
+        if (location.hash !== nextHash) {
+          history.pushState(null, "", nextHash);
+        }
+        showView(nextView, true);
+      });
+    });
+
+    window.addEventListener("hashchange", () => showView(viewFromHash(), true));
+    window.addEventListener("popstate", () => showView(viewFromHash(), true));
+    showView(viewFromHash(), false);
+
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+    // ---- Lightbox phóng to ảnh ----
     const lightbox = document.getElementById("lightbox");
     const lbClose = document.getElementById("lb-close");
+    let lastTriggerEl = null;
 
-    function openLightbox() {
-      document.getElementById("lb-img").src = imgEl.currentSrc || imgEl.src;
-      document.getElementById("lb-img").alt = imgEl.alt;
+    function openLightboxFromImg(img) {
+      lastTriggerEl = img;
+      document.getElementById("lb-img").src = img.currentSrc || img.src;
+      document.getElementById("lb-img").alt = img.alt;
+      const capVi = img.dataset.capVi || img.alt;
+      const capZh = img.dataset.capZh || capVi;
       document.getElementById("lb-cap").innerHTML =
-        `<span class="lang-vi">${escapeHtml(HERITAGE_DATA.photoCapVi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${escapeHtml(HERITAGE_DATA.photoCapZh)}</span>`;
+        `<span class="lang-vi">${escapeHtml(capVi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${escapeHtml(capZh)}</span>`;
       lightbox.classList.add("open");
       lbClose.focus();
     }
@@ -2066,15 +2617,17 @@
     function closeLightbox() {
       if (!lightbox.classList.contains("open")) return;
       lightbox.classList.remove("open");
-      imgEl.focus();
+      if (lastTriggerEl) lastTriggerEl.focus();
     }
 
-    imgEl.addEventListener("click", openLightbox);
-    imgEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openLightbox();
-      }
+    document.querySelectorAll(".zoomable-img").forEach((img) => {
+      img.addEventListener("click", () => openLightboxFromImg(img));
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightboxFromImg(img);
+        }
+      });
     });
     lbClose.addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", (e) => {
@@ -2084,7 +2637,7 @@
       if (e.key === "Escape") closeLightbox();
     });
 
-    // Nút chuyển 3 chế độ ngôn ngữ
+    // ---- Chuyển 3 chế độ ngôn ngữ ----
     function applyLanguage(lang) {
       const validLang = ["both", "vi", "zh"].includes(lang) ? lang : "both";
       document.body.dataset.lang = validLang;
