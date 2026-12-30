@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mục 2.1: Sáng Tạo Số Cùng Di Sản – Phường Móng Cái 2 | Lớp 10A11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #183440;
+      --bg-mid: #0e1d26;
+      --bg-bot: #091218;
+      --paper: #fbf8f1;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #526071;
+      --teal: #0e727c;
+      --teal-dark: #094e56;
+      --gold: #c6922c;
+      --gold-soft: #e6d19e;
+      --crimson: #b83b33;
+      --border: #e5dcc8;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 18% 8%, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 14px 12px 28px;
+      line-height: 1.6;
+    }
+
+    .lang-zh { font-family: 'Noto Sans SC', 'Be Vietnam Pro', system-ui, sans-serif; }
+    body[data-lang="vi"] .lang-zh { display: none !important; }
+    body[data-lang="zh"] .lang-vi { display: none !important; }
+    body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.6; }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f6e7be;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(232, 211, 161, 0.3);
+      touch-action: manipulation;
+      transition: background 0.25s;
+    }
+    .back-link:hover { background: rgba(14, 114, 124, 0.5); }
+
+    .lang-group {
+      display: flex;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #141c24;
+      font-weight: 700;
+    }
+
+    .poster {
+      background: var(--paper);
+      border-radius: 14px;
+      border: 1px solid #d9cfb8;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .poster-hero {
+      background: linear-gradient(145deg, #094e56 0%, #152b36 100%);
+      color: #f8fafc;
+      padding: 24px 26px 20px;
+      border-bottom: 4px solid var(--gold);
+      text-align: center;
+      position: relative;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #15222c;
+    }
+    .pill.outline {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f1f5f9;
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+
+    .poster-hero h1 {
+      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+      font-size: clamp(1.48rem, 3.4vw, 2.2rem);
+      color: #fff6dc;
+      line-height: 1.24;
+      margin-bottom: 5px;
+    }
+    body[data-lang="zh"] .poster-hero h1 .lang-vi { display: none; }
+    .hero-zh {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.02rem, 2.2vw, 1.3rem);
+      font-weight: 600;
+      color: #e8c776;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    body[data-lang="zh"] .hero-zh {
+      font-size: clamp(1.38rem, 3vw, 2rem);
+      color: #fff6dc;
+    }
+
+    .hero-sub {
+      font-size: 0.88rem;
+      color: #dbeafe;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .notice-bar {
+      background: #fff7e6;
+      border-bottom: 1px solid #ecd6a2;
+      color: #7c4a03;
+      font-size: 0.78rem;
+      padding: 9px 18px;
+      text-align: center;
+      line-height: 1.48;
+    }
+    .notice-bar code {
+      background: rgba(198, 146, 44, 0.16);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .poster-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .photo-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      cursor: zoom-in;
+      background: #f3ede0;
+    }
+
+    .photo-cap {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 7px;
+      line-height: 1.46;
+      padding: 0 2px;
+    }
+
+    .fact-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fact-box h2 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .fact-item {
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.84rem;
+    }
+    .fact-item:last-child { padding-bottom: 0; border-bottom: none; }
+    .fact-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #9c7118;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--teal);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      line-height: 1.62;
+    }
+    .info-card.gold { border-top-color: var(--gold); }
+    .info-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+    .info-card.gold h3 { color: #8c6514; }
+    .zh-sub {
+      display: block;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      color: #2c3a4e;
+      font-size: 0.83rem;
+      line-height: 1.68;
+    }
+    body[data-lang="zh"] .zh-sub { margin-top: 0; padding-top: 0; border-top: none; }
+
+    /* Dòng thời gian 3 mốc */
+    .timeline-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .timeline-box h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 12px;
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .tl-item {
+      background: #f8f5ec;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      line-height: 1.54;
+    }
+    .tl-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 4px;
+    }
+
+    /* Thông điệp bảo tồn */
+    .message-banner {
+      background: linear-gradient(145deg, #0b4950 0%, #162b36 100%);
+      color: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid rgba(198, 146, 44, 0.65);
+      padding: 20px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .message-banner .msg-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #e8c776;
+    }
+    .message-banner blockquote {
+      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+      font-size: clamp(1.06rem, 2.2vw, 1.32rem);
+      color: #fff3cf;
+      line-height: 1.48;
+    }
+    .message-banner .msg-zh {
+      font-size: 0.94rem;
+      color: #dbeafe;
+      line-height: 1.6;
+    }
+
+    .poster-foot {
+      background: #f3ede0;
+      border-top: 1px solid var(--border);
+      padding: 13px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .src-link {
+      color: var(--teal-dark);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-word;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn {
+      touch-action: manipulation;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn.primary { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); color: #fff; }
+    .btn.secondary { background: rgba(255, 255, 255, 0.12); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.25); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 13, 19, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 82vh; object-fit: contain; border-radius: 8px; }
+    .lightbox-cap { color: #e2e8f0; font-size: 0.84rem; margin-top: 10px; text-align: center; max-width: 680px; }
+    .lightbox-close {
+      position: absolute; top: 14px; right: 18px; width: 38px; height: 38px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);
+      color: #fff; font-size: 1.3rem; cursor: pointer;
+    }
+
+    @media (max-width: 780px) {
+      .main-grid, .section-grid, .timeline { grid-template-columns: 1fr; }
+      .poster-body { padding: 14px 12px 16px; gap: 12px; }
+      .poster-hero { padding: 18px 14px 15px; }
+      .poster-foot { justify-content: center; text-align: center; font-size: 0.7rem; }
+      .back-link { font-size: 0.74rem; padding: 5px 10px; }
+      .lang-btn { font-size: 0.7rem; padding: 5px 9px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .notice-bar, .actions-row { display: none !important; }
+      .poster { box-shadow: none; border: 1px solid #bbb; border-radius: 0; }
+    }
+  </style>
+</head>
+<body data-lang="both">
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="back-link" href="./index.html">
+        ← <span class="lang-vi">Tủ sách số 10A11</span><span class="lang-zh"><span class="sep-both"></span>返回数字书架</span>
+      </a>
+      <div class="lang-group" role="group" aria-label="Chọn ngôn ngữ / 选择语言">
+        <button class="lang-btn active" data-set-lang="both">Song ngữ / 双语</button>
+        <button class="lang-btn" data-set-lang="vi">Tiếng Việt</button>
+        <button class="lang-btn" data-set-lang="zh">中文</button>
+      </div>
+    </nav>
+
+    <article class="poster">
+      <header class="poster-hero">
+        <div class="badge-row">
+          <span class="pill">Mục 2.1 • Sáng tạo số cùng Di sản</span>
+          <span class="pill outline">Phường Móng Cái 2 • 芒街2坊</span>
+        </div>
+        <h1><span class="lang-vi" id="h-title-vi"></span></h1>
+        <div class="hero-zh lang-zh" id="h-title-zh"></div>
+        <p class="hero-sub">
+          <span class="lang-vi" id="h-sub-vi"></span>
+          <span class="lang-zh"><span class="sep-both"></span><span id="h-sub-zh"></span></span>
+        </p>
+      </header>
+
+      <div class="notice-bar" id="draft-notice">
+        <strong>Khung áp phích điện tử Mục 2.1 sẵn sàng để lớp 10A11 điền dữ liệu thực tế:</strong> Mở file này bằng <strong>Antigravity</strong>, sửa đúng khối <code>HERITAGE_DATA</code> ở cuối mã nguồn (tên di sản thuộc ranh giới <strong>phường Móng Cái 2</strong>, ảnh thật <code>di-san-mc2.jpg</code>, nguồn tư liệu chính thống và đổi <code>isFinalized: true</code>) là ẩn thanh nhắc này ngay.
+      </div>
+
+      <div class="poster-body">
+        <div class="main-grid">
+          <div class="photo-card">
+            <img id="h-img" src="" alt="Hình ảnh di sản phường Móng Cái 2" />
+            <p class="photo-cap">
+              <span class="lang-vi" id="h-cap-vi"></span>
+              <span class="lang-zh" id="h-cap-zh"></span>
+            </p>
+          </div>
+          <div class="fact-box">
+            <h2>
+              <span class="lang-vi">Hồ sơ nhanh di sản</span>
+              <span class="lang-zh"><span class="sep-both"></span>遗产档案卡</span>
+            </h2>
+            <div class="fact-item">
+              <span class="fact-label"><span class="lang-vi">Địa bàn</span><span class="lang-zh"><span class="sep-both"></span>所在地</span></span>
+              <span id="h-location"></span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label"><span class="lang-vi">Loại hình / Danh hiệu</span><span class="lang-zh"><span class="sep-both"></span>类型 / 级别</span></span>
+              <span id="h-type"></span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label"><span class="lang-vi">Đơn vị thực hiện</span><span class="lang-zh"><span class="sep-both"></span>创作单位</span></span>
+              <span class="lang-vi">Chi đoàn Lớp 10A11 – Trường THPT Trần Phú</span>
+              <span class="lang-zh"><span class="sep-both"></span>陈富高中 10A11班团支部</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label"><span class="lang-vi">Nguồn tham khảo</span><span class="lang-zh"><span class="sep-both"></span>参考来源</span></span>
+              <span id="h-source"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-grid">
+          <section class="info-card">
+            <h3>
+              <span class="lang-vi">1. Nét đặc sắc tiêu biểu</span>
+              <span class="lang-zh"><span class="sep-both"></span>1. 特色亮点</span>
+            </h3>
+            <p class="lang-vi" id="h-feature-vi"></p>
+            <p class="zh-sub lang-zh" id="h-feature-zh"></p>
+          </section>
+
+          <section class="info-card gold">
+            <h3>
+              <span class="lang-vi">2. Giá trị lịch sử – văn hóa</span>
+              <span class="lang-zh"><span class="sep-both"></span>2. 历史与文化价值</span>
+            </h3>
+            <p class="lang-vi" id="h-value-vi"></p>
+            <p class="zh-sub lang-zh" id="h-value-zh"></p>
+          </section>
+        </div>
+
+        <section class="timeline-box">
+          <h3>
+            <span class="lang-vi">3. Dòng thời gian dấu mốc lịch sử</span>
+            <span class="lang-zh"><span class="sep-both"></span>3. 历史发展脉络</span>
+          </h3>
+          <div class="timeline" id="h-timeline"></div>
+        </section>
+
+        <section class="message-banner">
+          <div class="msg-label">
+            <span class="lang-vi">Thông điệp gìn giữ &amp; phát huy di sản</span>
+            <span class="lang-zh"><span class="sep-both"></span>传承与保护寄语</span>
+          </div>
+          <blockquote class="lang-vi" id="h-msg-vi"></blockquote>
+          <div class="msg-zh lang-zh" id="h-msg-zh"></div>
+        </section>
+      </div>
+
+      <footer class="poster-foot">
+        <span>
+          <span class="lang-vi">Kế hoạch số 246-KH/ĐTN-TP • Lớp 10A11 – THPT Trần Phú</span>
+          <span class="lang-zh"><span class="sep-both"></span>陈富高中 10A11班</span>
+        </span>
+        <span>
+          <span class="lang-vi">Phường Móng Cái 2, Quảng Ninh • 2026</span>
+          <span class="lang-zh"><span class="sep-both"></span>广宁省芒街2坊 • 2026</span>
+        </span>
+      </footer>
+    </article>
+
+    <div class="actions-row">
+      <button class="btn primary" onclick="window.print()">
+        <span class="lang-vi">In / Lưu PDF áp phích</span>
+        <span class="lang-zh"><span class="sep-both"></span>打印 / 导出 PDF</span>
+      </button>
+      <a class="btn secondary" href="./index.html">
+        ← <span class="lang-vi">Quay lại Tủ sách số</span>
+        <span class="lang-zh"><span class="sep-both"></span>返回数字书架</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="if (event.target === this) this.classList.remove('open')">
+    <button class="lightbox-close" aria-label="Đóng / 关闭" onclick="document.getElementById('lightbox').classList.remove('open')">×</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KHU VỰC DUY NHẤT CẦN CẬP NHẬT KHI LỚP CHỌN DI SẢN PHƯỜNG MÓNG CÁI 2
+    // Đổi isFinalized -> true khi đã điền đủ ảnh thật, nội dung & nguồn chính thống
+    // =========================================================================
+    const PLACEHOLDER_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+        <rect width="1200" height="800" fill="#f7f2e4"/>
+        <rect x="28" y="28" width="1144" height="744" rx="18" fill="none" stroke="#c6922c" stroke-width="5" stroke-dasharray="14 10"/>
+        <rect x="46" y="46" width="1108" height="708" rx="12" fill="none" stroke="#0e727c" stroke-width="2.5"/>
+        <circle cx="600" cy="285" r="78" fill="#e5f3f4" stroke="#0e727c" stroke-width="4"/>
+        <path d="M555 315 L588 268 L614 298 L634 276 L655 315 Z" fill="#0e727c"/>
+        <circle cx="634" cy="248" r="14" fill="#c6922c"/>
+        <text x="600" y="432" text-anchor="middle" font-family="sans-serif" font-size="38" font-weight="700" fill="#094e56">ẢNH DI SẢN PHƯỜNG MÓNG CÁI 2</text>
+        <text x="600" y="486" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="600" fill="#c6922c">请替换为芒街2坊实拍遗产图片</text>
+        <text x="600" y="556" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#526071">Lưu ảnh ngang 3:2 (~1200×800 px) tên di-san-mc2.jpg cùng thư mục</text>
+        <text x="600" y="596" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#526071">rồi cập nhật photoSrc: "di-san-mc2.jpg" trong HERITAGE_DATA</text>
+      </svg>`
+    );
+
+    const HERITAGE_DATA = {
+      isFinalized: false,
+      titleVi: "Khung Áp Phích Di Sản Phường Móng Cái 2",
+      titleZh: "芒街2坊本土遗产数字海报",
+      subtitleVi: "Thay bằng tên địa danh, di tích, lễ hội hoặc nét văn hóa đặc sắc trên địa bàn phường Móng Cái 2",
+      subtitleZh: "请填入芒街2坊境内的代表性遗迹、地标、节庆或历史文化主题",
+      photoSrc: PLACEHOLDER_SVG,
+      photoCapVi: "Chèn ảnh thực tế do học sinh chụp hoặc từ cổng thông tin / báo chí chính thống kèm tên tác giả.",
+      photoCapZh: "请替换为学生实拍或正规官方媒体图片，并标注拍摄者与来源。",
+      locationVi: "Phường Móng Cái 2, tỉnh Quảng Ninh (bổ sung thôn/khu/tuyến phố cụ thể)",
+      locationZh: "广宁省芒街2坊（补充具体街道或区域）",
+      typeVi: "Di tích lịch sử / Danh lam thắng cảnh / Lễ hội / Làng nghề địa phương",
+      typeZh: "历史遗迹 / 自然景观 / 传统节庆 / 当地工艺",
+      sourceLabel: "Ghi rõ nguồn chính thống (Cổng TTĐT địa phương, báo chí hoặc ảnh tự chụp của lớp)",
+      sourceUrl: "",
+      featureVi: "Mô tả ngắn gọn đặc trưng kiến trúc, cảnh quan thiên nhiên, nghi lễ hoặc câu chuyện làm nên dấu ấn riêng của địa danh được chọn tại phường Móng Cái 2.",
+      featureZh: "简要介绍所选芒街2坊遗产的建筑风貌、自然景观、民俗礼仪或独特故事。",
+      valueVi: "Trình bày ý nghĩa về lịch sử, văn hóa, tinh thần cộng đồng và đóng góp của di sản đối với đời sống người dân địa phương hiện nay.",
+      valueZh: "阐释该遗产在历史传承、文化认同、社区凝聚及当代地方发展中的重要意义。",
+      timeline: [
+        {
+          year: "Mốc 1",
+          vi: "Khởi nguồn / thời điểm hình thành hoặc ghi nhận tư liệu sớm nhất về di sản.",
+          zh: "起源阶段：填写遗产形成时期或最早史料记载。"
+        },
+        {
+          year: "Mốc 2",
+          vi: "Quá trình gìn giữ, trùng tu, biến đổi hoặc được xếp hạng công nhận qua các thời kỳ.",
+          zh: "演变阶段：填写保护修缮、历史变迁或评级认定过程。"
+        },
+        {
+          year: "Hiện nay",
+          vi: "Vai trò của di sản trong đời sống cộng đồng, giáo dục truyền thống và du lịch tại phường Móng Cái 2.",
+          zh: "当代风貌：填写该遗产在社区文化、传统教育与文旅发展中的作用。"
+        }
+      ],
+      messageVi: "“Hiểu rõ từng địa danh nơi mình sống là bước đầu tiên để thế hệ trẻ lớp 10A11 – Trường THPT Trần Phú gìn giữ bản sắc và lan tỏa niềm tự hào quê hương ra thế giới.”",
+      messageZh: "“认识身边的每一处家乡遗产，是陈富高中 10A11班 青年一代守护文化根脉、向世界传递家乡自豪的第一步。”"
+    };
+
+    // Đổ dữ liệu lên giao diện
+    document.getElementById("draft-notice").style.display = HERITAGE_DATA.isFinalized ? "none" : "block";
+    document.getElementById("h-title-vi").textContent = HERITAGE_DATA.titleVi;
+    document.getElementById("h-title-zh").textContent = HERITAGE_DATA.titleZh;
+    document.getElementById("h-sub-vi").textContent = HERITAGE_DATA.subtitleVi;
+    document.getElementById("h-sub-zh").textContent = HERITAGE_DATA.subtitleZh;
+    const imgEl = document.getElementById("h-img");
+    imgEl.src = HERITAGE_DATA.photoSrc;
+    imgEl.alt = HERITAGE_DATA.titleVi;
+    imgEl.addEventListener("error", () => { imgEl.src = PLACEHOLDER_SVG; });
+    document.getElementById("h-cap-vi").textContent = HERITAGE_DATA.photoCapVi;
+    document.getElementById("h-cap-zh").textContent = " / " + HERITAGE_DATA.photoCapZh;
+
+    document.getElementById("h-location").innerHTML =
+      `<span class="lang-vi">${HERITAGE_DATA.locationVi}</span><span class="lang-zh"><span class="sep-both"></span>${HERITAGE_DATA.locationZh}</span>`;
+    document.getElementById("h-type").innerHTML =
+      `<span class="lang-vi">${HERITAGE_DATA.typeVi}</span><span class="lang-zh"><span class="sep-both"></span>${HERITAGE_DATA.typeZh}</span>`;
+
+    const srcEl = document.getElementById("h-source");
+    if (HERITAGE_DATA.sourceUrl && /^https?:\/\//i.test(HERITAGE_DATA.sourceUrl)) {
+      srcEl.innerHTML = `<a class="src-link" href="${HERITAGE_DATA.sourceUrl}" target="_blank" rel="noopener noreferrer">${HERITAGE_DATA.sourceLabel}</a>`;
+    } else {
+      srcEl.textContent = HERITAGE_DATA.sourceLabel;
+    }
+
+    document.getElementById("h-feature-vi").textContent = HERITAGE_DATA.featureVi;
+    document.getElementById("h-feature-zh").textContent = HERITAGE_DATA.featureZh;
+    document.getElementById("h-value-vi").textContent = HERITAGE_DATA.valueVi;
+    document.getElementById("h-value-zh").textContent = HERITAGE_DATA.valueZh;
+
+    const tlWrap = document.getElementById("h-timeline");
+    tlWrap.innerHTML = HERITAGE_DATA.timeline.map(item => `
+      <div class="tl-item">
+        <div class="tl-year">${item.year}</div>
+        <p class="lang-vi">${item.vi}</p>
+        <p class="zh-sub lang-zh">${item.zh}</p>
+      </div>
+    `).join("");
+
+    document.getElementById("h-msg-vi").textContent = HERITAGE_DATA.messageVi;
+    document.getElementById("h-msg-zh").textContent = HERITAGE_DATA.messageZh;
+
+    // Lightbox ảnh
+    imgEl.addEventListener("click", () => {
+      document.getElementById("lb-img").src = imgEl.currentSrc || imgEl.src;
+      document.getElementById("lb-cap").textContent = HERITAGE_DATA.photoCapVi + " | " + HERITAGE_DATA.photoCapZh;
+      document.getElementById("lightbox").classList.add("open");
+    });
+
+    // Nút chuyển 3 chế độ ngôn ngữ
+    document.querySelectorAll("[data-set-lang]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.setLang;
+        document.body.dataset.lang = lang;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "vi";
+        document.querySelectorAll("[data-set-lang]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

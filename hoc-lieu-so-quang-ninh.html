@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mục 2.2: Bộ Học Liệu Số “Quảng Ninh Trong Mắt Em” | Lớp 10A11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #183440;
+      --bg-mid: #0e1d26;
+      --bg-bot: #091218;
+      --paper: #fbf8f1;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #526071;
+      --teal: #0e727c;
+      --teal-dark: #094e56;
+      --gold: #c6922c;
+      --gold-soft: #e6d19e;
+      --crimson: #b83b33;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --border: #e5dcc8;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 18% 8%, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 14px 12px 32px;
+      line-height: 1.58;
+    }
+
+    .lang-zh { font-family: 'Noto Sans SC', 'Be Vietnam Pro', system-ui, sans-serif; }
+    body[data-lang="vi"] .lang-zh { display: none !important; }
+    body[data-lang="zh"] .lang-vi { display: none !important; }
+    body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.6; }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f6e7be;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(232, 211, 161, 0.3);
+      touch-action: manipulation;
+    }
+    .back-link:hover { background: rgba(14, 114, 124, 0.5); }
+
+    .lang-group {
+      display: flex;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--gold); color: #141c24; font-weight: 700; }
+
+    .panel {
+      background: var(--paper);
+      border-radius: 14px;
+      border: 1px solid #d9cfb8;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 24px 24px 20px;
+      background: linear-gradient(145deg, #0b4950 0%, #152b36 100%);
+      color: #f8fafc;
+      border-bottom: 3px solid var(--gold);
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #142029;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+      font-size: clamp(1.42rem, 3.2vw, 2.08rem);
+      color: #fff6dc;
+      line-height: 1.26;
+      margin-bottom: 5px;
+    }
+    body[data-lang="zh"] .hero h1 .lang-vi { display: none; }
+    .hero-zh {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      color: #e8c776;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+    body[data-lang="zh"] .hero-zh {
+      font-size: clamp(1.36rem, 3vw, 1.92rem);
+      color: #fff6dc;
+    }
+
+    .hero-sub {
+      font-size: 0.86rem;
+      color: #dbeafe;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .body-pad {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Thanh lọc danh mục */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-btn {
+      touch-action: manipulation;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--teal-dark);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .filter-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .audio-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    /* Lưới Postcard số */
+    .postcard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .postcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--teal);
+      border-radius: 11px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+    .postcard.gold { border-top-color: var(--gold); }
+    .postcard.crimson { border-top-color: var(--crimson); }
+    .postcard.hidden { display: none; }
+
+    .pc-img-box {
+      position: relative;
+      background: #f2ece0;
+      overflow: hidden;
+    }
+    .pc-img-box img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+    .pc-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 78, 86, 0.88);
+      color: #fff6dc;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .pc-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .pc-body h3 {
+      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--teal-dark);
+      line-height: 1.28;
+    }
+    .pc-title-zh {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #9c7118;
+      margin-top: -4px;
+    }
+    .pc-desc {
+      font-size: 0.82rem;
+      color: #334155;
+      line-height: 1.56;
+    }
+    .pc-desc-zh {
+      font-size: 0.8rem;
+      color: #3f4f63;
+      line-height: 1.62;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    body[data-lang="zh"] .pc-desc-zh { padding-top: 0; border-top: none; }
+
+    /* Hộp từ vựng mini trong mỗi postcard */
+    .vocab-list {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #ece4d2;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .vocab-head {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+    }
+    .vocab-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #f9f6ee;
+      border: 1px solid #ebe3d0;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.77rem;
+    }
+    .vocab-zh { font-weight: 700; color: var(--teal-dark); }
+    .vocab-py { color: #9c7118; font-size: 0.73rem; }
+    .speak-btn {
+      touch-action: manipulation;
+      border: 1px solid #c9dce0;
+      background: #fff;
+      color: var(--teal-dark);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .speak-btn:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .pc-src {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .src-link { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Khu vực Quiz ôn tập */
+    .quiz-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .quiz-section.hidden { display: none; }
+    .quiz-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .quiz-head h2 {
+      font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+      font-size: 1.24rem;
+      color: var(--teal-dark);
+    }
+    .score-pill {
+      background: #e5f3f4;
+      color: var(--teal-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .quiz-item {
+      background: #fbf8f1;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .q-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); line-height: 1.45; }
+    .q-title-zh { font-size: 0.82rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .q-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .q-opt {
+      touch-action: manipulation;
+      text-align: left;
+      background: #fff;
+      border: 1px solid #d5ccb8;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--teal); background: #f2fafa; }
+    .q-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 600; }
+    .q-opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; }
+    .q-opt:disabled { cursor: default; }
+    .q-fb { font-size: 0.78rem; color: var(--muted); display: none; line-height: 1.46; }
+    .q-fb.show { display: block; }
+
+    .reset-btn {
+      align-self: flex-start;
+      border: none;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .foot {
+      padding: 13px 20px;
+      background: #f3ede0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 13, 19, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 82vh; object-fit: contain; border-radius: 8px; }
+    .lightbox-cap { color: #e2e8f0; font-size: 0.84rem; margin-top: 10px; text-align: center; max-width: 680px; }
+    .lightbox-close {
+      position: absolute; top: 14px; right: 18px; width: 38px; height: 38px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);
+      color: #fff; font-size: 1.3rem; cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #142029;
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 780px) {
+      .postcard-grid, .q-opts { grid-template-columns: 1fr; }
+      .body-pad { padding: 14px 12px 18px; gap: 14px; }
+      .hero { padding: 18px 14px 15px; }
+      .audio-note { margin-left: 0; width: 100%; }
+      .filter-btn { font-size: 0.73rem; padding: 6px 11px; }
+      .foot { justify-content: center; text-align: center; font-size: 0.7rem; }
+      .back-link { font-size: 0.74rem; padding: 5px 10px; }
+      .lang-btn { font-size: 0.7rem; padding: 5px 9px; }
+    }
+  </style>
+</head>
+<body data-lang="both">
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="back-link" href="./index.html">
+        ← <span class="lang-vi">Tủ sách số 10A11</span><span class="lang-zh"><span class="sep-both"></span>返回数字书架</span>
+      </a>
+      <div class="lang-group" role="group" aria-label="Chọn ngôn ngữ / 选择语言">
+        <button class="lang-btn active" data-set-lang="both">Song ngữ / 双语</button>
+        <button class="lang-btn" data-set-lang="vi">Tiếng Việt</button>
+        <button class="lang-btn" data-set-lang="zh">中文</button>
+      </div>
+    </nav>
+
+    <main class="panel">
+      <header class="hero">
+        <div class="pill">Mục 2.2 • Bộ học liệu số</div>
+        <h1><span class="lang-vi">“Quảng Ninh Trong Mắt Em”</span></h1>
+        <div class="hero-zh lang-zh">《我眼中的广宁》越中双语数字学习卡</div>
+        <p class="hero-sub">
+          <span class="lang-vi">4 Postcard học tập song ngữ Việt – Trung kèm từ vựng Pinyin, nút nghe phát âm và 5 câu trắc nghiệm ôn tập.</span>
+          <span class="lang-zh"><span class="sep-both"></span>4张越中双语学习明信片，附汉语拼音词汇、语音朗读及5道互动测验题。</span>
+        </p>
+      </header>
+
+      <div class="body-pad">
+        <div class="filter-bar" role="group" aria-label="Lọc học liệu / 分类筛选">
+          <button class="filter-btn active" data-filter="all">
+            <span class="lang-vi">Tất cả (4 thẻ + Quiz)</span><span class="lang-zh"><span class="sep-both"></span>全部</span>
+          </button>
+          <button class="filter-btn" data-filter="heritage">
+            <span class="lang-vi">Di sản &amp; Lễ hội</span><span class="lang-zh"><span class="sep-both"></span>遗产与节庆</span>
+          </button>
+          <button class="filter-btn" data-filter="art">
+            <span class="lang-vi">Địa danh &amp; Nghệ thuật</span><span class="lang-zh"><span class="sep-both"></span>地标与艺术</span>
+          </button>
+          <button class="filter-btn" data-filter="quiz">
+            <span class="lang-vi">Trắc nghiệm ôn tập</span><span class="lang-zh"><span class="sep-both"></span>互动测验</span>
+          </button>
+          <span class="audio-note">
+            <span class="lang-vi">Mẹo: Bấm <strong>🔊 Nghe</strong> để luyện phát âm tiếng Trung (dùng giọng đọc trình duyệt).</span>
+            <span class="lang-zh">提示：点击 <strong>🔊 朗读</strong> 听取中文发音。</span>
+          </span>
+        </div>
+
+        <section class="postcard-grid" id="postcard-grid">
+          <!-- Postcard 1: Tranh gốc Quảng Ninh -->
+          <article class="postcard" data-cat="art">
+            <div class="pc-img-box">
+              <img src="tranh-ve.jpg" alt="Tranh vẽ tay Quảng Ninh vươn mình rạng rỡ tương lai" class="zoomable"
+                data-cap="Postcard 01: Tranh vẽ tay gốc — Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang (Tổ 2) & Phương Nhi, 10A11." />
+              <span class="pc-tag">Postcard 01 • Art</span>
+            </div>
+            <div class="pc-body">
+              <h3 class="lang-vi">Quảng Ninh: Từ Cổng Trường Tới Tương Lai</h3>
+              <div class="pc-title-zh lang-zh">广宁：从校门启航的未来</div>
+              <p class="pc-desc lang-vi">Bức tranh màu nước do học sinh 10A11 sáng tác kết nối ngọn hải đăng, núi đá vôi, cầu Bãi Cháy, tuyến cáp treo và cổng trường THPT Trần Phú — gửi gắm thông điệp du lịch xanh và khát vọng hội nhập của tuổi trẻ.</p>
+              <p class="pc-desc-zh lang-zh">10A11班学生原创水彩画，串联灯塔、喀斯特山峰、拜寨大桥、海湾缆车与陈富高中校门，传递绿色发展与青春梦想。</p>
+              <div class="vocab-list">
+                <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh"><span class="sep-both"></span>核心词汇</span></div>
+                <div class="vocab-row"><span><span class="lang-vi">Quảng Ninh — </span><span class="vocab-zh">广宁</span> <span class="vocab-py">(Guǎngníng)</span></span><button class="speak-btn" data-speak="广宁">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Du lịch xanh — </span><span class="vocab-zh">绿色旅游</span> <span class="vocab-py">(lǜsè lǚyóu)</span></span><button class="speak-btn" data-speak="绿色旅游">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Thành phố — </span><span class="vocab-zh">城市</span> <span class="vocab-py">(chéngshì)</span></span><button class="speak-btn" data-speak="城市">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Tương lai — </span><span class="vocab-zh">未来</span> <span class="vocab-py">(wèilái)</span></span><button class="speak-btn" data-speak="未来">🔊 Nghe</button></div>
+              </div>
+              <div class="pc-src">Nguồn: Tranh vẽ tay gốc học sinh 10A11 (Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang &amp; Phương Nhi).</div>
+            </div>
+          </article>
+
+          <!-- Postcard 2: Cầu Ka Long -->
+          <article class="postcard gold" data-cat="art">
+            <div class="pc-img-box">
+              <img src="cau-ka-long.jpg" alt="Cầu Ka Long bắc qua dòng sông Ka Long, Móng Cái" class="zoomable"
+                data-cap="Postcard 02: Cầu Ka Long bắc qua sông Ka Long, Móng Cái, Quảng Ninh. (Nguồn: Kim Liên Travel)" />
+              <span class="pc-tag">Postcard 02 • Landmark</span>
+            </div>
+            <div class="pc-body">
+              <h3 class="lang-vi">Cầu Ka Long &amp; Dòng Sông Hữu Nghị</h3>
+              <div class="pc-title-zh lang-zh">卡龙桥与友谊之河</div>
+              <p class="pc-desc lang-vi">Gắn với hệ thống sông Bắc Luân – Ka Long (~109 km, ~60 km hạ lưu là biên giới Việt – Trung), cầu Ka Long với dáng vòm đá ghép cổ kính là điểm check-in quen thuộc nối liền đôi bờ Móng Cái và gợi nhắc tình hữu nghị Việt – Trung.</p>
+              <p class="pc-desc-zh lang-zh">依托北仑河—卡龙河水系（总长约109公里，下游约60公里构成越中界河），石拱古桥卡龙桥成为芒街两岸往来与越中友好的象征。</p>
+              <div class="vocab-list">
+                <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh"><span class="sep-both"></span>核心词汇</span></div>
+                <div class="vocab-row"><span><span class="lang-vi">Móng Cái — </span><span class="vocab-zh">芒街</span> <span class="vocab-py">(Mángjiē)</span></span><button class="speak-btn" data-speak="芒街">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Cầu Ka Long — </span><span class="vocab-zh">卡龙桥</span> <span class="vocab-py">(Kǎlóng Qiáo)</span></span><button class="speak-btn" data-speak="卡龙桥">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Dòng sông — </span><span class="vocab-zh">河流</span> <span class="vocab-py">(héliú)</span></span><button class="speak-btn" data-speak="河流">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Hữu nghị — </span><span class="vocab-zh">友好</span> <span class="vocab-py">(yǒuhǎo)</span></span><button class="speak-btn" data-speak="友好">🔊 Nghe</button></div>
+              </div>
+              <div class="pc-src">Nguồn: <a class="src-link" href="https://kimlientravel.com.vn/song-kalong-tua-dai-lua-mem-mai-tai-mong-cai-dong-hung.html" target="_blank" rel="noopener noreferrer">Kim Liên Travel</a></div>
+            </div>
+          </article>
+
+          <!-- Postcard 3: Đền Xã Tắc -->
+          <article class="postcard crimson" data-cat="heritage">
+            <div class="pc-img-box">
+              <img src="den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc, Móng Cái, Quảng Ninh" class="zoomable"
+                data-cap="Postcard 03: Đền Xã Tắc — Di tích lịch sử cấp Quốc gia (QĐ 3238/QĐ-BVHTTDL, 04/11/2020). (Nguồn: Cổng TTĐT phường Móng Cái 1)" />
+              <span class="pc-tag">Postcard 03 • Heritage</span>
+            </div>
+            <div class="pc-body">
+              <h3 class="lang-vi">Đền Xã Tắc: Di Tích Cấp Quốc Gia</h3>
+              <div class="pc-title-zh lang-zh">社稷庙：国家级历史遗迹</div>
+              <p class="pc-desc lang-vi">Khởi dựng khoảng cuối TK XIII – đầu TK XIV, di dời về khu Soáy Nguồn sau trận bão đầu TK XX. Được xếp hạng Di tích cấp tỉnh (2005) và Di tích lịch sử cấp Quốc gia ngày 04/11/2020 — “cột mốc” văn hóa khẳng định chủ quyền nơi biên cương.</p>
+              <p class="pc-desc-zh lang-zh">始建于13世纪末至14世纪初，20世纪初台风后迁至 Soáy Nguồn 一带；2005年列省级遗迹，2020年11月4日晋升国家级历史遗迹，是守护边疆的文化“界碑”。</p>
+              <div class="vocab-list">
+                <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh"><span class="sep-both"></span>核心词汇</span></div>
+                <div class="vocab-row"><span><span class="lang-vi">Đền Xã Tắc — </span><span class="vocab-zh">社稷庙</span> <span class="vocab-py">(Shèjì Miào)</span></span><button class="speak-btn" data-speak="社稷庙">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Di tích quốc gia — </span><span class="vocab-zh">国家级遗迹</span> <span class="vocab-py">(guójiājí yíjì)</span></span><button class="speak-btn" data-speak="国家级遗迹">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Cột mốc chủ quyền — </span><span class="vocab-zh">主权界碑</span> <span class="vocab-py">(zhǔquán jièbēi)</span></span><button class="speak-btn" data-speak="主权界碑">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Lịch sử — </span><span class="vocab-zh">历史</span> <span class="vocab-py">(lìshǐ)</span></span><button class="speak-btn" data-speak="历史">🔊 Nghe</button></div>
+              </div>
+              <div class="pc-src">Nguồn: <a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" target="_blank" rel="noopener noreferrer">Cổng TTĐT phường Móng Cái 1</a></div>
+            </div>
+          </article>
+
+          <!-- Postcard 4: Lễ hội Đình Trà Cổ -->
+          <article class="postcard" data-cat="heritage">
+            <div class="pc-img-box">
+              <img src="dinh-tra-co.jpg" alt="Múa rồng và đội trống trong Lễ hội Đình Trà Cổ 2024" class="zoomable"
+                data-cap="Postcard 04: Lễ hội Đình Trà Cổ năm 2024 — Di sản văn hóa phi vật thể Quốc gia (2019). (Nguồn: Vũ Miền / VOV)" />
+              <span class="pc-tag">Postcard 04 • Festival</span>
+            </div>
+            <div class="pc-body">
+              <h3 class="lang-vi">Lễ Hội Đình Trà Cổ &amp; Nét Đẹp Miền Biển</h3>
+              <div class="pc-title-zh lang-zh">茶古亭庙会与海滨民俗</div>
+              <p class="pc-desc lang-vi">Được phục dựng gần 30 năm với nghi thức rước kiệu trên biển, Lễ Mộc Dục, cây đèn thần và phần thi “Ông Voi” do 12 cai đám nuôi 1 năm. Lễ hội đạt danh hiệu Di sản phi vật thể Quốc gia (2019); Đình Trà Cổ xếp hạng Di tích Quốc gia đặc biệt (2023).</p>
+              <p class="pc-desc-zh lang-zh">恢复举办近30年，涵盖海上迎神抬轿、沐浴礼、神灯迎驾及12位“Cai đám”饲养一年的“象公”评比。2019年获评国家级非遗，2023年茶古亭晋升国家特殊遗迹。</p>
+              <div class="vocab-list">
+                <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh"><span class="sep-both"></span>核心词汇</span></div>
+                <div class="vocab-row"><span><span class="lang-vi">Đình Trà Cổ — </span><span class="vocab-zh">茶古亭</span> <span class="vocab-py">(Chágǔ Tíng)</span></span><button class="speak-btn" data-speak="茶古亭">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Lễ hội đình — </span><span class="vocab-zh">庙会</span> <span class="vocab-py">(miàohuì)</span></span><button class="speak-btn" data-speak="庙会">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Di sản phi vật thể — </span><span class="vocab-zh">非物质文化遗产</span> <span class="vocab-py">(fēiwùzhì wénhuà yíchǎn)</span></span><button class="speak-btn" data-speak="非物质文化遗产">🔊 Nghe</button></div>
+                <div class="vocab-row"><span><span class="lang-vi">Múa rồng — </span><span class="vocab-zh">舞龙</span> <span class="vocab-py">(wǔlóng)</span></span><button class="speak-btn" data-speak="舞龙">🔊 Nghe</button></div>
+              </div>
+              <div class="pc-src">Nguồn: <a class="src-link" href="https://vov.vn/van-hoa/ruc-ro-le-hoi-dinh-tra-co-nam-2024-o-quang-ninh-post1106280.vov" target="_blank" rel="noopener noreferrer">Vũ Miền / VOV (Đài Tiếng nói Việt Nam)</a></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Phần Quiz trắc nghiệm ôn tập -->
+        <section class="quiz-section" id="quiz-section">
+          <div class="quiz-head">
+            <h2>
+              <span class="lang-vi">Thử tài kiến thức Quảng Ninh (5 câu)</span>
+              <span class="lang-zh"><span class="sep-both"></span>广宁知识小测验（5题）</span>
+            </h2>
+            <span class="score-pill" id="score-pill">0 / 5 điểm</span>
+          </div>
+          <div id="quiz-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <button class="reset-btn" id="reset-quiz">
+            ↺ <span class="lang-vi">Làm lại bài trắc nghiệm</span><span class="lang-zh"><span class="sep-both"></span>重新作答</span>
+          </button>
+        </section>
+      </div>
+
+      <footer class="foot">
+        <span>
+          <span class="lang-vi">Bộ học liệu số 2.2 • Chi đoàn Lớp 10A11 – THPT Trần Phú</span>
+          <span class="lang-zh"><span class="sep-both"></span>陈富高中 10A11班</span>
+        </span>
+        <span>
+          <span class="lang-vi">Móng Cái 2, Quảng Ninh • 2026</span>
+          <span class="lang-zh"><span class="sep-both"></span>广宁省芒街2坊 • 2026</span>
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="if (event.target === this) this.classList.remove('open')">
+    <button class="lightbox-close" aria-label="Đóng / 关闭" onclick="document.getElementById('lightbox').classList.remove('open')">×</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Dữ liệu 5 câu hỏi trắc nghiệm bám sát nguồn chính thức đã xác minh trong dự án
+    const QUIZ_DATA = [
+      {
+        vi: "1. Đền Xã Tắc được Bộ Văn hóa, Thể thao và Du lịch xếp hạng Di tích lịch sử cấp Quốc gia vào năm nào?",
+        zh: "1. 社稷庙在哪一年被越南文化体育旅游部评定为国家级历史遗迹？",
+        opts: [
+          { vi: "2005", zh: "2005年" },
+          { vi: "2019", zh: "2019年" },
+          { vi: "2020 (QĐ 3238)", zh: "2020年（第3238号决定）" },
+          { vi: "2023", zh: "2023年" }
+        ],
+        ans: 2,
+        expVi: "Đúng! Năm 2005 xếp hạng cấp tỉnh; ngày 04/11/2020 xếp hạng Di tích lịch sử cấp Quốc gia (QĐ 3238/QĐ-BVHTTDL).",
+        expZh: "正确！2005年列为省级遗迹，2020年11月4日晋升国家级历史遗迹。"
+      },
+      {
+        vi: "2. Trong Lễ hội Đình Trà Cổ, có bao nhiêu cai đám được chọn để nuôi “Ông Voi” suốt 1 năm?",
+        zh: "2. 在茶古亭庙会上，会推选多少名 “Cai đám” 负责饲养“象公”整整一年？",
+        opts: [
+          { vi: "6 cai đám", zh: "6名" },
+          { vi: "8 cai đám", zh: "8名" },
+          { vi: "10 cai đám", zh: "10名" },
+          { vi: "12 cai đám", zh: "12名" }
+        ],
+        ans: 3,
+        expVi: "Đúng! Theo VOV, 12 cai đám là những người đàn ông có đạo đức tốt, gia đình phương trưởng nuôi “Ông Voi” trong 1 năm.",
+        expZh: "正确！共有12位品行端正、家庭和睦的村民代表精心饲养“象公”一年。"
+      },
+      {
+        vi: "3. Lễ hội Đình Trà Cổ được vinh danh Di sản văn hóa phi vật thể Quốc gia và Đình Trà Cổ đạt Di tích Quốc gia đặc biệt lần lượt vào năm nào?",
+        zh: "3. 茶古亭庙会获评国家级非遗及茶古亭晋升国家特殊遗迹分别在哪些年份？",
+        opts: [
+          { vi: "2019 và 2023", zh: "2019年与2023年" },
+          { vi: "2015 và 2020", zh: "2015年与2020年" },
+          { vi: "2018 và 2022", zh: "2018年与2022年" },
+          { vi: "2020 và 2024", zh: "2020年与2024年" }
+        ],
+        ans: 0,
+        expVi: "Đúng! Lễ hội Đình Trà Cổ là Di sản phi vật thể Quốc gia năm 2019; Đình Trà Cổ là Di tích Quốc gia đặc biệt năm 2023.",
+        expZh: "正确！2019年入选国家级非遗，2023年茶古亭获评国家特殊遗迹。"
+      },
+      {
+        vi: "4. Theo tư liệu Kim Liên Travel, hệ thống sông Ka Long – Bắc Luân có tổng chiều dài khoảng bao nhiêu km?",
+        zh: "4. 据 Kim Liên Travel 资料，卡龙河—北仑河水系全长约多少公里？",
+        opts: [
+          { vi: "~60 km", zh: "约60公里" },
+          { vi: "~109 km", zh: "约109公里" },
+          { vi: "~150 km", zh: "约150公里" },
+          { vi: "~210 km", zh: "约210公里" }
+        ],
+        ans: 1,
+        expVi: "Đúng! Tổng chiều dài khoảng 109 km, trong đó khoảng 60 km hạ lưu tạo thành biên giới Việt – Trung.",
+        expZh: "正确！全长约109公里，其中下游约60公里构成越中界河。"
+      },
+      {
+        vi: "5. Tiểu thuyết “Vùng mỏ” (xuất hiện ở E-book 2.3) là tác phẩm của nhà văn nào?",
+        zh: "5. 经典小说《矿区》（Vùng mỏ）是哪位越南作家的代表作？",
+        opts: [
+          { vi: "Võ Huy Tâm", zh: "武辉心（Võ Huy Tâm）" },
+          { vi: "Tô Hoài", zh: "苏怀（Tô Hoài）" },
+          { vi: "Nam Cao", zh: "南高（Nam Cao）" },
+          { vi: "Nguyễn Tuân", zh: "阮遵（Nguyễn Tuân）" }
+        ],
+        ans: 0,
+        expVi: "Đúng! Nhà văn Võ Huy Tâm đã khắc họa chân thực đời sống và tinh thần “Kỷ luật và Đồng tâm” của thợ mỏ Quảng Ninh.",
+        expZh: "正确！武辉心生动记录了广宁矿工的生活与“纪律与同心”精神。"
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      score = 0;
+      answered.clear();
+      document.getElementById("score-pill").textContent = `0 / ${QUIZ_DATA.length} điểm`;
+      const wrap = document.getElementById("quiz-list");
+      wrap.innerHTML = QUIZ_DATA.map((q, qi) => `
+        <div class="quiz-item" data-qi="${qi}">
+          <div>
+            <div class="q-title lang-vi">${q.vi}</div>
+            <div class="q-title-zh lang-zh">${q.zh}</div>
+          </div>
+          <div class="q-opts">
+            ${q.opts.map((o, oi) => `
+              <button class="q-opt" data-qi="${qi}" data-oi="${oi}">
+                <span class="lang-vi">${o.vi}</span><span class="lang-zh"><span class="sep-both"></span>${o.zh}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="q-fb" id="q-fb-${qi}">
+            <span class="lang-vi">${q.expVi}</span><span class="lang-zh"><span class="sep-both"></span>${q.expZh}</span>
+          </div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll(".q-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qi = Number(btn.dataset.qi);
+          const oi = Number(btn.dataset.oi);
+          if (answered.has(qi)) return;
+          answered.add(qi);
+          const q = QUIZ_DATA[qi];
+          const siblings = wrap.querySelectorAll(`.q-opt[data-qi="${qi}"]`);
+          siblings.forEach(s => s.disabled = true);
+          if (oi === q.ans) {
+            btn.classList.add("correct");
+            score++;
+          } else {
+            btn.classList.add("wrong");
+            siblings[q.ans].classList.add("correct");
+          }
+          document.getElementById(`q-fb-${qi}`).classList.add("show");
+          document.getElementById("score-pill").textContent = `${score} / ${QUIZ_DATA.length} điểm`;
+        });
+      });
+    }
+
+    renderQuiz();
+    document.getElementById("reset-quiz").addEventListener("click", renderQuiz);
+
+    // Lọc danh mục
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        const cards = document.querySelectorAll(".postcard");
+        const quiz = document.getElementById("quiz-section");
+        if (f === "all") {
+          cards.forEach(c => c.classList.remove("hidden"));
+          quiz.classList.remove("hidden");
+        } else if (f === "quiz") {
+          cards.forEach(c => c.classList.add("hidden"));
+          quiz.classList.remove("hidden");
+        } else {
+          cards.forEach(c => c.classList.toggle("hidden", c.dataset.cat !== f));
+          quiz.classList.add("hidden");
+        }
+      });
+    });
+
+    // Phát âm tiếng Trung bằng Web Speech API (graceful fallback)
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    document.querySelectorAll(".speak-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const text = btn.dataset.speak;
+        if (!("speechSynthesis" in window)) {
+          showToast("Trình duyệt này chưa hỗ trợ đọc giọng nói / 当前浏览器不支持语音朗读");
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const ut = new SpeechSynthesisUtterance(text);
+          ut.lang = "zh-CN";
+          ut.rate = 0.86;
+          window.speechSynthesis.speak(ut);
+          showToast("Đang đọc: " + text);
+        } catch (e) {
+          showToast("Không thể phát âm thanh trên thiết bị này.");
+        }
+      });
+    });
+
+    // Lightbox ảnh
+    document.querySelectorAll(".zoomable").forEach(img => {
+      img.addEventListener("click", () => {
+        document.getElementById("lb-img").src = img.currentSrc || img.src;
+        document.getElementById("lb-cap").textContent = img.dataset.cap || img.alt;
+        document.getElementById("lightbox").classList.add("open");
+      });
+    });
+
+    // Chuyển đổi 3 chế độ ngôn ngữ
+    document.querySelectorAll("[data-set-lang]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.setLang;
+        document.body.dataset.lang = lang;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "vi";
+        document.querySelectorAll("[data-set-lang]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
