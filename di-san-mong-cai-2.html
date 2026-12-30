@@ -23,11 +23,7 @@
       --gold-bright: #f6be3b;
       --gold-soft: #ffedc2;
       --crimson: #d9463e;
-      --crimson-dark: #b32f28;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --bad: #b91c1c;
-      --bad-bg: #fee2e2;
+      --crimson-dark: #a62b24;
       --border: #dfd6c3;
       --shadow: 0 22px 54px rgba(6, 82, 92, 0.20), 0 4px 16px rgba(6, 82, 92, 0.09);
     }
@@ -46,7 +42,7 @@
       min-height: 100vh;
       min-height: 100dvh;
       padding: 18px 16px 38px;
-      line-height: 1.64;
+      line-height: 1.62;
       overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
     }
@@ -66,6 +62,9 @@
     .poster :where(a, button, video, [tabindex="0"]):focus-visible {
       outline-color: var(--teal);
     }
+    .poster-hero :where(a, button):focus-visible {
+      outline-color: #fff3c4;
+    }
 
     .wrap {
       width: 100%;
@@ -76,7 +75,7 @@
       gap: 16px;
     }
 
-    /* Thanh điều hướng đóng khung kính mờ đồng bộ 3 trang */
+    /* Thanh điều hướng kính trắng mờ đồng bộ 3 trang */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -116,7 +115,7 @@
       text-decoration: none;
       font-size: 0.8rem;
       font-weight: 700;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
     .nav-link:hover {
       background: #d6f1f4;
@@ -166,7 +165,7 @@
       box-shadow: 0 4px 12px rgba(224, 150, 18, 0.32);
     }
 
-    /* Khung Áp phích & Video Di sản */
+    /* Khung chính Mục 2.1 */
     .poster {
       background: var(--paper);
       border-radius: 22px;
@@ -181,7 +180,7 @@
         radial-gradient(circle at 12% 88%, rgba(240, 90, 82, 0.20) 0%, rgba(240, 90, 82, 0) 40%),
         linear-gradient(135deg, #086772 0%, #0b7f8c 60%, #0e909c 100%);
       color: #ffffff;
-      padding: 28px 32px 26px;
+      padding: 26px 32px 26px;
       text-align: center;
       position: relative;
     }
@@ -200,86 +199,130 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 13px;
+      margin-bottom: 11px;
     }
 
     .pill {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 5px 13px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: var(--gold-soft);
       color: #15222c;
-    }
-    .pill.outline {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(230, 209, 158, 0.36);
-      color: #f1f5f9;
-      text-transform: none;
-      letter-spacing: 0.02em;
     }
 
     .poster-hero h1 {
       font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif;
       font-weight: 800;
       letter-spacing: -0.015em;
-      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
-      color: #fff8e6;
-      line-height: 1.28;
-      margin-bottom: 9px;
+      font-size: clamp(1.55rem, 3.2vw, 2.24rem);
+      color: #ffffff;
+      line-height: 1.24;
+      margin-bottom: 7px;
       text-wrap: balance;
       text-shadow: 0 2px 12px rgba(4, 48, 56, 0.38);
     }
     .hero-zh {
       display: block;
       font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
-      font-size: clamp(1.04rem, 2.1vw, 1.3rem);
-      font-weight: 600;
+      font-size: clamp(1.04rem, 2.1vw, 1.28rem);
+      font-weight: 700;
       color: #fff3c4;
       letter-spacing: 0.03em;
       text-shadow: 0 2px 10px rgba(4, 48, 56, 0.35);
-      margin-top: 6px;
+      margin-top: 5px;
     }
     body[data-lang="zh"] .hero-zh {
-      font-size: clamp(1.46rem, 3.1vw, 2.1rem);
-      color: #fff8e6;
+      font-size: clamp(1.46rem, 3.1vw, 2.08rem);
+      color: #ffffff;
       margin-top: 0;
     }
 
     .hero-sub {
-      font-size: 0.91rem;
-      color: #e2e8f0;
-      max-width: 760px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #f8feff;
+      max-width: 720px;
       margin: 0 auto;
-      line-height: 1.6;
+      line-height: 1.54;
+      text-shadow: 0 1px 8px rgba(4, 48, 56, 0.32);
     }
     body[data-lang="both"] .hero-sub-zh {
       display: block;
-      margin-top: 4px;
+      margin-top: 3px;
       color: #ffefc2;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
+    }
+
+    /* Thanh nhảy nhanh giữa 2 phần bên trong Mục 2.1 */
+    .hero-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .jump-pill {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .jump-pill.gold {
+      background: linear-gradient(135deg, #ffd147 0%, #efa014 100%);
+      color: #16222c;
+      box-shadow: 0 8px 20px rgba(6, 52, 60, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .jump-pill.light {
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--teal-dark);
+      box-shadow: 0 8px 20px rgba(6, 52, 60, 0.20);
+    }
+    .jump-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(6, 52, 60, 0.30);
     }
 
     .poster-body {
-      padding: 30px 32px 32px;
+      padding: 26px 28px 30px;
       display: flex;
       flex-direction: column;
       gap: 26px;
     }
 
-    /* KHỐI NỔI BẬT MỚI: 2 Video giới thiệu & thuyết minh di sản (16:9 ngang hàng, dễ nhìn) */
+    /* ==================== PHẦN A: 2 VIDEO ĐỀN XÃ TẮC ==================== */
     .video-showcase-section {
+      scroll-margin-top: 18px;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 5px solid var(--crimson);
-      border-radius: 14px;
-      padding: 22px 24px 24px;
+      border: 1px solid #e4dcc8;
+      border-radius: 18px;
+      padding: 20px 22px 22px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      box-shadow: 0 12px 30px rgba(7, 89, 100, 0.10);
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(7, 89, 100, 0.09);
+    }
+    .video-showcase-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #e04f47 0%, #c6312a 50%, #0b8f9c 100%);
     }
 
     .block-head {
@@ -290,40 +333,56 @@
       gap: 8px 14px;
       padding-left: 12px;
       border-left: 4px solid var(--gold);
+      margin-top: 4px;
     }
-
     .block-head h2 {
       font-size: 1.18rem;
       font-weight: 800;
       color: var(--teal-dark);
-      line-height: 1.32;
+      line-height: 1.3;
     }
-
+    .block-sub {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
     .block-badge {
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
       background: #fbeae8;
       color: #8f2922;
+      border: 1px solid #f0c2be;
       padding: 4px 12px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .video-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
       align-items: stretch;
     }
 
     .video-card {
+      position: relative;
       min-width: 0;
       background: #fbfdfc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid #dce6e7;
+      border-top: 4px solid var(--crimson);
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 8px 20px rgba(7, 89, 100, 0.06);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .video-card.teal-theme {
+      border-top-color: var(--teal);
+    }
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(7, 89, 100, 0.14);
     }
 
     .video-player-box {
@@ -331,10 +390,9 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #0d2229;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #d5e2e4;
       overflow: hidden;
     }
-
     .video-player-box video {
       width: 100%;
       height: 100%;
@@ -353,12 +411,12 @@
       text-align: center;
       font-size: 0.81rem;
       color: #f1f5f9;
-      background: #10202b;
+      background: #0f2f38;
     }
     .video-err-msg.show { display: flex; }
 
     .video-info {
-      padding: 15px 17px 17px;
+      padding: 14px 16px 15px;
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -374,63 +432,88 @@
     }
 
     .video-num {
-      font-size: 0.71rem;
-      font-weight: 700;
+      font-size: 0.7rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--crimson);
+      letter-spacing: 0.04em;
+      color: #9e2a23;
       background: #fbeae8;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
     .video-card.teal-theme .video-num {
       color: var(--teal-dark);
-      background: #e5f3f4;
+      background: #e2f3f5;
     }
 
     .video-lang-tag {
-      font-size: 0.71rem;
-      font-weight: 600;
-      color: #8c6514;
-      background: #fbf2db;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #7c4f04;
+      background: #fff4d4;
+      border: 1px solid #f2d588;
       padding: 2px 9px;
       border-radius: 999px;
     }
 
     .video-info h3 {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
       color: var(--teal-dark);
-      line-height: 1.38;
+      line-height: 1.36;
     }
     .video-title-zh {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--teal);
-      margin-top: 3px;
+      margin-top: 2px;
     }
     body[data-lang="zh"] .video-title-zh {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
       color: var(--teal-dark);
       margin-top: 0;
     }
 
     .video-desc {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: #334155;
-      line-height: 1.58;
+      line-height: 1.54;
     }
     body[data-lang="both"] .video-desc-zh {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed #d9e2e4;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
-    /* Thanh hướng dẫn cập nhật áp phích đặt gọn gàng ngay trên phần Infographic */
+    .video-meta-bot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #e6ecee;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .vid-dur {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--teal-dark);
+      background: #e9f6f7;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* Thanh ghi chú nháp (ẩn khi isFinalized = true) */
     .notice-bar {
       background: #fff9eb;
       border: 1px solid #ead5a1;
@@ -454,11 +537,74 @@
       color: #925808;
     }
 
-    /* Hàng 1 Infographic: Ảnh 3:2 ngang hàng và cao khớp với Hộp Thông tin khái quát */
+    /* ==================== PHẦN B: KHUNG ÁP PHÍCH ĐÌNH VẠN NINH ==================== */
+    .dvn-poster-frame {
+      scroll-margin-top: 18px;
+      background: #fffdf9;
+      border: 1.5px solid #e4d4ad;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(7, 89, 100, 0.11);
+    }
+
+    .dvn-head-band {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(255, 226, 142, 0.45) 0%, transparent 45%),
+        linear-gradient(125deg, #fff6df 0%, #f1fafb 60%, #e7f6f7 100%);
+      border-bottom: 3px solid var(--gold);
+      padding: 18px 22px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .dvn-head-band h2 {
+      font-size: clamp(1.22rem, 2.2vw, 1.52rem);
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.28;
+    }
+    .sub-zh-head {
+      display: inline;
+      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
+      color: #8f5c08;
+      font-weight: 700;
+      font-size: 1.12rem;
+    }
+    body[data-lang="zh"] .sub-zh-head {
+      font-size: clamp(1.22rem, 2.2vw, 1.48rem);
+      color: var(--teal-dark);
+    }
+    .rank-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #fff3c7;
+      color: #7c4a03;
+      border: 1.5px solid #ecc664;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .poster-section-sub {
+      width: 100%;
+      font-size: 0.84rem;
+      color: #36505e;
+      line-height: 1.5;
+    }
+
+    .dvn-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Hàng 1: Ảnh 16:10 + 3 chỉ số nhanh (khớp chiều cao hộp Thông tin khái quát, không khoảng trắng trống) */
     .main-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 20px;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 18px;
       align-items: stretch;
     }
 
@@ -470,14 +616,15 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(7, 89, 100, 0.05);
     }
 
     .photo-frame {
       position: relative;
-      border-radius: 9px;
+      border-radius: 10px;
       overflow: hidden;
-      background: #f3ede0;
+      background: #eaf2f3;
     }
 
     .photo-card img {
@@ -486,17 +633,19 @@
       object-fit: cover;
       display: block;
       cursor: zoom-in;
-      background: #f3ede0;
+      background: #eaf2f3;
+      transition: transform 0.3s ease;
     }
+    .photo-frame:hover img { transform: scale(1.02); }
 
     .zoom-hint {
       position: absolute;
       bottom: 9px;
       right: 9px;
-      background: rgba(9, 78, 86, 0.88);
+      background: rgba(7, 89, 100, 0.90);
       color: #fff8e6;
       font-size: 0.7rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
       pointer-events: none;
@@ -505,9 +654,44 @@
     .photo-cap {
       font-size: 0.79rem;
       color: var(--muted);
+      padding: 0 2px;
+      line-height: 1.5;
+    }
+
+    .mini-stats {
       margin-top: auto;
-      padding: 10px 4px 2px;
-      line-height: 1.54;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .mini-stat {
+      background: linear-gradient(180deg, #f3fbfc 0%, #ffffff 100%);
+      border: 1px solid #cce3e6;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .mini-stat.gold {
+      background: linear-gradient(180deg, #fff8e4 0%, #ffffff 100%);
+      border-color: #edd082;
+    }
+    .mini-stat strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.25;
+    }
+    .mini-stat.gold strong { color: #8c5c08; }
+    .mini-stat span {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.3;
     }
 
     .fact-box {
@@ -516,12 +700,11 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--teal);
       border-radius: 14px;
-      padding: 20px 22px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(7, 89, 100, 0.05);
     }
 
     .fact-head {
@@ -529,22 +712,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 11px;
-      border-bottom: 2px solid #eef2f5;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ebf2f3;
     }
-
-    .fact-box h2 {
-      font-size: 0.98rem;
+    .fact-box h3 {
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--teal-dark);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-
     .fact-badge {
       font-size: 0.7rem;
-      font-weight: 700;
-      background: #e6f3f4;
+      font-weight: 800;
+      background: #e2f3f5;
       color: var(--teal-dark);
       padding: 3px 10px;
       border-radius: 999px;
@@ -554,32 +735,73 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
     }
-
     .fact-item {
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.85rem;
-      line-height: 1.58;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed #e2dcc9;
+      font-size: 0.84rem;
+      line-height: 1.5;
     }
     .fact-item:last-child { padding-bottom: 0; border-bottom: none; }
     .fact-label {
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.7rem;
+      font-weight: 800;
       text-transform: uppercase;
       color: #9c6e14;
       letter-spacing: 0.05em;
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
+    }
+    .fact-item .sub-zh {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+    body[data-lang="zh"] .fact-item .sub-zh {
+      color: var(--ink);
+      font-size: 0.83rem;
+      margin-top: 0;
     }
 
-    /* Hàng 2: 2 thẻ đặc sắc & giá trị cân chiều cao */
+    /* Nhãn số thứ tự mục 01..05 đồng nhất */
+    .sec-title-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sec-num.gold { background: #cf8a0e; }
+    .sec-num.crimson { background: var(--crimson); }
+    .sec-title-row h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.32;
+      margin-bottom: 0;
+    }
+
+    /* Hàng 2: Lịch sử & Kiến trúc chữ Đinh */
     .section-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
       align-items: stretch;
     }
 
@@ -587,65 +809,308 @@
       min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 5px solid var(--teal);
+      border-top: 4px solid var(--teal);
       border-radius: 14px;
-      padding: 20px 22px;
-      font-size: 0.86rem;
-      line-height: 1.66;
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      line-height: 1.62;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 6px 18px rgba(7, 89, 100, 0.04);
     }
     .info-card.gold { border-top-color: var(--gold); }
-    .info-card h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-      margin-bottom: 10px;
-    }
-    .info-card.gold h3 { color: #8c6514; }
+    .info-card.gold .sec-title-row h3 { color: #8c5c08; }
 
     .zh-sub {
-      color: #334155;
-      font-size: 0.84rem;
-      line-height: 1.68;
+      color: #3a5261;
+      font-size: 0.82rem;
+      line-height: 1.64;
     }
     body[data-lang="both"] .zh-sub {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 9px;
+      padding-top: 9px;
       border-top: 1px dashed var(--border);
     }
 
-    /* Hàng 3: Dòng thời gian 3 mốc đều nhau kiểu infographic */
+    .specs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: #eaf7f8;
+      border: 1px solid #c3e4e7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+    .spec-pill.gold {
+      color: #784c04;
+      background: #fff6dc;
+      border-color: #f0cf7b;
+    }
+
+    /* Hàng 3: Hệ thống 8 vị thần thờ tự & 2 ban thờ họ */
+    .deities-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--crimson);
+      border-radius: 14px;
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(7, 89, 100, 0.04);
+    }
+    .deities-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .deities-head .sec-title-row { margin-bottom: 0; }
+    .deities-head .sec-title-row h3 { color: #9c2b25; }
+    .deities-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .decree-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .decree-tag.temple {
+      background: #fff3c7;
+      color: #7c4a03;
+      border: 1px solid #ecc664;
+    }
+    .decree-tag.hannom {
+      background: #e6f3f4;
+      color: #075964;
+      border: 1px solid #b5dce0;
+    }
+
+    .deities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .deity-card {
+      min-width: 0;
+      background: #fffdf8;
+      border: 1px solid #e7decb;
+      border-radius: 11px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .deity-card.main-deity {
+      background: linear-gradient(180deg, #fff6d9 0%, #fffdf8 100%);
+      border: 1.5px solid #e9be57;
+    }
+    .deity-card:hover {
+      transform: translateY(-2px);
+      border-color: #8ccbd2;
+    }
+    .deity-name-vi {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.32;
+    }
+    .deity-name-zh {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #4b6170;
+      margin-top: 2px;
+    }
+    body[data-lang="zh"] .deity-name-zh {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-top: 0;
+    }
+    .deity-role {
+      font-size: 0.71rem;
+      color: #8f2922;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .deity-foot { margin-top: auto; padding-top: 3px; }
+
+    .altars-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .altar-card {
+      min-width: 0;
+      background: #f3fafb;
+      border: 1px solid #cce3e6;
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.81rem;
+      line-height: 1.52;
+    }
+    .altar-card.west {
+      background: #fdf8eb;
+      border-color: #eadbb9;
+      border-left-color: var(--gold);
+    }
+    .altar-title {
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 3px;
+      font-size: 0.82rem;
+    }
+    .altar-card.west .altar-title { color: #8c5c08; }
+    .altar-zh {
+      display: block;
+      color: var(--muted);
+      font-size: 0.77rem;
+      margin-top: 3px;
+    }
+    body[data-lang="zh"] .altar-zh { color: var(--ink); margin-top: 0; }
+
+    /* Hàng 4: Lễ hội gộp chung 1 khối (Phần lễ + Phần hội) */
+    .festival-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(7, 89, 100, 0.04);
+    }
+    .festival-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .festival-head .sec-title-row { margin-bottom: 0; }
+    .festival-head .sec-title-row h3 { color: #8c5c08; }
+    .fest-date-pill {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #8f2922;
+      background: #fbeae8;
+      border: 1px solid #f0c2be;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .fest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .fest-panel {
+      min-width: 0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #f1d3d1;
+      border-left: 4px solid var(--crimson);
+      background: #fffafa;
+    }
+    .fest-panel.play {
+      border-color: #c5e3e6;
+      border-left-color: var(--teal);
+      background: #f5fbfc;
+    }
+    .fest-panel h4 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #9c2b25;
+      margin-bottom: 7px;
+    }
+    .fest-panel.play h4 { color: var(--teal-dark); }
+
+    .festival-games {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 11px;
+    }
+    .game-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #7c2d12;
+      background: #fff1e6;
+      border: 1px solid #f7cfb2;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* Hàng 5: Dòng thời gian có đường nối ngang */
     .timeline-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 5px solid var(--teal);
+      border-top: 4px solid var(--teal);
       border-radius: 14px;
-      padding: 20px 22px 22px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-    }
-    .timeline-box h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-      margin-bottom: 15px;
+      padding: 18px 20px 20px;
+      box-shadow: 0 6px 18px rgba(7, 89, 100, 0.04);
     }
     .timeline {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       align-items: stretch;
+      margin-top: 4px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 27px;
+      left: 14%;
+      right: 14%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 50%, var(--teal) 100%);
+      opacity: 0.35;
+      z-index: 0;
     }
     .tl-item {
+      position: relative;
+      z-index: 1;
       min-width: 0;
-      background: #faf6ed;
+      background: #fdf9ef;
       border: 1px solid var(--border);
       border-top: 3px solid var(--gold);
-      border-radius: 11px;
-      padding: 15px 16px;
-      font-size: 0.84rem;
-      line-height: 1.6;
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 0.83rem;
+      line-height: 1.56;
       display: flex;
       flex-direction: column;
     }
@@ -659,44 +1124,47 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 25px;
-      height: 25px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: var(--crimson);
       color: #ffffff;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       flex-shrink: 0;
+      box-shadow: 0 0 0 3px #fdf9ef;
     }
     .tl-year {
       font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
-      color: var(--crimson);
+      color: var(--crimson-dark);
     }
 
-    /* Hàng 4: Thông điệp bảo tồn nổi bật */
+    /* Hàng 6: Thông điệp bảo tồn */
     .message-banner {
-      background: radial-gradient(circle at 88% 20%, rgba(255, 224, 130, 0.28) 0%, transparent 45%), linear-gradient(135deg, #086772 0%, #0c8591 100%);
+      background:
+        radial-gradient(circle at 88% 20%, rgba(255, 224, 130, 0.28) 0%, transparent 45%),
+        linear-gradient(135deg, #086772 0%, #0c8591 100%);
       color: #f8fafc;
       border-radius: 14px;
       border: 2px solid var(--gold);
-      box-shadow: inset 0 0 0 4px rgba(198, 146, 44, 0.14), 0 10px 26px rgba(9, 78, 86, 0.18);
-      padding: 26px 30px;
+      box-shadow: inset 0 0 0 4px rgba(198, 146, 44, 0.14), 0 10px 26px rgba(9, 78, 86, 0.16);
+      padding: 22px 26px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
     }
     .message-banner .msg-label {
       display: inline-block;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      background: rgba(184, 59, 51, 0.92);
-      border: 1px solid rgba(230, 209, 158, 0.5);
+      letter-spacing: 0.08em;
+      background: rgba(184, 59, 51, 0.94);
+      border: 1px solid rgba(255, 237, 194, 0.6);
       color: #fff8e6;
       padding: 4px 14px;
       border-radius: 999px;
@@ -704,35 +1172,35 @@
     .message-banner blockquote {
       font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
       font-weight: 600;
-      font-size: clamp(1.04rem, 2vw, 1.26rem);
+      font-size: clamp(1rem, 1.9vw, 1.2rem);
       color: #fff4d2;
-      line-height: 1.58;
-      max-width: 860px;
+      line-height: 1.56;
+      max-width: 840px;
       text-wrap: balance;
-      text-shadow: 0 2px 12px rgba(4, 48, 56, 0.38);
+      text-shadow: 0 2px 10px rgba(4, 48, 56, 0.36);
     }
     .message-banner .msg-zh {
       font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #fff6dc;
-      line-height: 1.66;
-      max-width: 840px;
+      line-height: 1.62;
+      max-width: 820px;
     }
     body[data-lang="zh"] .message-banner .msg-zh {
-      font-size: clamp(1.06rem, 2vw, 1.28rem);
+      font-size: clamp(1.04rem, 1.9vw, 1.22rem);
       color: #fff4d2;
     }
 
     .poster-foot {
       background: linear-gradient(90deg, #eff8f9 0%, #fbf7ec 50%, #eff8f9 100%);
       border-top: 1px solid #d5e5e7;
-      padding: 15px 30px;
+      padding: 14px 28px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px 16px;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -765,14 +1233,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: filter 0.2s ease, background 0.2s ease;
+      transition: filter 0.2s ease, background 0.2s ease, transform 0.2s ease;
     }
     .btn.primary {
       background: linear-gradient(135deg, #0c8996 0%, #07636e 100%);
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 18px rgba(7, 89, 100, 0.24);
     }
-    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
     .btn.secondary {
       background: rgba(255, 255, 255, 0.94);
       color: var(--teal-dark);
@@ -826,289 +1294,30 @@
     }
     .lightbox-close:hover { background: rgba(184, 59, 51, 0.85); }
 
-    
-    /* Thẻ thông số kiến trúc & trò chơi dân gian */
-    .specs-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 12px;
-    }
-    .spec-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--teal-dark);
-      background: #e9f6f7;
-      border: 1px solid #c3e4e7;
-      padding: 4px 10px;
-      border-radius: 999px;
-      line-height: 1.3;
-    }
-    .spec-pill.gold {
-      color: #784c04;
-      background: #fff6dc;
-      border-color: #f0cf7b;
-    }
-
-    /* Khu vực 8 vị thần thờ tự, sắc phong & 2 ban thờ họ */
-    .deities-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 5px solid var(--crimson);
-      border-radius: 14px;
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      box-shadow: 0 10px 26px rgba(7, 89, 100, 0.08);
-    }
-    .deities-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 12px;
-      padding-left: 11px;
-      border-left: 4px solid var(--gold);
-    }
-    .deities-head h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-      line-height: 1.32;
-    }
-    .deities-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
-    .decree-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.67rem;
-      font-weight: 700;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-    .decree-tag.temple {
-      background: #fff3c7;
-      color: #7c4a03;
-      border: 1px solid #ecc664;
-    }
-    .decree-tag.hannom {
-      background: #e6f3f4;
-      color: #075964;
-      border: 1px solid #b5dce0;
-    }
-
-    .deities-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 11px;
-      align-items: stretch;
-    }
-    .deity-card {
-      min-width: 0;
-      background: #fffdf8;
-      border: 1px solid #e7decb;
-      border-radius: 11px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .deity-card.main-deity {
-      background: linear-gradient(180deg, #fff8e4 0%, #fffdf8 100%);
-      border-color: #e9c46a;
-    }
-    .deity-card:hover {
-      transform: translateY(-2px);
-      border-color: #8ccbd2;
-    }
-    .deity-name-vi {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-      line-height: 1.34;
-    }
-    .deity-name-zh {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #4b6170;
-      margin-top: 2px;
-    }
-    body[data-lang="zh"] .deity-name-zh {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--teal-dark);
-      margin-top: 0;
-    }
-    .deity-role {
-      font-size: 0.71rem;
-      color: #8f2922;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-    .deity-foot {
-      margin-top: auto;
-      padding-top: 4px;
-    }
-
-    .altars-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .altar-card {
-      min-width: 0;
-      background: #f4fafb;
-      border: 1px solid #cce3e6;
-      border-left: 4px solid var(--teal);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.81rem;
-      line-height: 1.54;
-    }
-    .altar-card.west {
-      background: #fdf9ef;
-      border-color: #eadbb9;
-      border-left-color: var(--gold);
-    }
-    .altar-title {
-      font-weight: 800;
-      color: var(--teal-dark);
-      margin-bottom: 3px;
-      font-size: 0.82rem;
-    }
-    .altar-card.west .altar-title { color: #8c5c08; }
-    .altar-zh {
-      display: block;
-      color: var(--muted);
-      font-size: 0.78rem;
-      margin-top: 3px;
-    }
-    body[data-lang="zh"] .altar-zh {
-      color: var(--ink);
-      margin-top: 0;
-    }
-
-    /* Phần lễ hội tách Lễ & Hội */
-    .festival-games {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-    }
-    .game-chip {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #7c2d12;
-      background: #fff1e6;
-      border: 1px solid #f7cfb2;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-    .info-card.crimson {
-      border-top: 5px solid var(--crimson);
-    }
-    .info-card.crimson h3 { color: #9c2b25; }
-    .fact-item .sub-zh {
-      display: block;
-      color: var(--muted);
-      font-size: 0.79rem;
-      margin-top: 2px;
-    }
-    body[data-lang="zh"] .fact-item .sub-zh {
-      color: var(--ink);
-      font-size: 0.84rem;
-      margin-top: 0;
-    }
-
-    
-    /* Tiêu đề khu vực áp phích Đình Vạn Ninh đặt bên trong Mục 2.1 */
-    .poster-sub-section {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .poster-section-head {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--gold);
-      border-radius: 14px;
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 14px;
-      box-shadow: 0 8px 22px rgba(7, 89, 100, 0.08);
-    }
-    .poster-section-head h2 {
-      font-size: 1.24rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-      line-height: 1.3;
-    }
-    .poster-section-head .sub-zh-head {
-      display: inline;
-      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
-      color: #8f5c08;
-      font-weight: 700;
-      font-size: 1.06rem;
-    }
-    .poster-section-head .rank-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: #fff3c7;
-      color: #7c4a03;
-      border: 1px solid #ecc664;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .poster-section-sub {
-      width: 100%;
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
     @media (max-width: 940px) {
       .deities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .altars-row { grid-template-columns: 1fr; }
+      .altars-row, .fest-grid { grid-template-columns: 1fr; }
       .video-grid, .main-grid, .section-grid, .timeline { grid-template-columns: 1fr; }
-      .poster-body { padding: 22px 18px 24px; gap: 20px; }
+      .timeline::before { display: none; }
+      .poster-body { padding: 20px 16px 22px; gap: 20px; }
+      .dvn-body { padding: 16px 16px 18px; gap: 15px; }
     }
 
     @media (max-width: 600px) {
-      body { padding: 10px 10px 26px; }
+      body { padding: 9px 9px 24px; }
       .wrap { gap: 10px; }
       .topbar {
         flex-direction: column;
         align-items: stretch;
-        padding: 10px;
-        gap: 8px;
+        padding: 9px;
+        gap: 7px;
       }
-      .lang-group {
-        width: 100%;
-        justify-content: space-between;
-      }
+      .lang-group { width: 100%; justify-content: space-between; }
       .lang-btn {
         flex: 1 1 0;
         min-height: 40px;
-        font-size: 0.76rem;
-        padding: 6px 8px;
+        font-size: 0.75rem;
+        padding: 6px 6px;
         text-align: center;
       }
       .site-nav {
@@ -1123,29 +1332,34 @@
         padding: 6px 8px;
         text-align: center;
       }
-      .poster-hero { padding: 22px 15px 18px; }
+      .poster-hero { padding: 20px 14px 20px; }
       .pill { font-size: 0.68rem; padding: 4px 10px; }
       .hero-sub { font-size: 0.84rem; }
-      .poster-body { padding: 18px 13px 20px; gap: 16px; }
-      .video-showcase-section { padding: 16px 13px 18px; gap: 14px; }
-      .video-info { padding: 13px 14px 14px; }
-      .notice-bar { padding: 11px 13px; font-size: 0.77rem; }
-      .fact-box, .info-card, .timeline-box, .deities-box { padding: 15px 13px; }
+      .hero-jump-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+      .jump-pill { width: 100%; }
+      .poster-body { padding: 15px 11px 18px; gap: 16px; }
+      .video-showcase-section { padding: 15px 12px 16px; gap: 13px; }
+      .video-info { padding: 12px 13px 13px; }
+      .dvn-head-band { padding: 14px 14px 13px; }
+      .dvn-body { padding: 13px 12px 15px; gap: 13px; }
+      .mini-stats { gap: 6px; }
+      .mini-stat strong { font-size: 0.92rem; }
+      .fact-box, .info-card, .timeline-box, .deities-box, .festival-box { padding: 14px 13px; }
       .deities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .deity-card { padding: 9px 10px; }
       .decree-tag { white-space: normal; font-size: 0.64rem; }
-      .message-banner { padding: 20px 15px; }
+      .message-banner { padding: 18px 14px; }
       .poster-foot {
-        padding: 13px 14px;
+        padding: 12px 14px;
         justify-content: center;
         text-align: center;
-        font-size: 0.74rem;
+        font-size: 0.73rem;
       }
       .actions-row { flex-direction: column; }
       .actions-row .btn { width: 100%; }
     }
 
-    /* Tối ưu In / Xuất PDF dán góc văn hóa lớp học không bị cắt thẻ giữa trang */
+    /* Tối ưu In / Xuất PDF áp phích Đình Vạn Ninh */
     @media print {
       @page { size: A4; margin: 10mm; }
       * {
@@ -1158,7 +1372,7 @@
         min-height: auto;
       }
       .wrap { max-width: 100%; gap: 0; }
-      .topbar, .video-showcase-section, .notice-bar, .actions-row, .lightbox, .zoom-hint {
+      .topbar, .hero-jump-bar, .video-showcase-section, .notice-bar, .actions-row, .lightbox, .zoom-hint {
         display: none !important;
       }
       .poster {
@@ -1166,16 +1380,18 @@
         border: 1px solid #cbbda0 !important;
         border-radius: 8px !important;
       }
-      .poster-hero { padding: 16px 20px 14px !important; }
-      .poster-body { padding: 16px 18px !important; gap: 12px !important; }
-      .poster-sub-section { gap: 12px !important; }
-      .poster-section-head { padding: 10px 14px !important; box-shadow: none !important; }
-      .main-grid { grid-template-columns: 1.05fr 0.95fr !important; gap: 12px !important; }
-      .section-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+      .poster-hero { padding: 14px 18px 12px !important; }
+      .poster-body { padding: 12px 14px !important; gap: 10px !important; }
+      .dvn-poster-frame { box-shadow: none !important; border-radius: 8px !important; }
+      .dvn-head-band { padding: 10px 14px !important; }
+      .dvn-body { padding: 12px 14px !important; gap: 11px !important; }
+      .main-grid { grid-template-columns: 1.05fr 0.95fr !important; gap: 10px !important; }
+      .section-grid, .fest-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
       .timeline { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
-      .deities-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; }
+      .deities-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 7px !important; }
       .altars-row { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
-      .poster-section-head, .main-grid, .photo-card, .fact-box, .section-grid, .info-card, .deities-box, .deity-card, .altars-row, .timeline-box, .tl-item, .message-banner, .poster-foot {
+      .sec-title-row, .dvn-head-band { break-after: avoid !important; }
+      .dvn-head-band, .main-grid, .photo-card, .fact-box, .section-grid, .info-card, .deities-box, .deity-card, .altars-row, .festival-box, .fest-panel, .timeline-box, .tl-item, .message-banner, .poster-foot {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -1224,16 +1440,32 @@
             <span class="lang-vi">Video thuyết minh và áp phích thông tin di sản địa phương</span>
             <span class="hero-sub-zh lang-zh" lang="zh-CN">本土历史文化双语视频与数字海报</span>
           </p>
+          <div class="hero-jump-bar" role="navigation" aria-label="Chuyển nhanh trong Mục 2.1 / 板块内快速跳转">
+            <a class="jump-pill gold" href="#heritage-videos-section">
+              <span aria-hidden="true">▶</span>
+              <span class="lang-vi">2 Video Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>2部社稷庙视频</span>
+            </a>
+            <a class="jump-pill light" href="#dinh-van-ninh-section">
+              <span aria-hidden="true">📜</span>
+              <span class="lang-vi">Áp phích Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>万宁亭海报</span>
+            </a>
+          </div>
         </header>
 
         <div class="poster-body">
-          <!-- 2 Video giới thiệu di sản (hiển thị đầu trang như bố cục gốc) -->
+          <!-- PHẦN A: 2 VIDEO ĐỀN XÃ TẮC -->
           <section class="video-showcase-section" id="heritage-videos-section" aria-labelledby="videos-heading">
             <div class="block-head">
-              <h2 id="videos-heading">
-                <span class="lang-vi">Video giới thiệu di sản</span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产主题视频</span>
-              </h2>
+              <div>
+                <h2 id="videos-heading">
+                  <span class="lang-vi">Video giới thiệu di sản: Đền Xã Tắc</span>
+                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产主题视频：社稷庙</span>
+                </h2>
+                <p class="block-sub">
+                  <span class="lang-vi">Gồm 1 video lễ hội song ngữ Việt – Trung và 1 video thuyết minh thực tế của Tổ 4.</span>
+                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>含1部越中双语庙会视频与1部第四组实景中文解说视频。</span>
+                </p>
+              </div>
               <span class="block-badge">2 Video HD</span>
             </div>
 
@@ -1245,9 +1477,9 @@
             <span class="notice-zh lang-zh" lang="zh-CN"><strong>提示：</strong>下方海报内容可在 <code>HERITAGE_DATA</code> 中继续编辑。</span>
           </div>
 
-          <!-- Áp phích di sản Đình Vạn Ninh đặt bên trong Mục 2.1 -->
-          <section class="poster-sub-section" id="dinh-van-ninh-section" aria-labelledby="poster-heading">
-            <div class="poster-section-head">
+          <!-- PHẦN B: KHUNG ÁP PHÍCH ĐÌNH VẠN NINH ĐÓNG KHUNG THỐNG NHẤT -->
+          <section class="dvn-poster-frame" id="dinh-van-ninh-section" aria-labelledby="poster-heading">
+            <header class="dvn-head-band">
               <h2 id="poster-heading">
                 <span class="lang-vi">Áp phích di sản: <span id="poster-title-vi"></span></span>
                 <span class="sub-zh-head lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产海报：<span id="poster-title-zh"></span></span>
@@ -1259,148 +1491,189 @@
                 <span class="lang-vi" id="poster-sub-vi"></span>
                 <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="poster-sub-zh"></span></span>
               </p>
+            </header>
+
+            <div class="dvn-body">
+              <!-- Hàng 1: Ảnh lễ hội + 3 thông số nhanh | Thông tin khái quát -->
+              <div class="main-grid">
+                <figure class="photo-card">
+                  <div class="photo-frame">
+                    <img id="h-img" src="./dinh-van-ninh.jpg" alt="Đoàn rước thần trong Lễ hội Đình Vạn Ninh" tabindex="0" role="button" aria-label="Phóng to hình ảnh Đình Vạn Ninh / 放大查看万宁亭图片" />
+                    <span class="zoom-hint" aria-hidden="true">
+                      🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span>
+                    </span>
+                  </div>
+                  <figcaption class="photo-cap">
+                    <span class="lang-vi" id="h-cap-vi"></span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="h-cap-zh"></span></span>
+                  </figcaption>
+                  <div class="mini-stats" aria-label="Thông số nổi bật Đình Vạn Ninh">
+                    <div class="mini-stat">
+                      <strong>~200 m²</strong>
+                      <span><span class="lang-vi">Diện tích</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>占地</span></span>
+                    </div>
+                    <div class="mini-stat gold">
+                      <strong>32</strong>
+                      <span><span class="lang-vi">Cột gỗ</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>木柱</span></span>
+                    </div>
+                    <div class="mini-stat">
+                      <strong>8</strong>
+                      <span><span class="lang-vi">Vị thần</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>圣神</span></span>
+                    </div>
+                  </div>
+                </figure>
+
+                <section class="fact-box" aria-labelledby="fact-heading">
+                  <div class="fact-head">
+                    <h3 id="fact-heading">
+                      <span class="lang-vi">Thông tin khái quát</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产基本信息</span>
+                    </h3>
+                    <span class="fact-badge">10A11</span>
+                  </div>
+                  <div class="fact-list">
+                    <div class="fact-item">
+                      <span class="fact-label">
+                        <span class="lang-vi">Địa bàn</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>所在地</span>
+                      </span>
+                      <span id="h-location"></span>
+                    </div>
+                    <div class="fact-item">
+                      <span class="fact-label">
+                        <span class="lang-vi">Danh hiệu / Mốc lịch sử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>级别与年代</span>
+                      </span>
+                      <span id="h-type"></span>
+                    </div>
+                    <div class="fact-item">
+                      <span class="fact-label">
+                        <span class="lang-vi">Lễ hội thường niên</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>年度庙会</span>
+                      </span>
+                      <span id="h-festival-date"></span>
+                    </div>
+                    <div class="fact-item">
+                      <span class="fact-label">
+                        <span class="lang-vi">Đơn vị thực hiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>创作单位</span>
+                      </span>
+                      <span class="lang-vi">Chi đoàn Lớp 10A11 – Trường THPT Trần Phú</span>
+                      <span class="lang-zh sub-zh" lang="zh-CN">陈富高中 10A11班团支部</span>
+                    </div>
+                    <div class="fact-item">
+                      <span class="fact-label">
+                        <span class="lang-vi">Nguồn tư liệu &amp; ảnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>参考来源</span>
+                      </span>
+                      <span id="h-source"></span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Hàng 2: 01 Lịch sử & 02 Kiến trúc -->
+              <div class="section-grid">
+                <section class="info-card">
+                  <div class="sec-title-row">
+                    <span class="sec-num">01</span>
+                    <h3>
+                      <span class="lang-vi">Giá trị lịch sử &amp; nguồn gốc thờ tự</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史渊源与建亭背景</span>
+                    </h3>
+                  </div>
+                  <p class="lang-vi" id="h-history-vi"></p>
+                  <p class="zh-sub lang-zh" id="h-history-zh" lang="zh-CN"></p>
+                </section>
+
+                <section class="info-card gold">
+                  <div class="sec-title-row">
+                    <span class="sec-num gold">02</span>
+                    <h3>
+                      <span class="lang-vi">Kiến trúc truyền thống chữ Đinh (丁)</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>传统“丁”字形建筑特色</span>
+                    </h3>
+                  </div>
+                  <p class="lang-vi" id="h-arch-vi"></p>
+                  <p class="zh-sub lang-zh" id="h-arch-zh" lang="zh-CN"></p>
+                  <div class="specs-row" id="h-arch-specs"></div>
+                </section>
+              </div>
+
+              <!-- Hàng 3: 03 Hệ thống 8 vị thần & 2 ban thờ họ -->
+              <section class="deities-box" aria-labelledby="deities-heading">
+                <div class="deities-head">
+                  <div class="sec-title-row">
+                    <span class="sec-num crimson">03</span>
+                    <h3 id="deities-heading">
+                      <span class="lang-vi">Hệ thống thờ tự (8 vị thần) &amp; sắc phong</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>供奉神系（八位圣神）与敕封文物</span>
+                    </h3>
+                  </div>
+                  <div class="deities-legend">
+                    <span class="decree-tag temple">
+                      <span class="lang-vi">Sắc vua Tự Đức tại đình (4 vị)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>嗣德帝敕封藏于亭内（4位）</span>
+                    </span>
+                    <span class="decree-tag hannom">
+                      <span class="lang-vi">Lưu giữ tại Viện Hán Nôm (4 vị)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>藏于汉喃研究院（4位）</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="deities-grid" id="h-deities"></div>
+                <div class="altars-row" id="h-altars"></div>
+              </section>
+
+              <!-- Hàng 4: 04 Lễ hội Đình Vạn Ninh (gộp gọn Phần lễ & Phần hội) -->
+              <section class="festival-box" aria-labelledby="festival-heading">
+                <div class="festival-head">
+                  <div class="sec-title-row">
+                    <span class="sec-num gold">04</span>
+                    <h3 id="festival-heading">
+                      <span class="lang-vi">Lễ hội Đình Vạn Ninh</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>万宁亭传统庙会</span>
+                    </h3>
+                  </div>
+                  <span class="fest-date-pill">
+                    <span class="lang-vi">10 – 11 tháng Giêng ÂL</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>农历正月初十至十一</span>
+                  </span>
+                </div>
+                <div class="fest-grid">
+                  <div class="fest-panel">
+                    <h4>
+                      <span class="lang-vi">Phần lễ truyền thống</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>祭礼部分</span>
+                    </h4>
+                    <p class="lang-vi" id="h-ritual-vi"></p>
+                    <p class="zh-sub lang-zh" id="h-ritual-zh" lang="zh-CN"></p>
+                  </div>
+                  <div class="fest-panel play">
+                    <h4>
+                      <span class="lang-vi">Phần hội &amp; trò chơi dân gian</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>节庆与民俗游戏</span>
+                    </h4>
+                    <p class="lang-vi" id="h-fest-vi"></p>
+                    <p class="zh-sub lang-zh" id="h-fest-zh" lang="zh-CN"></p>
+                    <div class="festival-games" id="h-games"></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Hàng 5: 05 Dòng thời gian có đường nối -->
+              <section class="timeline-box" aria-labelledby="timeline-heading">
+                <div class="sec-title-row">
+                  <span class="sec-num">05</span>
+                  <h3 id="timeline-heading">
+                    <span class="lang-vi">Dòng thời gian dấu mốc lịch sử</span>
+                    <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史发展脉络</span>
+                  </h3>
+                </div>
+                <div class="timeline" id="h-timeline"></div>
+              </section>
+
+              <!-- Hàng 6: Thông điệp bảo tồn -->
+              <section class="message-banner">
+                <div class="msg-label">
+                  <span class="lang-vi">Thông điệp gìn giữ &amp; phát huy di sản</span>
+                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>传承与保护寄语</span>
+                </div>
+                <blockquote class="lang-vi" id="h-msg-vi"></blockquote>
+                <div class="msg-zh lang-zh" id="h-msg-zh" lang="zh-CN"></div>
+              </section>
             </div>
-
-            <!-- Hàng 1: Ảnh lễ hội Đình Vạn Ninh + Thông tin khái quát -->
-          <div class="main-grid">
-            <figure class="photo-card">
-              <div class="photo-frame">
-                <img id="h-img" src="./dinh-van-ninh.jpg" alt="Đoàn rước thần trong Lễ hội Đình Vạn Ninh" tabindex="0" role="button" aria-label="Phóng to hình ảnh Đình Vạn Ninh / 放大查看万宁亭图片" />
-                <span class="zoom-hint" aria-hidden="true">
-                  🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span>
-                </span>
-              </div>
-              <figcaption class="photo-cap">
-                <span class="lang-vi" id="h-cap-vi"></span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="h-cap-zh"></span></span>
-              </figcaption>
-            </figure>
-
-            <section class="fact-box" aria-labelledby="fact-heading">
-              <div class="fact-head">
-                <h2 id="fact-heading">
-                  <span class="lang-vi">Thông tin khái quát</span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产基本信息</span>
-                </h2>
-                <span class="fact-badge">10A11</span>
-              </div>
-              <div class="fact-list">
-                <div class="fact-item">
-                  <span class="fact-label">
-                    <span class="lang-vi">Địa bàn</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>所在地</span>
-                  </span>
-                  <span id="h-location"></span>
-                </div>
-                <div class="fact-item">
-                  <span class="fact-label">
-                    <span class="lang-vi">Danh hiệu / Mốc lịch sử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>级别与年代</span>
-                  </span>
-                  <span id="h-type"></span>
-                </div>
-                <div class="fact-item">
-                  <span class="fact-label">
-                    <span class="lang-vi">Lễ hội thường niên</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>年度庙会</span>
-                  </span>
-                  <span id="h-festival-date"></span>
-                </div>
-                <div class="fact-item">
-                  <span class="fact-label">
-                    <span class="lang-vi">Đơn vị thực hiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>创作单位</span>
-                  </span>
-                  <span class="lang-vi">Chi đoàn Lớp 10A11 – Trường THPT Trần Phú</span>
-                  <span class="lang-zh sub-zh" lang="zh-CN">陈富高中 10A11班团支部</span>
-                </div>
-                <div class="fact-item">
-                  <span class="fact-label">
-                    <span class="lang-vi">Nguồn tư liệu &amp; ảnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>参考来源</span>
-                  </span>
-                  <span id="h-source"></span>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <!-- Hàng 2: Lịch sử & Kiến trúc chữ Đinh (丁) -->
-          <div class="section-grid">
-            <section class="info-card">
-              <h3>
-                <span class="lang-vi">1. Giá trị lịch sử &amp; nguồn gốc thờ tự</span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>1. 历史渊源与建亭背景</span>
-              </h3>
-              <p class="lang-vi" id="h-history-vi"></p>
-              <p class="zh-sub lang-zh" id="h-history-zh" lang="zh-CN"></p>
-            </section>
-
-            <section class="info-card gold">
-              <h3>
-                <span class="lang-vi">2. Kiến trúc truyền thống chữ Đinh (丁)</span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>2. 传统“丁”字形建筑特色</span>
-              </h3>
-              <p class="lang-vi" id="h-arch-vi"></p>
-              <p class="zh-sub lang-zh" id="h-arch-zh" lang="zh-CN"></p>
-              <div class="specs-row" id="h-arch-specs"></div>
-            </section>
-          </div>
-
-          <!-- Hàng 3: Hệ thống 8 vị thần thờ tự, sắc phong & 2 ban thờ dòng họ -->
-          <section class="deities-box" aria-labelledby="deities-heading">
-            <div class="deities-head">
-              <h3 id="deities-heading">
-                <span class="lang-vi">3. Hệ thống thờ tự (8 vị thần) &amp; sắc phong</span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>3. 供奉神系（八位圣神）与敕封文物</span>
-              </h3>
-              <div class="deities-legend">
-                <span class="decree-tag temple">
-                  <span class="lang-vi">Sắc vua Tự Đức tại đình (4 vị)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>嗣德帝敕封藏于亭内（4位）</span>
-                </span>
-                <span class="decree-tag hannom">
-                  <span class="lang-vi">Lưu giữ tại Viện Hán Nôm (4 vị)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>藏于汉喃研究院（4位）</span>
-                </span>
-              </div>
-            </div>
-            <div class="deities-grid" id="h-deities"></div>
-            <div class="altars-row" id="h-altars"></div>
-          </section>
-
-          <!-- Hàng 4: Lễ hội Đình Vạn Ninh (Phần lễ & Phần hội) -->
-          <div class="section-grid">
-            <section class="info-card crimson">
-              <h3>
-                <span class="lang-vi">4A. Lễ hội – Phần lễ truyền thống</span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>4A. 庙会祭礼部分</span>
-              </h3>
-              <p class="lang-vi" id="h-ritual-vi"></p>
-              <p class="zh-sub lang-zh" id="h-ritual-zh" lang="zh-CN"></p>
-            </section>
-
-            <section class="info-card">
-              <h3>
-                <span class="lang-vi">4B. Lễ hội – Phần hội &amp; trò chơi dân gian</span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>4B. 庙会节庆与民俗游戏</span>
-              </h3>
-              <p class="lang-vi" id="h-fest-vi"></p>
-              <p class="zh-sub lang-zh" id="h-fest-zh" lang="zh-CN"></p>
-              <div class="festival-games" id="h-games"></div>
-            </section>
-          </div>
-
-          <!-- Hàng 5: Dòng thời gian dấu mốc -->
-          <section class="timeline-box">
-            <h3>
-              <span class="lang-vi">5. Dòng thời gian dấu mốc lịch sử</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>5. 历史发展脉络</span>
-            </h3>
-            <div class="timeline" id="h-timeline"></div>
-          </section>
-
-          <!-- Hàng 6: Thông điệp bảo tồn -->
-          <section class="message-banner">
-            <div class="msg-label">
-              <span class="lang-vi">Thông điệp gìn giữ &amp; phát huy di sản</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>传承与保护寄语</span>
-            </div>
-            <blockquote class="lang-vi" id="h-msg-vi"></blockquote>
-            <div class="msg-zh lang-zh" id="h-msg-zh" lang="zh-CN"></div>
-          </section>
           </section>
         </div>
 
@@ -1440,16 +1713,19 @@
     // =========================================================================
     const HERITAGE_VIDEOS = [
       {
-        src: "./le-hoi-den-xa-tac-2023.mp4#t=2.5",
+        src: "./le-hoi-den-xa-tac.mp4#t=2.0",
         theme: "",
         badgeVi: "Video 01",
         badgeZh: "视频 01",
-        langTagVi: "Đồ họa song ngữ Việt – Trung",
-        langTagZh: "越中双语信息片",
-        titleVi: "Lễ hội Đền Xã Tắc 2023 – Tôn vinh di tích Quốc gia",
-        titleZh: "2023年社稷庙庙会——弘扬国家级遗迹价值",
-        descVi: "Đồ họa chuyển động 2D giới thiệu lịch sử Đền Xã Tắc, mốc xếp hạng Di tích Quốc gia (2020) và lễ hội Xuân 2023.",
-        descZh: "二维动画概述社稷庙历史、2020年国家级遗迹认定及2023年春季庙会。"
+        langTagVi: "Song ngữ Việt – Trung",
+        langTagZh: "越中双语字幕",
+        duration: "1:25",
+        creditVi: "Nguồn ảnh: Cổng TTĐT phường Móng Cái 1",
+        creditZh: "图源：芒街1坊电子门户网站",
+        titleVi: "Lễ hội Đền Xã Tắc – Nét đẹp văn hóa địa đầu Tổ quốc",
+        titleZh: "社稷庙会——祖国前沿的文化之美",
+        descVi: "Trình bày song ngữ về vị trí, nguồn gốc thờ tự, phần lễ (cấp thủy, mộc dục, nghênh thần, tế lễ), phần hội và ý nghĩa cột mốc văn hóa biên cương.",
+        descZh: "双语介绍地理位置、供奉渊源、祭祀仪式（取水、沐浴、迎神、祭典）、庙会活动及边疆文化“界碑”意义。"
       },
       {
         src: "./video-den-xa-tac-thuyet-minh.mp4#t=0.5",
@@ -1458,6 +1734,9 @@
         badgeZh: "视频 02 • 第四组",
         langTagVi: "Thuyết minh Trung • Phụ đề Việt",
         langTagZh: "中文配音 • 越语字幕",
+        duration: "1:42",
+        creditVi: "Thực hiện: Tổ 4 – Lớp 10A11",
+        creditZh: "制作：10A11班第四组",
         titleVi: "Thuyết minh thực tế: Di tích Đền Xã Tắc",
         titleZh: "实景解说：芒街社稷庙",
         descVi: "Quay thực tế và thuyết minh tiếng Trung về vị trí, kiến trúc, đối tượng thờ tự và ý nghĩa lễ hội.",
@@ -1676,7 +1955,7 @@
     const videoSectionEl = document.getElementById("heritage-videos-section");
     if (Array.isArray(HERITAGE_VIDEOS) && HERITAGE_VIDEOS.length > 0) {
       videoGridEl.innerHTML = HERITAGE_VIDEOS.map((v, idx) => {
-        const mediaUrl = v.src.includes("#") ? v.src : v.src + "#t=0.2";
+        const mediaUrl = v.src.includes("#") ? v.src : v.src + "#t=0.5";
         return `
           <article class="video-card ${escapeHtml(v.theme || "")}">
             <div class="video-player-box">
@@ -1704,6 +1983,12 @@
               <div class="video-desc">
                 <p class="lang-vi">${escapeHtml(v.descVi)}</p>
                 <p class="video-desc-zh lang-zh" lang="zh-CN">${escapeHtml(v.descZh)}</p>
+              </div>
+              <div class="video-meta-bot">
+                <span class="vid-dur">⏱ ${escapeHtml(v.duration || "")}</span>
+                <span>
+                  <span class="lang-vi">${escapeHtml(v.creditVi || "")}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(v.creditZh || "")}</span>
+                </span>
               </div>
             </div>
           </article>
