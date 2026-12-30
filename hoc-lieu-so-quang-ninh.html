@@ -9,32 +9,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #183440;
-      --bg-mid: #0e1d26;
-      --bg-bot: #091218;
-      --paper: #fbf8f1;
+      --bg-top: #e4f8f9;
+      --bg-mid: #a6e1e6;
+      --bg-bot: #4eb2bd;
+      --paper: #fffdf9;
       --card: #ffffff;
-      --ink: #1e293b;
-      --muted: #526071;
-      --teal: #0e727c;
-      --teal-dark: #094e56;
-      --gold: #c6922c;
-      --gold-soft: #e6d19e;
-      --crimson: #b83b33;
+      --ink: #122634;
+      --muted: #4b6170;
+      --teal: #0b8f9c;
+      --teal-bright: #14b0be;
+      --teal-dark: #075964;
+      --gold: #e09f1f;
+      --gold-bright: #f6be3b;
+      --gold-soft: #ffedc2;
+      --crimson: #d9463e;
+      --crimson-dark: #b32f28;
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --bad: #b91c1c;
       --bad-bg: #fee2e2;
-      --border: #e5dcc8;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      --border: #dfd6c3;
+      --shadow: 0 22px 54px rgba(6, 82, 92, 0.20), 0 4px 16px rgba(6, 82, 92, 0.09);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
       font-variant-numeric: lining-nums;
-      background: radial-gradient(circle at 18% 8%, var(--bg-top) 0%, var(--bg-mid) 56%, var(--bg-bot) 100%);
+      background:
+        radial-gradient(circle at 12% 4%, rgba(255, 250, 224, 0.94) 0%, rgba(255, 250, 224, 0) 42%),
+        radial-gradient(circle at 88% 12%, rgba(56, 198, 209, 0.42) 0%, rgba(56, 198, 209, 0) 45%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
       color: var(--ink);
       min-height: 100vh;
       min-height: 100dvh;
@@ -77,12 +84,13 @@
       justify-content: space-between;
       gap: 10px 14px;
       padding: 9px 14px;
-      border-radius: 14px;
-      background: rgba(11, 27, 36, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(230, 209, 158, 0.22);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      color: var(--teal-dark);
+      box-shadow: 0 12px 30px rgba(7, 89, 100, 0.14);
     }
 
     .site-nav {
@@ -100,44 +108,44 @@
       justify-content: center;
       gap: 5px;
       min-height: 38px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(229, 220, 200, 0.22);
-      color: #f1f5f9;
+      background: #eef8f9;
+      border: 1px solid #cce6e9;
+      color: #0b535e;
       text-decoration: none;
       font-size: 0.8rem;
-      font-weight: 600;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      font-weight: 700;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .nav-link:hover {
-      background: rgba(14, 114, 124, 0.52);
-      border-color: rgba(230, 209, 158, 0.55);
-      color: #fff6dc;
+      background: #d6f1f4;
+      border-color: #79cdd5;
+      color: #06424b;
+      transform: translateY(-1px);
     }
     .nav-link.active {
-      background: var(--teal);
-      border-color: var(--gold-soft);
-      color: #fff8e6;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+      background: linear-gradient(135deg, #0b8490 0%, #07636e 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(11, 143, 156, 0.34);
     }
 
     .lang-group {
       display: flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #ebf6f7;
+      border: 1px solid #cae2e6;
       border-radius: 999px;
       padding: 3px;
       gap: 3px;
     }
-
     .lang-btn {
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       border: none;
       background: transparent;
-      color: #e2e8f0;
+      color: #164e58;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 600;
@@ -145,32 +153,45 @@
       padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
     .lang-btn:hover:not(.active) {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
+      background: rgba(11, 143, 156, 0.12);
+      color: #06424b;
     }
     .lang-btn.active {
-      background: var(--gold);
-      color: #141c24;
-      font-weight: 700;
+      background: linear-gradient(135deg, #fbbf24 0%, #e09612 100%);
+      color: #1b242c;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(224, 150, 18, 0.32);
     }
 
     .panel {
       background: var(--paper);
-      border-radius: 18px;
-      border: 1px solid var(--border);
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
       box-shadow: var(--shadow);
       overflow: hidden;
     }
 
     .hero {
-      padding: 32px 32px 26px;
-      background: linear-gradient(145deg, var(--teal-dark) 0%, #132833 100%);
-      color: #f8fafc;
-      border-bottom: 4px solid var(--gold);
+      position: relative;
+      padding: 28px 32px 26px;
+      background:
+        radial-gradient(circle at 86% 14%, rgba(255, 224, 130, 0.34) 0%, rgba(255, 224, 130, 0) 46%),
+        radial-gradient(circle at 12% 86%, rgba(20, 176, 190, 0.25) 0%, rgba(20, 176, 190, 0) 42%),
+        linear-gradient(135deg, #086772 0%, #0b7f8c 60%, #0e909c 100%);
+      color: #ffffff;
       text-align: center;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #e04f47 0%, #f6be3b 48%, #14b0be 100%);
     }
 
     .pill {
@@ -198,13 +219,15 @@
       line-height: 1.28;
       margin-bottom: 8px;
       text-wrap: balance;
+      text-shadow: 0 2px 12px rgba(4, 48, 56, 0.38);
     }
     .hero-zh {
       display: block;
       font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
       font-size: clamp(1.02rem, 2vw, 1.28rem);
-      color: #e8c776;
+      color: #fff3c4;
       font-weight: 600;
+      text-shadow: 0 2px 10px rgba(4, 48, 56, 0.35);
       margin-top: 5px;
       letter-spacing: 0.03em;
     }
@@ -224,7 +247,7 @@
     body[data-lang="both"] .hero-sub-zh {
       display: block;
       margin-top: 3px;
-      color: #cbd5e1;
+      color: #ffefc2;
       font-size: 0.86rem;
     }
 
@@ -244,7 +267,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 8px 22px rgba(7, 89, 100, 0.08);
     }
 
     .filter-bar {
@@ -258,7 +281,7 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       border: 1px solid var(--border);
-      background: #faf6ed;
+      background: #f1f9fa;
       color: var(--teal-dark);
       font-family: inherit;
       font-size: 0.79rem;
@@ -275,8 +298,8 @@
       background: #eef8f8;
     }
     .filter-btn.active {
-      background: var(--teal);
-      border-color: var(--teal);
+      background: #08707b;
+      border-color: #08707b;
       color: #ffffff;
       box-shadow: 0 4px 10px rgba(14, 114, 124, 0.24);
     }
@@ -315,7 +338,7 @@
       min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--teal);
+      border-top: 5px solid var(--teal);
       border-radius: 12px;
       overflow: hidden;
       display: flex;
@@ -535,7 +558,7 @@
     .sentence-section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--teal);
+      border-top: 5px solid var(--teal);
       border-radius: 12px;
       padding: 20px 22px;
       display: flex;
@@ -626,7 +649,7 @@
     .media-section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--crimson);
+      border-top: 5px solid var(--crimson);
       border-radius: 12px;
       padding: 18px 20px;
       display: none;
@@ -660,7 +683,7 @@
     .quiz-section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--gold);
+      border-top: 5px solid var(--gold);
       border-radius: 12px;
       padding: 20px 22px;
       display: flex;
@@ -789,7 +812,7 @@
       -webkit-tap-highlight-color: transparent;
       align-self: flex-start;
       border: none;
-      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      background: linear-gradient(135deg, #0c8996 0%, #07636e 100%);
       color: #ffffff;
       font-family: inherit;
       font-size: 0.84rem;
@@ -804,8 +827,8 @@
 
     .foot {
       padding: 14px 26px;
-      background: #f3ede0;
-      border-top: 1px solid var(--border);
+      background: linear-gradient(90deg, #eff8f9 0%, #fbf7ec 50%, #eff8f9 100%);
+      border-top: 1px solid #d5e5e7;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -841,7 +864,7 @@
       transition: filter 0.2s ease, background 0.2s ease;
     }
     .btn.primary {
-      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      background: linear-gradient(135deg, #0c8996 0%, #07636e 100%);
       color: #ffffff;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
@@ -1066,13 +1089,13 @@
           <span class="lang-vi">Trang chủ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>首页</span>
         </a>
         <a class="nav-link" href="./di-san-mong-cai-2.html">
-          <span class="lang-vi">Di sản địa phương</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>本土遗产</span>
+          <span class="lang-vi">Di sản</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产</span>
         </a>
         <a class="nav-link active" href="./hoc-lieu-so-quang-ninh.html" aria-current="page">
-          <span class="lang-vi">Học liệu song ngữ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>双语学习卡</span>
+          <span class="lang-vi">Học liệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>学习卡</span>
         </a>
         <a class="nav-link" href="https://trangben2005.github.io/ebook-quang-ninh-10a11./" target="_blank" rel="noopener noreferrer">
-          <span class="lang-vi">Sách điện tử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>电子画册</span> <span aria-hidden="true">↗</span>
+          <span class="lang-vi">Sách điện tử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>画册</span> <span aria-hidden="true">↗</span>
         </a>
       </nav>
 
@@ -1086,16 +1109,16 @@
     <main class="panel">
       <header class="hero">
         <div class="pill">
-          <span class="lang-vi">Chuyên mục 2.2 • Học liệu song ngữ Việt – Trung</span>
-          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>板块 2.2 • 越中双语学习资源</span>
+          <span class="lang-vi">Mục 2.2 • Học liệu song ngữ</span>
+          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>板块 2.2 • 双语学习卡</span>
         </div>
         <h1>
           <span class="lang-vi">“Quảng Ninh Trong Mắt Em”</span>
-          <span class="hero-zh lang-zh" lang="zh-CN">《我眼中的广宁》越中双语数字学习卡</span>
+          <span class="hero-zh lang-zh" lang="zh-CN">《我眼中的广宁》</span>
         </h1>
         <p class="hero-sub">
           <span class="lang-vi">5 Postcard học tập song ngữ Việt – Trung kèm 20 từ vựng Pinyin, 4 mẫu câu giới thiệu có phát âm và 6 câu trắc nghiệm ôn tập.</span>
-          <span class="hero-sub-zh lang-zh" lang="zh-CN">5张越中双语学习明信片，附20个汉语拼音词汇、4组语音朗读介绍句型及6道互动复习测验题。</span>
+          <span class="hero-sub-zh lang-zh" lang="zh-CN">5张双语学习明信片 • 20个拼音词 • 4组朗读句型 • 6道互动测验。</span>
         </p>
       </header>
 
@@ -1106,27 +1129,17 @@
               <span class="lang-vi">Tất cả</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>全部</span>
             </button>
             <button type="button" class="filter-btn" data-filter="heritage">
-              <span class="lang-vi">Di tích &amp; Lễ hội</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗迹节庆</span>
+              <span class="lang-vi">Di sản</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产</span>
             </button>
             <button type="button" class="filter-btn" data-filter="art">
-              <span class="lang-vi">Địa danh &amp; Tranh vẽ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>地标手绘</span>
+              <span class="lang-vi">Địa danh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>地标</span>
             </button>
             <button type="button" class="filter-btn" data-filter="sentences">
-              <span class="lang-vi">Mẫu câu giao tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>常用句型</span>
+              <span class="lang-vi">Mẫu câu</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>句型</span>
             </button>
             <button type="button" class="filter-btn" data-filter="quiz">
-              <span class="lang-vi">Trắc nghiệm</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>知识测验</span>
+              <span class="lang-vi">Trắc nghiệm</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>测验</span>
             </button>
-          </div>
-          <div class="helper-row">
-            <span class="audio-note">
-              <span class="lang-vi">Mẹo học tập: Bấm <strong>🔊 Nghe</strong> để luyện phát âm tiếng Trung trực tiếp trên trình duyệt (24 mục đọc).</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>学习提示：点击 <strong>🔊 朗读</strong> 即可跟读标准中文发音（共24处）。</span>
-            </span>
-            <span class="stats-badge">
-              <span class="lang-vi">5 Postcard • 20 từ vựng • 4 mẫu câu • 6 câu hỏi</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>5卡 • 20词 • 4句 • 6题</span>
-            </span>
           </div>
         </div>
 
@@ -1148,8 +1161,8 @@
                   <span class="pc-title-zh lang-zh" lang="zh-CN">广宁：从校门启航的未来</span>
                 </h3>
               </div>
-              <p class="pc-desc lang-vi">Bức tranh màu nước do học sinh 10A11 sáng tác kết nối ngọn hải đăng, núi đá vôi, cầu Bãi Cháy, tuyến cáp treo và cổng trường THPT Trần Phú — gửi gắm thông điệp du lịch xanh và khát vọng hội nhập của tuổi trẻ.</p>
-              <p class="pc-desc-zh lang-zh" lang="zh-CN">10A11班学生原创水彩画，串联灯塔、喀斯特山峰、拜寨大桥、海湾缆车与陈富高中校门，传递绿色发展与青春梦想。</p>
+              <p class="pc-desc lang-vi">Tranh màu nước của học sinh 10A11 kết nối hải đăng, cầu Bãi Cháy, vịnh biển và cổng trường THPT Trần Phú — gửi gắm thông điệp du lịch xanh.</p>
+              <p class="pc-desc-zh lang-zh" lang="zh-CN">10A11班原创水彩画，串联灯塔、拜寨大桥与陈富高中校门，传递绿色发展理念。</p>
               <div class="vocab-list">
                 <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>核心词汇</span></div>
                 <div class="vocab-row">
@@ -1182,8 +1195,8 @@
                 </div>
               </div>
               <div class="pc-src">
-                <span class="lang-vi">Nguồn: Tranh vẽ tay gốc học sinh 10A11 (Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang &amp; Phương Nhi).</span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>来源：10A11班学生原创手绘（Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang &amp; Phương Nhi）。</span>
+                <span class="lang-vi">Nguồn: Tranh gốc 10A11 (Thùy Linh, Anh Thư, Huyền Trang &amp; Phương Nhi).</span>
+                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>来源：10A11班学生原创手绘。</span>
               </div>
             </div>
           </article>
@@ -1205,8 +1218,8 @@
                   <span class="pc-title-zh lang-zh" lang="zh-CN">卡龙桥与友谊之河</span>
                 </h3>
               </div>
-              <p class="pc-desc lang-vi">Gắn với hệ thống sông Bắc Luân – Ka Long (~109 km, ~60 km hạ lưu là biên giới Việt – Trung), cầu Ka Long với dáng vòm đá ghép cổ kính là điểm tham quan quen thuộc nối liền đôi bờ Móng Cái và gợi nhắc tình hữu nghị Việt – Trung.</p>
-              <p class="pc-desc-zh lang-zh" lang="zh-CN">依托北仑河—卡龙河水系（总长约109公里，下游约60公里构成越中界河），石拱古桥卡龙桥成为芒街两岸往来与越中友好的象征。</p>
+              <p class="pc-desc lang-vi">Thuộc hệ thống sông Bắc Luân – Ka Long (~109 km, ~60 km hạ lưu là biên giới), cầu vòm đá Ka Long là biểu tượng hữu nghị đôi bờ Móng Cái.</p>
+              <p class="pc-desc-zh lang-zh" lang="zh-CN">依托约109公里的北仑—卡龙河水系（下游约60公里为界河），石拱古桥象征两岸友好。</p>
               <div class="vocab-list">
                 <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>核心词汇</span></div>
                 <div class="vocab-row">
@@ -1262,8 +1275,8 @@
                   <span class="pc-title-zh lang-zh" lang="zh-CN">社稷庙：国家级历史遗迹</span>
                 </h3>
               </div>
-              <p class="pc-desc lang-vi">Khởi dựng khoảng cuối TK XIII – đầu TK XIV, di dời về khu Soáy Nguồn sau trận bão đầu TK XX. Được xếp hạng Di tích cấp tỉnh (2005) và Di tích lịch sử cấp Quốc gia ngày 04/11/2020 — “cột mốc” văn hóa khẳng định chủ quyền nơi biên cương.</p>
-              <p class="pc-desc-zh lang-zh" lang="zh-CN">始建于13世纪末至14世纪初，20世纪初台风后迁至 Soáy Nguồn 一带；2005年列省级遗迹，2020年11月4日晋升国家级历史遗迹，是守护边疆的文化“界碑”。</p>
+              <p class="pc-desc lang-vi">Khởi dựng cuối TK XIII – đầu TK XIV; xếp hạng Di tích cấp tỉnh (2005) và Di tích Quốc gia (04/11/2020) — “cột mốc” văn hóa nơi biên cương.</p>
+              <p class="pc-desc-zh lang-zh" lang="zh-CN">始建于13世纪末至14世纪初；2005年列省级遗迹，2020年晋升国家级历史遗迹。</p>
               <div class="vocab-list">
                 <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>核心词汇</span></div>
                 <div class="vocab-row">
@@ -1319,8 +1332,8 @@
                   <span class="pc-title-zh lang-zh" lang="zh-CN">茶古亭庙会与海滨民俗</span>
                 </h3>
               </div>
-              <p class="pc-desc lang-vi">Được phục dựng gần 30 năm với nghi thức rước kiệu trên biển, Lễ Mộc Dục, cây đèn thần và phần thi “Ông Voi” do 12 cai đám nuôi 1 năm. Lễ hội đạt danh hiệu Di sản phi vật thể Quốc gia (2019); Đình Trà Cổ xếp hạng Di tích Quốc gia đặc biệt (2023).</p>
-              <p class="pc-desc-zh lang-zh" lang="zh-CN">恢复举办近30年，涵盖海上迎神抬轿、沐浴礼、神灯迎驾及12位“Cai đám”饲养一年的“象公”评比。2019年获评国家级非遗，2023年茶古亭晋升国家特殊遗迹。</p>
+              <p class="pc-desc lang-vi">Nổi bật với lễ rước kiệu trên biển và phần thi “Ông Voi” do 12 cai đám chăm nuôi 1 năm. Đạt Di sản phi vật thể Quốc gia (2019), Di tích Quốc gia đặc biệt (2023).</p>
+              <p class="pc-desc-zh lang-zh" lang="zh-CN">含海上迎神与12位“Cai đám”饲养一年的“象公”评比；2019年列国家级非遗，2023年茶古亭列国家特殊遗迹。</p>
               <div class="vocab-list">
                 <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>核心词汇</span></div>
                 <div class="vocab-row">
@@ -1363,10 +1376,10 @@
           <article class="postcard gold span-wide" data-cat="heritage">
             <div class="pc-img-box">
               <img src="vinh-ha-long.jpg" onerror="handleImgErr(this)" alt="Toàn cảnh đảo đá vôi Vịnh Hạ Long – Di sản Thiên nhiên Thế giới" class="zoomable" tabindex="0" role="button"
-                data-cap-vi="Postcard 05: Vịnh Hạ Long — Di sản Thiên nhiên Thế giới được UNESCO hai lần vinh danh (1994, 2000) và mở rộng liên tỉnh cùng Quần đảo Cát Bà (2023). (Ảnh: Báo VnExpress • Tư liệu: UNESCO & Ban Quản lý Vịnh Hạ Long)"
+                data-cap-vi="Thẻ học 05: Vịnh Hạ Long — Di sản Thiên nhiên Thế giới được UNESCO hai lần vinh danh (1994, 2000) và mở rộng liên tỉnh cùng Quần đảo Cát Bà (2023). (Ảnh: Báo VnExpress • Tư liệu: UNESCO & Ban Quản lý Vịnh Hạ Long)"
                 data-cap-zh="学习卡 05：下龙湾——两度入选联合国教科文组织世界自然遗产（1994年、2000年），2023年扩展为“下龙湾—吉婆群岛”跨省世界自然遗产。（图源：VnExpress 报 • 资料：UNESCO 与下龙湾管委会）" />
               <span class="pc-tag">
-                <span class="lang-vi">Postcard 05 • World Heritage</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>05 • 世界自然遗产</span>
+                <span class="lang-vi">Thẻ 05 • Di sản thế giới</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>05 • 世界自然遗产</span>
               </span>
             </div>
             <div class="pc-body">
@@ -1376,8 +1389,8 @@
                   <span class="pc-title-zh lang-zh" lang="zh-CN">下龙湾：世界自然遗产</span>
                 </h3>
               </div>
-              <p class="pc-desc lang-vi">Nằm ở Đông Bắc Quảng Ninh, Vịnh Hạ Long rộng khoảng 1.553 km² với 1.969 hòn đảo đá vôi kỳ vĩ. Vịnh hai lần được UNESCO vinh danh Di sản Thiên nhiên Thế giới về giá trị thẩm mỹ (1994) và địa chất – địa mạo (2000), được xếp hạng Di tích Quốc gia đặc biệt (2009) và mở rộng thành Di sản liên tỉnh Vịnh Hạ Long – Quần đảo Cát Bà năm 2023.</p>
-              <p class="pc-desc-zh lang-zh" lang="zh-CN">位于广宁省东北部，下龙湾总面积约1553平方公里，拥有1969座形态各异的石灰岩岛屿。该景区于1994年（美学价值）和2000年（地质地貌价值）两度入选联合国教科文组织世界自然遗产，2009年获评国家特殊遗迹，并于2023年扩展为“下龙湾—吉婆群岛”跨省世界自然遗产。</p>
+              <p class="pc-desc lang-vi">Rộng ~1.553 km² với 1.969 đảo đá vôi; hai lần được UNESCO công nhận Di sản Thiên nhiên Thế giới (1994, 2000), Di tích Quốc gia đặc biệt (2009) và mở rộng cùng Cát Bà (2023).</p>
+              <p class="pc-desc-zh lang-zh" lang="zh-CN">面积约1553平方公里，拥有1969座岛屿；1994年与2000年两度入选世界自然遗产，2023年扩展至吉婆群岛。</p>
               <div class="vocab-list">
                 <div class="vocab-head"><span class="lang-vi">Từ vựng song ngữ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>核心词汇</span></div>
                 <div class="vocab-grid-inner">
@@ -1423,76 +1436,57 @@
           </article>
         </section>
 
-        <!-- Phần 4 Mẫu câu giới thiệu quê hương Quảng Ninh -->
+        <!-- Phần 4 Mẫu câu giới thiệu Quảng Ninh tối giản, dễ quét mắt -->
         <section class="sentence-section" id="sentence-section" aria-labelledby="sentence-heading">
           <div class="section-bar">
             <h2 id="sentence-heading">
               <span class="lang-vi">Mẫu câu giới thiệu Quảng Ninh (4 câu)</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>广宁双语介绍句型（4句）</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>广宁介绍句型（4句）</span>
             </h2>
-            <span class="sub-pill">
-              <span class="lang-vi">Thực hành giao tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>口语表达</span>
-            </span>
           </div>
 
           <div class="sentence-list">
             <article class="sentence-card">
               <div class="sentence-body">
-                <div class="sentence-tag">
-                  <span class="lang-vi">Mẫu câu 01 • Chào mừng &amp; Du lịch xanh</span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>句型 01 • 欢迎与绿色旅游</span>
-                </div>
                 <div class="sentence-zh" lang="zh-CN">1. 欢迎来到广宁——一座充满活力的绿色旅游海滨城市！</div>
                 <div class="sentence-py">Huānyíng lái dào Guǎngníng — yí zuò chōngmǎn huólì de lǜsè lǚyóu hǎibīn chéngshì!</div>
                 <div class="sentence-vi lang-vi">Chào mừng bạn đến với Quảng Ninh — thành phố biển du lịch xanh đầy sức sống!</div>
               </div>
               <button type="button" class="speak-btn" data-speak="欢迎来到广宁，一座充满活力的绿色旅游海滨城市！">
-                <span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe câu 1</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span>
+                <span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span>
               </button>
             </article>
 
             <article class="sentence-card">
               <div class="sentence-body">
-                <div class="sentence-tag">
-                  <span class="lang-vi">Mẫu câu 02 • Trường lớp &amp; Cầu Ka Long</span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>句型 02 • 学校与芒街地标</span>
-                </div>
                 <div class="sentence-zh" lang="zh-CN">2. 我是陈富高中10A11班的学生，我的家乡芒街有著名的卡龙桥。</div>
                 <div class="sentence-py">Wǒ shì Chén Fù Gāozhōng shí A shíyī bān de xuésheng, wǒ de jiāxiāng Mángjiē yǒu zhùmíng de Kǎlóng Qiáo.</div>
                 <div class="sentence-vi lang-vi">Em là học sinh lớp 10A11 Trường THPT Trần Phú, quê hương Móng Cái của em có cầu Ka Long nổi tiếng.</div>
               </div>
               <button type="button" class="speak-btn" data-speak="我是陈富高中10A11班的学生，我的家乡芒街有著名的卡龙桥。">
-                <span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe câu 2</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span>
+                <span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span>
               </button>
             </article>
 
             <article class="sentence-card">
               <div class="sentence-body">
-                <div class="sentence-tag">
-                  <span class="lang-vi">Mẫu câu 03 • Tự hào Di sản Quốc gia</span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>句型 03 • 家乡文化遗产</span>
-                </div>
                 <div class="sentence-zh" lang="zh-CN">3. 社稷庙和茶古亭庙会是我们十分自豪的国家级文化遗产。</div>
                 <div class="sentence-py">Shèjì Miào hé Chágǔ Tíng miàohuì shì wǒmen shífēn zìháo de guójiājí wénhuà yíchǎn.</div>
                 <div class="sentence-vi lang-vi">Đền Xã Tắc và Lễ hội Đình Trà Cổ là những di sản văn hóa cấp Quốc gia mà chúng em vô cùng tự hào.</div>
               </div>
               <button type="button" class="speak-btn" data-speak="社稷庙和茶古亭庙会是我们十分自豪的国家级文化遗产。">
-                <span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe câu 3</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span>
+                <span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span>
               </button>
             </article>
 
             <article class="sentence-card">
               <div class="sentence-body">
-                <div class="sentence-tag">
-                  <span class="lang-vi">Mẫu câu 04 • Di sản Thiên nhiên Thế giới Vịnh Hạ Long</span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>句型 04 • 世界自然遗产下龙湾</span>
-                </div>
                 <div class="sentence-zh" lang="zh-CN">4. 广宁不仅有边城风光，还有闻名世界的自然遗产——下龙湾！</div>
                 <div class="sentence-py">Guǎngníng bùjǐn yǒu biānchéng fēngguāng, hái yǒu wénmíng shìjiè de zìrán yíchǎn — Xiàlóng Wān!</div>
                 <div class="sentence-vi lang-vi">Quảng Ninh không chỉ có cảnh sắc vùng biên mà còn có Di sản Thiên nhiên Thế giới nổi tiếng — Vịnh Hạ Long!</div>
               </div>
               <button type="button" class="speak-btn" data-speak="广宁不仅有边城风光，还有闻名世界的自然遗产，下龙湾！">
-                <span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe câu 4</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span>
+                <span aria-hidden="true">🔊</span> <span class="lang-vi">Nghe</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>朗读</span>
               </button>
             </article>
           </div>
@@ -1593,7 +1587,7 @@
       `).join("");
     }
 
-    // Dữ liệu 5 câu hỏi trắc nghiệm bám sát nguồn chính thức đã xác minh trong dự án
+    // Dữ liệu 6 câu hỏi trắc nghiệm bám sát nguồn chính thức đã xác minh trong dự án
     const QUIZ_DATA = [
       {
         vi: "1. Đền Xã Tắc được Bộ Văn hóa, Thể thao và Du lịch xếp hạng Di tích lịch sử cấp Quốc gia vào năm nào?",
