@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mục 2.1: Đình Vạn Ninh &amp; Di Sản Văn Hóa | Lớp 10A11</title>
+  <title>Chuyên mục 2.1: Di Sản Văn Hóa Phường Móng Cái 2 | Lớp 10A11</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -1035,6 +1035,55 @@
       margin-top: 0;
     }
 
+    
+    /* Tiêu đề khu vực áp phích Đình Vạn Ninh đặt bên trong Mục 2.1 */
+    .poster-sub-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .poster-section-head {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      box-shadow: 0 8px 22px rgba(7, 89, 100, 0.08);
+    }
+    .poster-section-head h2 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.3;
+    }
+    .poster-section-head .sub-zh-head {
+      display: inline;
+      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
+      color: #8f5c08;
+      font-weight: 700;
+      font-size: 1.06rem;
+    }
+    .poster-section-head .rank-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #fff3c7;
+      color: #7c4a03;
+      border: 1px solid #ecc664;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .poster-section-sub {
+      width: 100%;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
     @media (max-width: 940px) {
       .deities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .altars-row { grid-template-columns: 1fr; }
@@ -1119,12 +1168,14 @@
       }
       .poster-hero { padding: 16px 20px 14px !important; }
       .poster-body { padding: 16px 18px !important; gap: 12px !important; }
+      .poster-sub-section { gap: 12px !important; }
+      .poster-section-head { padding: 10px 14px !important; box-shadow: none !important; }
       .main-grid { grid-template-columns: 1.05fr 0.95fr !important; gap: 12px !important; }
       .section-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
       .timeline { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
       .deities-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; }
       .altars-row { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
-      .main-grid, .photo-card, .fact-box, .section-grid, .info-card, .deities-box, .deity-card, .altars-row, .timeline-box, .tl-item, .message-banner, .poster-foot {
+      .poster-section-head, .main-grid, .photo-card, .fact-box, .section-grid, .info-card, .deities-box, .deity-card, .altars-row, .timeline-box, .tl-item, .message-banner, .poster-foot {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -1161,27 +1212,56 @@
         <header class="poster-hero">
           <div class="badge-row">
             <span class="pill">
-              <span class="lang-vi">Mục 2.1 • Di tích Lịch sử – Văn hóa cấp tỉnh (2011)</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>板块 2.1 • 省级历史文化遗迹（2011年）</span>
+              <span class="lang-vi">Mục 2.1 • Phường Móng Cái 2</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>板块 2.1 • 芒街2坊</span>
             </span>
           </div>
           <h1>
-            <span class="lang-vi" id="h-title-vi"></span>
-            <span class="hero-zh lang-zh" id="h-title-zh" lang="zh-CN"></span>
+            <span class="lang-vi">Di Sản Văn Hóa Phường Móng Cái 2</span>
+            <span class="hero-zh lang-zh" lang="zh-CN">芒街2坊本土文化遗产</span>
           </h1>
           <p class="hero-sub">
-            <span class="lang-vi" id="h-sub-vi"></span>
-            <span class="hero-sub-zh lang-zh" id="h-sub-zh" lang="zh-CN"></span>
+            <span class="lang-vi">Video thuyết minh và áp phích thông tin di sản địa phương</span>
+            <span class="hero-sub-zh lang-zh" lang="zh-CN">本土历史文化双语视频与数字海报</span>
           </p>
         </header>
 
         <div class="poster-body">
+          <!-- 2 Video giới thiệu di sản (hiển thị đầu trang như bố cục gốc) -->
+          <section class="video-showcase-section" id="heritage-videos-section" aria-labelledby="videos-heading">
+            <div class="block-head">
+              <h2 id="videos-heading">
+                <span class="lang-vi">Video giới thiệu di sản</span>
+                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产主题视频</span>
+              </h2>
+              <span class="block-badge">2 Video HD</span>
+            </div>
+
+            <div class="video-grid" id="heritage-video-grid"></div>
+          </section>
+
           <div class="notice-bar" id="draft-notice">
             <span class="lang-vi"><strong>Ghi chú:</strong> Khung áp phích in PDF bên dưới có thể chỉnh sửa thêm trong <code>HERITAGE_DATA</code>.</span>
             <span class="notice-zh lang-zh" lang="zh-CN"><strong>提示：</strong>下方海报内容可在 <code>HERITAGE_DATA</code> 中继续编辑。</span>
           </div>
 
-          <!-- Hàng 1: Ảnh lễ hội Đình Vạn Ninh + Thông tin khái quát -->
+          <!-- Áp phích di sản Đình Vạn Ninh đặt bên trong Mục 2.1 -->
+          <section class="poster-sub-section" id="dinh-van-ninh-section" aria-labelledby="poster-heading">
+            <div class="poster-section-head">
+              <h2 id="poster-heading">
+                <span class="lang-vi">Áp phích di sản: <span id="poster-title-vi"></span></span>
+                <span class="sub-zh-head lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产海报：<span id="poster-title-zh"></span></span>
+              </h2>
+              <span class="rank-pill">
+                <span class="lang-vi">Di tích cấp tỉnh (2011)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>省级遗迹（2011年）</span>
+              </span>
+              <p class="poster-section-sub">
+                <span class="lang-vi" id="poster-sub-vi"></span>
+                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="poster-sub-zh"></span></span>
+              </p>
+            </div>
+
+            <!-- Hàng 1: Ảnh lễ hội Đình Vạn Ninh + Thông tin khái quát -->
           <div class="main-grid">
             <figure class="photo-card">
               <div class="photo-frame">
@@ -1321,18 +1401,6 @@
             <blockquote class="lang-vi" id="h-msg-vi"></blockquote>
             <div class="msg-zh lang-zh" id="h-msg-zh" lang="zh-CN"></div>
           </section>
-
-          <!-- Hàng 7: 2 Video Đền Xã Tắc bổ sung (ẩn tự động khi in PDF áp phích Đình Vạn Ninh) -->
-          <section class="video-showcase-section" id="heritage-videos-section" aria-labelledby="videos-heading">
-            <div class="block-head">
-              <h2 id="videos-heading">
-                <span class="lang-vi">Video tư liệu di sản Móng Cái: Đền Xã Tắc</span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>补充视频资料：芒街社稷庙</span>
-              </h2>
-              <span class="block-badge">2 Video HD</span>
-            </div>
-
-            <div class="video-grid" id="heritage-video-grid"></div>
           </section>
         </div>
 
@@ -1342,7 +1410,7 @@
             <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>2026年校园数字阅读竞赛 • 陈富高中 10A11班</span>
           </span>
           <span>
-            <span class="lang-vi">Móng Cái, Quảng Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>广宁省芒街</span> • 2026
+            <span class="lang-vi">Phường Móng Cái 2, Quảng Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>广宁省芒街2坊</span> • 2026
           </span>
         </footer>
       </article>
@@ -1350,8 +1418,8 @@
 
     <div class="actions-row">
       <button type="button" class="btn primary" onclick="window.print()">
-        🖨️ <span class="lang-vi">In / Lưu PDF áp phích Đình Vạn Ninh</span>
-        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>打印 / 导出万宁亭海报 PDF</span>
+        🖨️ <span class="lang-vi">In / Lưu PDF áp phích</span>
+        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>打印 / 导出 PDF</span>
       </button>
       <a class="btn secondary" href="./index.html">
         ← <span class="lang-vi">Quay lại Tủ sách số</span>
@@ -1368,7 +1436,7 @@
 
   <script>
     // =========================================================================
-    // DANH SÁCH 2 VIDEO TƯ LIỆU ĐỀN XÃ TẮC BỔ SUNG
+    // DANH SÁCH 2 VIDEO CHUYÊN MỤC DI SẢN VĂN HÓA PHƯỜNG MÓNG CÁI 2
     // =========================================================================
     const HERITAGE_VIDEOS = [
       {
@@ -1509,10 +1577,10 @@
 
     // Đổ dữ liệu áp phích Đình Vạn Ninh
     document.getElementById("draft-notice").style.display = HERITAGE_DATA.isFinalized ? "none" : "block";
-    document.getElementById("h-title-vi").textContent = HERITAGE_DATA.titleVi;
-    document.getElementById("h-title-zh").textContent = HERITAGE_DATA.titleZh;
-    document.getElementById("h-sub-vi").textContent = HERITAGE_DATA.subtitleVi;
-    document.getElementById("h-sub-zh").textContent = HERITAGE_DATA.subtitleZh;
+    document.getElementById("poster-title-vi").textContent = HERITAGE_DATA.titleVi;
+    document.getElementById("poster-title-zh").textContent = HERITAGE_DATA.titleZh;
+    document.getElementById("poster-sub-vi").textContent = HERITAGE_DATA.subtitleVi;
+    document.getElementById("poster-sub-zh").textContent = HERITAGE_DATA.subtitleZh;
 
     const imgEl = document.getElementById("h-img");
     imgEl.src = HERITAGE_DATA.photoSrc;
@@ -1603,7 +1671,7 @@
     document.getElementById("h-msg-vi").textContent = HERITAGE_DATA.messageVi;
     document.getElementById("h-msg-zh").textContent = HERITAGE_DATA.messageZh;
 
-    // Đổ danh sách 2 video Đền Xã Tắc bổ sung
+    // Đổ danh sách 2 video Đền Xã Tắc lên giao diện
     const videoGridEl = document.getElementById("heritage-video-grid");
     const videoSectionEl = document.getElementById("heritage-videos-section");
     if (Array.isArray(HERITAGE_VIDEOS) && HERITAGE_VIDEOS.length > 0) {
