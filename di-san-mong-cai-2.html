@@ -363,6 +363,39 @@
       gap: 18px;
       align-items: stretch;
     }
+    .video-grid.is-single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .video-grid.is-single .video-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.92fr);
+      align-items: stretch;
+      border-top: 1px solid #dce6e7;
+      border-left: 5px solid var(--crimson);
+    }
+    .video-grid.is-single .video-player-box {
+      height: 100%;
+      border-bottom: none;
+      border-right: 1px solid #d5e2e4;
+    }
+    .video-grid.is-single .video-info {
+      padding: 20px 22px;
+      gap: 10px;
+    }
+    .video-grid.is-single .video-info h3 {
+      font-size: 1.12rem;
+      line-height: 1.38;
+    }
+    .video-grid.is-single .video-title-zh {
+      font-size: 0.94rem;
+    }
+    body[data-lang="zh"] .video-grid.is-single .video-title-zh {
+      font-size: 1.12rem;
+    }
+    .video-grid.is-single .video-desc {
+      font-size: 0.86rem;
+      line-height: 1.62;
+    }
 
     .video-card {
       position: relative;
@@ -1298,6 +1331,17 @@
       .deities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .altars-row, .fest-grid { grid-template-columns: 1fr; }
       .video-grid, .main-grid, .section-grid, .timeline { grid-template-columns: 1fr; }
+      .video-grid.is-single .video-card {
+        grid-template-columns: 1fr;
+        border-left: 1px solid #dce6e7;
+        border-top: 4px solid var(--crimson);
+      }
+      .video-grid.is-single .video-player-box {
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #d5e2e4;
+      }
+      .video-grid.is-single .video-info { padding: 14px 16px 15px; gap: 7px; }
       .timeline::before { display: none; }
       .poster-body { padding: 20px 16px 22px; gap: 20px; }
       .dvn-body { padding: 16px 16px 18px; gap: 15px; }
@@ -1443,7 +1487,7 @@
           <div class="hero-jump-bar" role="navigation" aria-label="Chuyển nhanh trong Mục 2.1 / 板块内快速跳转">
             <a class="jump-pill gold" href="#heritage-videos-section">
               <span aria-hidden="true">▶</span>
-              <span class="lang-vi">2 Video Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>2部社稷庙视频</span>
+              <span class="lang-vi">Video Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>社稷庙视频</span>
             </a>
             <a class="jump-pill light" href="#dinh-van-ninh-section">
               <span aria-hidden="true">📜</span>
@@ -1453,7 +1497,7 @@
         </header>
 
         <div class="poster-body">
-          <!-- PHẦN A: 2 VIDEO ĐỀN XÃ TẮC -->
+          <!-- PHẦN A: VIDEO ĐỀN XÃ TẮC -->
           <section class="video-showcase-section" id="heritage-videos-section" aria-labelledby="videos-heading">
             <div class="block-head">
               <div>
@@ -1462,11 +1506,11 @@
                   <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产主题视频：社稷庙</span>
                 </h2>
                 <p class="block-sub">
-                  <span class="lang-vi">Gồm 1 video lễ hội song ngữ Việt – Trung và 1 video thuyết minh thực tế của Tổ 4.</span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>含1部越中双语庙会视频与1部第四组实景中文解说视频。</span>
+                  <span class="lang-vi">Video đồ họa song ngữ Việt – Trung giới thiệu Lễ hội Đền Xã Tắc.</span>
+                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>越中双语动态图文短片，介绍社稷庙庙会与历史文化价值。</span>
                 </p>
               </div>
-              <span class="block-badge">2 Video HD</span>
+              <span class="block-badge">1 Video HD</span>
             </div>
 
             <div class="video-grid" id="heritage-video-grid"></div>
@@ -1709,14 +1753,14 @@
 
   <script>
     // =========================================================================
-    // DANH SÁCH 2 VIDEO CHUYÊN MỤC DI SẢN VĂN HÓA PHƯỜNG MÓNG CÁI 2
+    // VIDEO CHUYÊN MỤC DI SẢN VĂN HÓA PHƯỜNG MÓNG CÁI 2
     // =========================================================================
     const HERITAGE_VIDEOS = [
       {
         src: "./le-hoi-den-xa-tac.mp4#t=2.0",
         theme: "",
-        badgeVi: "Video 01",
-        badgeZh: "视频 01",
+        badgeVi: "Video Đền Xã Tắc",
+        badgeZh: "社稷庙视频",
         langTagVi: "Song ngữ Việt – Trung",
         langTagZh: "越中双语字幕",
         duration: "1:25",
@@ -1726,21 +1770,6 @@
         titleZh: "社稷庙会——祖国前沿的文化之美",
         descVi: "Trình bày song ngữ về vị trí, nguồn gốc thờ tự, phần lễ (cấp thủy, mộc dục, nghênh thần, tế lễ), phần hội và ý nghĩa cột mốc văn hóa biên cương.",
         descZh: "双语介绍地理位置、供奉渊源、祭祀仪式（取水、沐浴、迎神、祭典）、庙会活动及边疆文化“界碑”意义。"
-      },
-      {
-        src: "./video-den-xa-tac-thuyet-minh.mp4#t=0.5",
-        theme: "teal-theme",
-        badgeVi: "Video 02 • Tổ 4",
-        badgeZh: "视频 02 • 第四组",
-        langTagVi: "Thuyết minh Trung • Phụ đề Việt",
-        langTagZh: "中文配音 • 越语字幕",
-        duration: "1:42",
-        creditVi: "Thực hiện: Tổ 4 – Lớp 10A11",
-        creditZh: "制作：10A11班第四组",
-        titleVi: "Thuyết minh thực tế: Di tích Đền Xã Tắc",
-        titleZh: "实景解说：芒街社稷庙",
-        descVi: "Quay thực tế và thuyết minh tiếng Trung về vị trí, kiến trúc, đối tượng thờ tự và ý nghĩa lễ hội.",
-        descZh: "第四组实景拍摄配中文解说，介绍地理位置、建筑与庙会意义。"
       }
     ];
 
@@ -1950,10 +1979,11 @@
     document.getElementById("h-msg-vi").textContent = HERITAGE_DATA.messageVi;
     document.getElementById("h-msg-zh").textContent = HERITAGE_DATA.messageZh;
 
-    // Đổ danh sách 2 video Đền Xã Tắc lên giao diện
+    // Đổ video Đền Xã Tắc lên giao diện (tự chuyển bố cục rộng ngang khi chỉ có 1 video)
     const videoGridEl = document.getElementById("heritage-video-grid");
     const videoSectionEl = document.getElementById("heritage-videos-section");
     if (Array.isArray(HERITAGE_VIDEOS) && HERITAGE_VIDEOS.length > 0) {
+      videoGridEl.classList.toggle("is-single", HERITAGE_VIDEOS.length === 1);
       videoGridEl.innerHTML = HERITAGE_VIDEOS.map((v, idx) => {
         const mediaUrl = v.src.includes("#") ? v.src : v.src + "#t=0.5";
         return `
